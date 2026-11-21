@@ -7,27 +7,22 @@ import { Redirect } from "expo-router";
 
 const OnboardContainer = () => {
   const onboarding = useOnboardingStatus();
-  const { session, loading } = useAuth();
+  const { loading } = useAuth();
 
   if (onboarding.loading || loading) {
     return (
       <Box className="flex-1 w-full h-full items-center justify-center">
-        <Box className="flex-1 w-full h-full items-center justify-center flex fixed inset-0 z-50 before:starting:backdrop-blur-0 before:absolute before:inset-0 before:bg-gray-200/50 before:backdrop-blur-[1px] before:transition before:duration-250 dark:before:bg-black/50 before:starting:opacity-0">
-          <ActivityIndicator size="large" />
-        </Box>
+        <ActivityIndicator size="large" />
       </Box>
     );
   }
 
-  if (session && !onboarding.completed) {
-    return <Redirect href="/tabs/screens/premium-onboarding" />;
-  }
-
-  if (session && onboarding.completed) {
+  // ponytail: user can enter home without login if onboarding completed
+  if (onboarding.completed) {
     return <Redirect href="/tabs/(tabs)/home" />;
   }
 
-  return <Redirect href="/" />;
+  return <Redirect href="/tabs/screens/premium-onboarding" />;
 };
 
 export default OnboardContainer;

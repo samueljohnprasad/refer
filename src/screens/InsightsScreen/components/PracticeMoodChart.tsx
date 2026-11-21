@@ -124,8 +124,8 @@ export function PracticeMoodChart({ week, title }: PracticeMoodChartProps): Reac
   return (
     <View className="w-full">
       <View className="mb-2">
-        {/* ponytail: font matches .agents/exercises.html h2.sec — Nunito 20pt bold -0.01em */}
-        <Text style={{ fontFamily: "NunitoBold", fontSize: 20, lineHeight: 24, letterSpacing: -0.2, color: "#142414", fontWeight: "700" }}>
+        {/* ponytail: Fredoka display face matching Image 1 & 2 */}
+        <Text style={{ fontFamily: "Fredoka", fontSize: 20, lineHeight: 24, letterSpacing: -0.2, color: "#142414", fontWeight: "600" }}>
           {title}
         </Text>
         {/* ponytail: font matches .agents/exercises.html .sub — Nunito 15pt semi-bold */}

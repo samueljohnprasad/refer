@@ -1,9 +1,8 @@
-// ponytail: exact S Home scene/header matching .agents/home.html's <section class="scene"> + header.top —
-// scene art background, Happi (scene viewBox) with a speech bubble, header icon row + weekly progress chip.
+// ponytail: exact S Home scene matching .agents/home.html's <section class="scene"> —
+// scene art background, Happi (scene viewBox) with speech bubble, and floating progress ring badge.
 import React, { useEffect } from 'react';
-import { View, Text, Pressable } from 'react-native';
+import { View, Text } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { SymbolView } from 'expo-symbols';
 import { HappiStage } from '@/src/domains/onboarding/ui/presentation/components/HappiStage';
 import { useHappiGuideMotion } from '@/src/domains/onboarding/ui/containers/useHappiGuideMotion';
 import type { ActingPose } from '@/src/domains/onboarding/ui/containers/happiPoses';
@@ -16,15 +15,18 @@ export interface HomeSceneHeaderProps {
   night: boolean;
   pose: ActingPose;
   say: string;
-  lifetimeCount: number;
-  weeklyCount: number;
-  onHelpPress: () => void;
-  onAccountPress: () => void;
+  lifetimeCount?: number;
+  weeklyCount?: number;
+  onHelpPress?: () => void;
+  onAccountPress?: () => void;
 }
 
 export function HomeSceneHeader({
-  night, pose, say, lifetimeCount, weeklyCount,
-  onHelpPress, onAccountPress,
+  night,
+  pose,
+  say,
+  lifetimeCount = 0,
+  weeklyCount = 0,
 }: HomeSceneHeaderProps): React.JSX.Element {
   const motion = useHappiGuideMotion();
 
@@ -33,45 +35,34 @@ export function HomeSceneHeader({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pose]);
 
-  const iconColor = night ? '#ffffff' : '#44633f';
-
   return (
     <View className="relative h-[380px] overflow-hidden">
       <SceneArtSvg night={night} />
 
-      <View className="absolute inset-x-0 top-0 px-4 pt-3 pb-3 flex-row items-center justify-between">
-        <Text
-          className="text-t-lead font-bold tracking-tight text-happy-label"
-          style={night ? { color: '#ffffff' } : undefined}
+      {/* ponytail: progress ring chip floating in sky safely below native toolbar */}
+      {lifetimeCount > 0 && (
+        <View
+          className={`absolute left-4 top-[104px] z-10 flex-row items-center gap-1.5 h-8 px-3 rounded-pill border shadow-sm ${
+            night
+              ? 'bg-[#1b2b1b]/90 border-white/10'
+              : 'bg-white/95 border-black/[0.06]'
+          }`}
         >
-          Home
-        </Text>
-
-        <View className="flex-row items-center gap-1">
-          {lifetimeCount > 0 && (
-            <View className="flex-row items-center gap-1.5 h-8 px-3 mr-1 rounded-pill bg-happy-tint">
-              <ProgressRing value={weeklyCount} goal={WEEKLY_GOAL} size={18} />
-              <Text className="text-t-foot font-bold text-happy-accent">{lifetimeCount}</Text>
-            </View>
-          )}
-          <Pressable
-            onPress={onHelpPress}
-            accessibilityRole="button"
-            accessibilityLabel="Need to talk to someone?"
-            className="w-11 h-11 items-center justify-center rounded-full active:bg-happy-tint"
+          <ProgressRing
+            value={weeklyCount}
+            goal={WEEKLY_GOAL}
+            size={18}
+            trackColor={night ? '#2e432e' : '#e4eee0'}
+            valueColor={night ? '#8cb886' : '#44633f'}
+          />
+          <Text
+            className="text-t-foot font-bold"
+            style={{ color: night ? '#8cb886' : '#44633f' }}
           >
-            <SymbolView name="questionmark.circle" size={20} tintColor={iconColor} />
-          </Pressable>
-          <Pressable
-            onPress={onAccountPress}
-            accessibilityRole="button"
-            accessibilityLabel="Account"
-            className="w-11 h-11 items-center justify-center rounded-full active:bg-happy-tint"
-          >
-            <SymbolView name="person.circle" size={20} tintColor={iconColor} />
-          </Pressable>
+            {lifetimeCount}
+          </Text>
         </View>
-      </View>
+      )}
 
       <View className="absolute left-1/2 bottom-[38px] -translate-x-[58%] h-[64%] aspect-[220/246]">
         <HappiStage motion={motion} size="scene" width={220} />

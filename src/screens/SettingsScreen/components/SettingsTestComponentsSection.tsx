@@ -7,6 +7,7 @@ import {
   Brain01Icon,
   Notification01Icon,
   StarIcon,
+  SparklesIcon,
 } from "@hugeicons/core-free-icons";
 
 import { AnimatedSymbolsDemo } from "./AnimatedSymbolsDemo";
@@ -22,6 +23,16 @@ export function SettingsTestComponentsSection() {
       <View className="mb-4 rounded-[28px] border border-sage-100 bg-white px-4 py-5 shadow-sm">
         <AnimatedSymbolsDemo />
       </View>
+      {/* ponytail: 2D turnaround rig & state machine lab */}
+      <SettingsItem
+        icon={SparklesIcon}
+        title="Happi Mascot Lab"
+        subtitle="2D turnaround & state machine rig"
+        onPress={() => {
+          Haptics.selectionAsync();
+          router.push("/tabs/screens/happi-playground" as any);
+        }}
+      />
       <SettingsItem
         icon={Brain01Icon}
         title="Course Exercises"

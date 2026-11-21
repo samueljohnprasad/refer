@@ -5,6 +5,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, Pressable } from 'react-native';
 import { Text } from '@/src/components/ui/Text';
+import { Button } from '@/src/components/ui/Button';
 import { HappiStage } from '@/src/domains/onboarding/ui/presentation/components/HappiStage';
 import { useHappiGuideMotion } from '@/src/domains/onboarding/ui/containers/useHappiGuideMotion';
 import { ActingPose } from '@/src/domains/onboarding/ui/containers/happiPoses';
@@ -154,12 +155,14 @@ export function LessonsChatPicker({ exercises, recentIds, onStart }: LessonsChat
           <Text className="happy-font-body-bold text-t-foot text-happy-label-3 mt-2">{exercise.duration}</Text>
 
           <CircularRevealWrapper href={buildExerciseRoute(exercise.type)} color={theme.bg} disabled={!!exercise.isProOnly && !hasPro}>
-            <Pressable
-              onPress={() => onStart(exercise)}
-              className="w-full min-h-14 mt-4 items-center justify-center rounded-pill bg-happy-ink border-b-4 border-b-sage-700 active:translate-y-0.5 active:border-b-2"
-            >
-              <Text className="happy-font-body-bold text-white text-t-body">Start</Text>
-            </Pressable>
+            <View className="mt-4 w-full">
+              <Button
+                label="Start"
+                size="lg"
+                fullWidth
+                onPress={() => onStart(exercise)}
+              />
+            </View>
           </CircularRevealWrapper>
         </View>
       </View>

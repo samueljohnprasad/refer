@@ -2,6 +2,7 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
 import Animated from 'react-native-reanimated';
+import { Button } from '@/src/components/ui/Button';
 import { fadeIn } from '../animations';
 
 export interface HelloStepViewProps {
@@ -45,13 +46,12 @@ export function HelloStepView({
 
       {/* Buttons matching Duolingo chunky rim */}
       <View className="w-full gap-2.5">
-        <Pressable
+        <Button
+          label="Hi, Happi"
+          size="lg"
+          fullWidth
           onPress={onHiPress}
-          className="w-full min-h-[56px] bg-happy-ink rounded-pill items-center justify-center border-b-4 border-happy-accent active:translate-y-1 active:border-b-0"
-          accessibilityRole="button"
-        >
-          <Text className="text-white text-t-body font-bold">Hi, Happi</Text>
-        </Pressable>
+        />
 
         <Pressable onPress={onWhoPress} className="items-center py-2 min-h-[44px] justify-center">
           <Text className="text-t-foot font-bold text-happy-label-3 underline">

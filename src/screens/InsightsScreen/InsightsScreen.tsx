@@ -144,8 +144,8 @@ export default function InsightsScreen({ embed = false, onChooseExercise }: Insi
         contentContainerStyle={{ paddingBottom: 120, paddingTop: 16 }}
       >
         <View className="flex-row items-center justify-between px-4 mb-2">
-          {/* ponytail: font matches .agents/exercises.html .ph h2 — Nunito 20pt bold -0.01em */}
-          <Text style={{ fontFamily: "NunitoBold", fontSize: 20, lineHeight: 24, letterSpacing: -0.2, color: "#142414", fontWeight: "700" }}>
+          {/* ponytail: Fredoka display face for screen header */}
+          <Text style={{ fontFamily: "Fredoka", fontSize: 24, lineHeight: 28, letterSpacing: -0.2, color: "#142414", fontWeight: "600" }}>
             {t("timelineAnalytics.title")}
           </Text>
           <TimeRangeSelector value={timeRange} onChange={setTimeRange} />
@@ -173,8 +173,8 @@ export default function InsightsScreen({ embed = false, onChooseExercise }: Insi
           <MoodWeekSection start={startOfWeekDate} end={endOfWeekDate} />
         </View>
         <View className="px-4 mt-7">
-          {/* ponytail: font matches .agents/exercises.html h2.sec — Nunito 20pt bold -0.01em */}
-          <Text style={{ fontFamily: "NunitoBold", fontSize: 20, lineHeight: 24, letterSpacing: -0.2, color: "#142414", fontWeight: "700", marginBottom: 12 }}>
+          {/* ponytail: Fredoka display face for section heading */}
+          <Text style={{ fontFamily: "Fredoka", fontSize: 20, lineHeight: 24, letterSpacing: -0.2, color: "#142414", fontWeight: "600", marginBottom: 12 }}>
             {t("timelineAnalytics.byTopic", { defaultValue: "By topic" })}
           </Text>
           <View className="flex-row flex-wrap gap-2">
@@ -199,7 +199,7 @@ function MoodWeekSection({ start, end }: { start: Date; end: Date }) {
   return (
     <PracticeMoodChart
       week={week}
-      title={t("timelineAnalytics.moodThisWeek", { defaultValue: "Mood this week" })}
+      title={t("timelineAnalytics.moodTrends", { defaultValue: "Mood trends" })}
     />
   );
 }

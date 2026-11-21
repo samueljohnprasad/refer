@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { Pressable, ScrollView, View } from "react-native";
-import { router } from "expo-router";
+import { ScrollView, View } from "react-native";
 import Svg, { Circle, G, Path, Rect } from "react-native-svg";
 import { useTranslation } from "react-i18next";
 import { Text } from "@/src/components/ui/Text";
+import { Button } from "@/src/components/ui/Button";
 import { HelpRowWithSheet } from "@/src/domains/home/ui/containers/HelpRowWithSheet";
 import { HappiStage } from "@/src/domains/onboarding/ui/presentation/components/HappiStage";
 import { useHappiGuideMotion } from "@/src/domains/onboarding/ui/containers/useHappiGuideMotion";
@@ -194,26 +194,14 @@ export function PracticeEmptyState({ completedCount, onChooseExercise }: Practic
         <Garden done={done} />
       </View>
 
-      <Pressable
+      <Button
+        size="lg"
+        fullWidth
+        label={chooseLabel}
         onPress={onChooseExercise}
-        accessibilityRole="button"
         accessibilityLabel={chooseLabel}
-        className="w-full min-h-[56px] bg-happy-ink rounded-pill items-center justify-center border-b-4 border-sage-700 active:translate-y-[2px] active:border-b-2 mt-4"
-      >
-        <Text style={{ fontFamily: "NunitoBold", fontSize: 17, color: "#ffffff", fontWeight: "700" }}>
-          {chooseLabel}
-        </Text>
-      </Pressable>
-      <Pressable
-        onPress={() => router.push("/tabs/screens/sprout-stats" as never)}
-        accessibilityRole="button"
-        accessibilityLabel="View Sprout Stats Demo"
-        className="mt-4 py-2 items-center justify-center self-center"
-      >
-        <Text style={{ fontFamily: "NunitoBold", fontSize: 13, color: "#44633f", fontWeight: "700" }}>
-          🌱 View Sprout Stats Demo →
-        </Text>
-      </Pressable>
+        className="mt-4"
+      />
       <HelpRowWithSheet className="mt-auto pt-6" />
     </ScrollView>
   );

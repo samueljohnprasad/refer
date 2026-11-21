@@ -94,11 +94,11 @@ export const SEMANTIC_COLORS: SemanticColors = {
     disabled: adaptiveColor({ light: NEUTRAL.label3, dark: "#767676" }),
   },
   brand: {
-    primary: adaptiveColor({ light: SAGE.accent, dark: SAGE[400] }),
+    primary: adaptiveColor({ light: SAGE[500], dark: SAGE[400] }),
     onPrimary: adaptiveColor({ light: NEUTRAL.white, dark: "#1a2a1a" }),
-    pressed: adaptiveColor({ light: SAGE.ink, dark: SAGE[500] }),
+    pressed: adaptiveColor({ light: SAGE[600], dark: SAGE[500] }),
     soft: adaptiveColor({ light: SAGE.tint, dark: "#142414" }),
-    onSoft: adaptiveColor({ light: SAGE.accent, dark: SAGE[300] }),
+    onSoft: adaptiveColor({ light: SAGE[700], dark: SAGE[300] }),
   },
   surface: {
     canvas: adaptiveColor({ light: NEUTRAL.white, dark: "#0f1a0f" }),

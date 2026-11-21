@@ -31,6 +31,16 @@ export default function SettingsGroupLayout() {
         }}
       />
       <Stack.Screen
+        name="account"
+        options={{
+          headerShown: true,
+          title: "Account",
+          freezeOnBlur: true,
+          headerBackButtonDisplayMode: "minimal",
+          animation: "slide_from_right",
+        }}
+      />
+      <Stack.Screen
         name="language"
         options={{
           headerShown: true,
@@ -132,6 +142,15 @@ export default function SettingsGroupLayout() {
           title: t("developer.courseExercises"),
           freezeOnBlur: true,
           headerBackButtonDisplayMode: "minimal",
+          animation: "slide_from_right",
+        }}
+      />
+      {/* ponytail: Happi mascot 2D turnaround playground */}
+      <Stack.Screen
+        name="happi-playground"
+        options={{
+          headerShown: false,
+          freezeOnBlur: true,
           animation: "slide_from_right",
         }}
       />

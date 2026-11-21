@@ -3,6 +3,7 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
+import { Button } from '@/src/components/ui/Button';
 import type { ReflectionData } from '@/src/domains/onboarding/domain/types';
 import { useTranslation } from 'react-i18next';
 import { TRAP_LABEL_KEYS, fromTrapType } from '@/src/domains/exercises/domain/trap';
@@ -68,12 +69,14 @@ export function ReflectionsSection({
           <Pressable onPress={onLater} className="min-h-11 px-2 justify-center">
             <Text className="text-t-foot font-medium text-happy-label-3">Later</Text>
           </Pressable>
-          <Pressable
+          <Button
+            label="Save"
+            size="sm"
+            fullWidth={false}
+            width={76}
+            height={36}
             onPress={onSave}
-            className="min-h-9 px-4 justify-center items-center rounded-pill bg-happy-ink border-b-[3px] border-b-sage-700"
-          >
-            <Text className="text-t-foot font-bold text-white">Save</Text>
-          </Pressable>
+          />
         </View>
       )}
     </View>

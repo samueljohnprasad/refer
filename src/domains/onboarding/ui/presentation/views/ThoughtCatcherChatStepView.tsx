@@ -4,6 +4,7 @@
 import React, { useRef, useEffect } from 'react';
 import { View, ScrollView, Text, Pressable } from 'react-native';
 import Animated, { LinearTransition, Easing, withTiming } from 'react-native-reanimated';
+import { Button } from '@/src/components/ui/Button';
 import { GoalId } from '../../../domain/enums';
 import type { ChatMessage } from '../../../domain/types';
 import type { HappiGuideMotion } from '../../containers/useHappiGuideMotion';
@@ -49,7 +50,7 @@ export function ThoughtCatcherChatStepView({
   footerReplyView,
 }: ThoughtCatcherChatStepViewProps): React.JSX.Element {
   // keeps the latest line above the footer, matching the prototype's ResizeObserver-driven scroll()
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<React.ElementRef<typeof ScrollView>>(null);
   useEffect(() => {
     scrollRef.current?.scrollToEnd({ animated: true });
   }, [messages.length, isTyping]);
@@ -98,13 +99,14 @@ export function ThoughtCatcherChatStepView({
       )}
 
       {isHeroPhase ? (
-        <Pressable
-          onPress={onShowMe}
-          className="w-full min-h-[56px] mx-6 mb-6 bg-happy-ink rounded-pill items-center justify-center border-b-4 border-happy-accent active:translate-y-1 active:border-b-0"
-          accessibilityRole="button"
-        >
-          <Text className="text-white text-t-body font-bold">Show me</Text>
-        </Pressable>
+        <View className="mx-6 mb-6">
+          <Button
+            label="Show me"
+            size="lg"
+            fullWidth
+            onPress={onShowMe}
+          />
+        </View>
       ) : (
         <View className="px-4 pb-4 pt-2 bg-happy-surface/95 border-t border-happy-sep">
           {footerReplyView}

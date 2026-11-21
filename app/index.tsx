@@ -1,7 +1,8 @@
 import React, { useRef, useEffect } from "react";
-import { View } from "react-native";
+import { View, Pressable, Text } from "react-native";
 import { Redirect, router } from "expo-router";
 import { useAuth } from "@/src/context/AuthContext";
+import { useOnboardingStatus } from "@/hooks/data/useOnboardingStatus";
 import BeginButton from "@/src/components/BeginButton";
 import SignInBottomSheet from "@/src/components/SignInBottomSheet";
 import { BottomSheetModal } from "@gorhom/bottom-sheet";
@@ -20,6 +21,7 @@ import WelcomeHeroVisual from "@/src/screens/OnboardingScreen/components/Welcome
 
 export default function Home(): React.JSX.Element {
   const { session, loading, ensureAnonymousSession } = useAuth();
+  const onboarding = useOnboardingStatus();
   const sheetRef = useRef<BottomSheetModal>(null);
 
   // Animation values
@@ -73,12 +75,17 @@ export default function Home(): React.JSX.Element {
     buttonScale.value = withSpring(1, { damping: 15, stiffness: 400 });
   };
 
-  if (loading) {
+  if (loading || onboarding.loading) {
     return (
       <View className="flex-1 w-full h-full bg-white items-center justify-center">
         <Loading />
       </View>
     );
+  }
+
+  // ponytail: if onboarding completed, allow user directly into home without login
+  if (onboarding.completed) {
+    return <Redirect href="/tabs/(tabs)/home" />;
   }
 
   if (session) {
@@ -101,6 +108,15 @@ export default function Home(): React.JSX.Element {
             onPressIn={handlePressIn}
             onPressOut={handlePressOut}
           />
+          <Pressable
+            hitSlop={8}
+            onPress={() => router.replace("/tabs/(tabs)/home")}
+            className="items-center py-2"
+          >
+            <Text className="text-t-foot font-semibold text-happy-label-3">
+              Explore without signing in
+            </Text>
+          </Pressable>
         </Animated.View>
       </View>
 

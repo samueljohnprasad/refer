@@ -1,6 +1,7 @@
 // ponytail: exact Saved Keepsake & Inline Reminder View matching .agents/onboarding.html and happy-ui tokens
 import React from 'react';
-import { View, ScrollView, Pressable, Text } from 'react-native';
+import { View, ScrollView, Text } from 'react-native';
+import { Button } from '@/src/components/ui/Button';
 import { ReminderPreset } from '../../../domain/enums';
 import type { ReflectionData } from '../../../domain/types';
 import type { ReminderStatus } from '../../containers/hooks/useReminderSelection';
@@ -37,13 +38,13 @@ export function SavedKeepsakeStepView({
       </ScrollView>
 
       {/* Chunky primary Go to Home button matching prototype */}
-      <Pressable
+      <Button
+        label="Go to Home"
+        size="lg"
+        fullWidth
         onPress={onGoHome}
-        className="w-full min-h-[56px] bg-happy-ink rounded-pill items-center justify-center border-b-4 border-happy-accent active:translate-y-1 active:border-b-0 mt-2"
-        accessibilityRole="button"
-      >
-        <Text className="text-white text-t-body font-bold">Go to Home</Text>
-      </Pressable>
+        className="mt-2"
+      />
     </View>
   );
 }

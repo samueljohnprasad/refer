@@ -125,10 +125,7 @@ export function ExercisesTabHeader({
       <SafeAreaView edges={["top"]}>
         <View className="px-4 pb-3 pt-2">
           <View className="mb-2">
-            <View className="flex-row items-center justify-between min-h-[44px]">
-              <Text className="happy-font-heading text-[28px] leading-[32px] tracking-tight text-happy-label">
-                {t("title")}
-              </Text>
+            <View className="flex-row items-center justify-end min-h-[44px]">
               <View className="flex-row items-center gap-1">
                 {completedCount > 0 ? (
                   <View
@@ -234,14 +231,15 @@ const styles = StyleSheet.create({
   },
   tabText: {
     fontSize: 15,
-    fontFamily: "NunitoBold",
   },
   tabTextActive: {
+    fontFamily: "NunitoBold",
     color: "#142414",
     fontWeight: "700",
   },
   tabTextInactive: {
-    color: "#5A5A5A",
+    fontFamily: "NunitoSemiBold",
+    color: "#4B4B4B",
     fontWeight: "600",
   },
 });
