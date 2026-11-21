@@ -40,13 +40,12 @@ export const ExerciseTimelineEmptyState: React.FC<ExerciseTimelineEmptyStateProp
               <Mascot state="panda-bubble" size={96} />
             </View>
           )}
-          {/* ponytail: font matches .agents/exercises.html .empty h1 — Nunito 20pt bold -0.01em */}
+          {/* ponytail: Empty timeline hero title — Fredoka display face */}
           <Text
             style={{
-              fontFamily: "NunitoBold",
+              fontFamily: "Fredoka",
               fontSize: 20,
               lineHeight: 24,
-              letterSpacing: -0.2,
               color: "#142414",
               fontWeight: "700",
               textAlign: "center",

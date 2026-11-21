@@ -41,13 +41,13 @@ export function WeekPresenceStrip({ showedUp, totalEntries }: WeekPresenceStripP
       <Text style={{ fontFamily: 'NunitoBold', fontSize: 13, color: '#44633f', fontWeight: '700' }}>
         This week
       </Text>
-      {/* ponytail: font matches .agents/exercises.html .week h2 — Nunito 24pt bold -0.01em */}
+      {/* ponytail: My Log hero title — Fredoka display face (one display line per screen) */}
       <Text
         style={{
-          fontFamily: 'NunitoBold',
+          fontFamily: 'Fredoka',
           fontSize: 24,
           lineHeight: 28,
-          letterSpacing: -0.24,
+          letterSpacing: -0.3,
           color: '#142414',
           fontWeight: '700',
           marginTop: 4,

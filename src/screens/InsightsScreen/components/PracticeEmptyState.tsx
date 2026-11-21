@@ -144,13 +144,13 @@ export function PracticeEmptyState({ completedCount, onChooseExercise }: Practic
     >
       <View className="items-center">
         <HappiStage motion={motion} size="scene" width={112} />
-        {/* ponytail: font matches .agents/exercises.html .empty.lock h1 — Nunito 24pt bold -0.02em */}
+        {/* ponytail: Practice empty hero title — Fredoka display face */}
         <Text
           style={{
-            fontFamily: "NunitoBold",
-            fontSize: 24,
-            lineHeight: 28,
-            letterSpacing: -0.24,
+            fontFamily: "Fredoka",
+            fontSize: 26,
+            lineHeight: 30,
+            letterSpacing: -0.4,
             color: "#142414",
             fontWeight: "700",
             textAlign: "center",
@@ -166,15 +166,14 @@ export function PracticeEmptyState({ completedCount, onChooseExercise }: Practic
 
       <View className="mt-4 rounded-[24px] bg-happy-tint px-4 pb-4 pt-3">
         <View className="flex-row items-baseline">
-          {/* ponytail: font matches .agents/exercises.html .ghost .n b — Nunito 34pt extra bold -0.02em */}
+          {/* ponytail: hero numeral — Fredoka display face */}
           <Text
             style={{
-              fontFamily: "NunitoExtraBold",
+              fontFamily: "Fredoka",
               fontSize: 34,
               lineHeight: 36,
-              letterSpacing: -0.68,
               color: "#142414",
-              fontWeight: "800",
+              fontWeight: "700",
               marginRight: 6,
             }}
           >

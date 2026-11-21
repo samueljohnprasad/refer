@@ -84,13 +84,13 @@ export function LessonsChatPicker({ exercises, recentIds, onStart }: LessonsChat
                 borderRightColor: '#f2f8ef',
               }}
             />
-            {/* ponytail: font matches .agents/exercises.html .say h1 — Nunito 24pt bold -0.01em */}
-            <Text style={{ fontFamily: 'NunitoBold', fontSize: 24, lineHeight: 28, letterSpacing: -0.24, color: '#142414', fontWeight: '700' }}>
-              What's on your mind?
+            {/* ponytail: Happi hero heading — Fredoka display face (one display line per screen) */}
+            <Text style={{ fontFamily: 'Fredoka', fontSize: 24, lineHeight: 28, color: '#142414', fontWeight: '700' }}>
+              What’s on your mind?
             </Text>
             {/* ponytail: font matches .agents/exercises.html .say p — Nunito 15pt semi-bold */}
             <Text style={{ fontFamily: 'NunitoSemiBold', fontSize: 15, lineHeight: 20, color: '#4b4b4b', marginTop: 2, fontWeight: '600' }}>
-              Pick the closest. I'll suggest one.
+              Pick the closest. I’ll suggest one.
             </Text>
           </View>
         </View>
