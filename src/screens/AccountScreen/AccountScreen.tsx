@@ -68,19 +68,19 @@ export function AccountScreen(): React.JSX.Element {
 
   return (
     <View className="flex-1 bg-happy-surface-2">
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 48 }}>
-        <View className="items-center gap-1 px-4 pt-4 pb-6 bg-happy-tint">
-          <View className="w-24 h-24 rounded-full overflow-hidden bg-happy-bg items-center justify-center">
-            <HappiIcon pose={ActingPose.Content} size={96} />
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 64 }}>
+        <View className="items-center gap-1 px-4 pt-2 pb-6 bg-happy-tint rounded-b-[28px]">
+          <View className="w-24 h-24 rounded-full overflow-hidden bg-white shadow-sm border border-happy-sep/50 items-center justify-center">
+            <HappiIcon pose={ActingPose.Content} size={76} />
           </View>
-          <Text className="text-t-h font-bold text-happy-label mt-2">
+          <Text className="font-display text-t-h font-extrabold text-happy-label mt-2">
             {isGuest ? 'Guest Profile' : "You're signed in"}
           </Text>
-          <Text className="text-t-foot text-happy-label-2 text-center px-4">
+          <Text className="text-t-foot font-medium text-happy-label-2 text-center px-6 mt-0.5">
             {isGuest ? 'Sign in so your reflections survive a new phone' : `Joined ${joinedLabel}`}
           </Text>
           {isGuest && (
-            <View className="w-full mt-3 px-4">
+            <View className="w-full mt-4 px-2 max-w-sm">
               <Button
                 label="Sign in to save progress"
                 size="md"
@@ -91,40 +91,46 @@ export function AccountScreen(): React.JSX.Element {
           )}
         </View>
 
-        <View className="px-4 pt-4">
-          <Text className="text-t-foot font-medium text-happy-label-2 mb-2">Your practice</Text>
-          <View className="flex-row gap-2">
-            <View className="flex-1 px-4 py-4 rounded-2xl bg-happy-bg">
-              <Text className="text-t-cap text-happy-label-2">Practices completed</Text>
-              <Text className="font-display text-t-num font-semibold text-happy-label mt-0.5">{lifetimeCount}</Text>
+        <View className="px-4 pt-5">
+          <Text className="text-t-foot font-semibold text-happy-label-2 mb-2 px-1">Your practice</Text>
+          <View className="flex-row gap-3">
+            <View className="flex-1 p-4 rounded-[24px] bg-happy-surface border border-happy-sep/50">
+              <Text className="text-t-cap font-semibold text-happy-label-2">Practices completed</Text>
+              <Text className="font-display text-t-title font-bold text-happy-label mt-1">{lifetimeCount}</Text>
             </View>
-            <View className="flex-1 px-4 py-4 rounded-2xl bg-happy-bg">
-              <Text className="text-t-cap text-happy-label-2">This week</Text>
-              <View className="flex-row items-center gap-2 mt-0.5">
-                <ProgressRing value={weeklyCount} goal={WEEKLY_GOAL} size={22} trackColor="#e5e5e5" />
-                <Text className="font-display text-t-num font-semibold text-happy-label">{weeklyCount} of {WEEKLY_GOAL}</Text>
+            <View className="flex-1 p-4 rounded-[24px] bg-happy-surface border border-happy-sep/50">
+              <Text className="text-t-cap font-semibold text-happy-label-2">This week</Text>
+              <View className="flex-row items-center gap-2 mt-1">
+                <ProgressRing value={weeklyCount} goal={WEEKLY_GOAL} size={22} trackColor="#e5e5e5" valueColor="#44633f" />
+                <Text className="font-display text-t-lead font-bold text-happy-label">{weeklyCount} of {WEEKLY_GOAL}</Text>
               </View>
             </View>
           </View>
 
-          <Text className="text-t-foot font-medium text-happy-label-2 mt-4 mb-2">Reminders</Text>
-          <View className="rounded-2xl bg-happy-bg px-4">
-            <View className="flex-row items-center justify-between min-h-14 border-b-2 border-happy-sep">
-              <Text className="text-t-body text-happy-label">Daily reminder</Text>
-              <Switch value={reminderEnabled} onValueChange={handleToggleReminder} />
-            </View>
-          </View>
-
-          <Text className="text-t-foot font-medium text-happy-label-2 mt-4 mb-2">Your data</Text>
-          <View className="rounded-2xl bg-happy-bg px-4">
+          <Text className="text-t-foot font-semibold text-happy-label-2 mt-6 mb-2 px-1">Reminders</Text>
+          <View className="rounded-[24px] bg-happy-surface px-4 border border-happy-sep/50">
             <View className="flex-row items-center justify-between min-h-14">
-              <Text className="text-t-body text-happy-label">Backup</Text>
-              <Text className="text-t-sub font-medium text-happy-label-2">Backed up just now</Text>
+              <Text className="text-t-body font-semibold text-happy-label">Daily reminder</Text>
+              <Switch
+                value={reminderEnabled}
+                onValueChange={handleToggleReminder}
+                trackColor={{ false: '#e5e5e5', true: '#44633f' }}
+                thumbColor="#ffffff"
+                ios_backgroundColor="#e5e5e5"
+              />
             </View>
           </View>
 
-          <Text className="text-t-foot font-medium text-happy-label-2 mt-4 mb-2">Account</Text>
-          <View className="rounded-2xl bg-happy-bg px-4">
+          <Text className="text-t-foot font-semibold text-happy-label-2 mt-6 mb-2 px-1">Your data</Text>
+          <View className="rounded-[24px] bg-happy-surface px-4 border border-happy-sep/50">
+            <View className="flex-row items-center justify-between min-h-14">
+              <Text className="text-t-body font-semibold text-happy-label">Backup</Text>
+              <Text className="text-t-sub font-medium text-happy-label-3">Backed up just now</Text>
+            </View>
+          </View>
+
+          <Text className="text-t-foot font-semibold text-happy-label-2 mt-6 mb-2 px-1">Account</Text>
+          <View className="rounded-[24px] bg-happy-surface px-4 border border-happy-sep/50">
             {isGuest ? (
               <Pressable
                 onPress={() => signInSheetRef.current?.present()}
@@ -134,14 +140,14 @@ export function AccountScreen(): React.JSX.Element {
               </Pressable>
             ) : (
               <Pressable onPress={() => setShowSignOutConfirm(true)} className="min-h-14 justify-center">
-                <Text className="text-t-body text-happy-label">Sign out</Text>
+                <Text className="text-t-body font-semibold text-happy-label">Sign out</Text>
               </Pressable>
             )}
           </View>
 
-          <View className="mt-4 rounded-2xl bg-happy-bg px-4">
+          <View className="mt-4 rounded-[24px] bg-happy-surface px-4 border border-happy-sep/50">
             <Pressable onPress={() => setShowDeleteConfirm(true)} className="min-h-14 justify-center">
-              <Text className="text-t-body text-happy-danger">Delete account</Text>
+              <Text className="text-t-body font-semibold text-happy-danger">Delete account</Text>
             </Pressable>
           </View>
         </View>
