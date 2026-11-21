@@ -57,6 +57,14 @@ export default function TrackingGroupLayout() {
           animation: "slide_from_right",
         }}
       />
+      <Stack.Screen
+        name="sprout-stats"
+        options={{
+          headerShown: false,
+          title: "Sprout Stats",
+          animation: "slide_from_right",
+        }}
+      />
     </Stack>
   );
 }

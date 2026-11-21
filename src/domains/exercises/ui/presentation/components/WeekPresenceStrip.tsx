@@ -38,11 +38,32 @@ export function WeekPresenceStrip({ showedUp, totalEntries }: WeekPresenceStripP
 
   return (
     <View className="p-4 rounded-[20px] bg-happy-tint">
-      <Text className="text-[13px] happy-font-body-bold text-happy-accent">This week</Text>
-      <Text className="mt-1 happy-font-heading text-[24px] leading-[28px] tracking-tight text-happy-label">
+      <Text style={{ fontFamily: 'NunitoBold', fontSize: 13, color: '#44633f', fontWeight: '700' }}>
+        This week
+      </Text>
+      {/* ponytail: font matches .agents/exercises.html .week h2 — Nunito 24pt bold -0.01em */}
+      <Text
+        style={{
+          fontFamily: 'NunitoBold',
+          fontSize: 24,
+          lineHeight: 28,
+          letterSpacing: -0.24,
+          color: '#142414',
+          fontWeight: '700',
+          marginTop: 4,
+        }}
+      >
         {count === 0 ? 'A fresh week.' : `You practised on ${count} ${count === 1 ? 'day' : 'days'}.`}
       </Text>
-      <Text className="mt-1 happy-font-body-medium text-[15px] leading-[20px] text-happy-label-2">
+      <Text
+        style={{
+          fontFamily: 'NunitoMedium',
+          fontSize: 15,
+          lineHeight: 20,
+          color: '#4b4b4b',
+          marginTop: 4,
+        }}
+      >
         {totalEntries !== undefined && totalEntries > 0
           ? `${totalEntries} ${totalEntries === 1 ? 'entry' : 'entries'} below, newest first.`
           : count === 0

@@ -21,12 +21,23 @@ export function PracticeNextCard({ exercise }: { exercise: ExerciseConfig<any> }
           <ExerciseArt type={exercise.type} />
         </View>
         <View className="flex-1 min-w-0">
-          <Text className="text-[13px] happy-font-body-bold text-happy-accent">Not tried yet</Text>
-          <Text className="happy-font-body-bold text-[17px] leading-[21px] text-happy-label" numberOfLines={1}>{exercise.title}</Text>
-          <Text className="mt-0.5 text-[13px] happy-font-body-semibold text-happy-label-2">{exercise.duration}</Text>
+          <Text style={{ fontFamily: 'NunitoBold', fontSize: 13, color: '#44633f', fontWeight: '700' }}>
+            Not tried yet
+          </Text>
+          <Text
+            style={{ fontFamily: 'NunitoBold', fontSize: 17, lineHeight: 21, color: '#142414', fontWeight: '700', marginTop: 2 }}
+            numberOfLines={1}
+          >
+            {exercise.title}
+          </Text>
+          <Text style={{ fontFamily: 'NunitoMedium', fontSize: 13, color: '#4b4b4b', marginTop: 2 }}>
+            {exercise.duration}
+          </Text>
         </View>
-        <View className="min-h-[44px] px-4 justify-center items-center rounded-full bg-happy-accent">
-          <Text className="text-[13px] happy-font-body-bold text-white">Try it</Text>
+        <View className="min-h-[44px] px-5 justify-center items-center rounded-full bg-happy-ink">
+          <Text style={{ fontFamily: 'NunitoBold', fontSize: 13, color: '#ffffff', fontWeight: '700' }}>
+            Try it
+          </Text>
         </View>
       </Pressable>
     </CircularRevealWrapper>

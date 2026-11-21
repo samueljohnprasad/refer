@@ -32,6 +32,15 @@ export function SettingsTestComponentsSection() {
       />
       <SettingsItem
         icon={StarIcon}
+        title="Sprout Stats (Garden & Chart)"
+        subtitle="Mindful minutes morphing chart"
+        onPress={() => {
+          Haptics.selectionAsync();
+          router.push("/tabs/screens/sprout-stats" as any);
+        }}
+      />
+      <SettingsItem
+        icon={StarIcon}
         title="Test Graph Components"
         subtitle="View mock graph and UI components"
         onPress={() => {

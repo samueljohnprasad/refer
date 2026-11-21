@@ -40,10 +40,31 @@ export const ExerciseTimelineEmptyState: React.FC<ExerciseTimelineEmptyStateProp
               <Mascot state="panda-bubble" size={96} />
             </View>
           )}
-          <Text className="happy-font-body-bold text-[20px] leading-[26px] text-happy-label text-center">
+          {/* ponytail: font matches .agents/exercises.html .empty h1 — Nunito 20pt bold -0.01em */}
+          <Text
+            style={{
+              fontFamily: "NunitoBold",
+              fontSize: 20,
+              lineHeight: 24,
+              letterSpacing: -0.2,
+              color: "#142414",
+              fontWeight: "700",
+              textAlign: "center",
+            }}
+          >
             {title}
           </Text>
-          <Text className="happy-font-body-medium text-[15px] leading-[21px] mt-2 mb-6 text-center text-happy-label-2">
+          <Text
+            style={{
+              fontFamily: "NunitoMedium",
+              fontSize: 15,
+              lineHeight: 21,
+              marginTop: 8,
+              marginBottom: 24,
+              textAlign: "center",
+              color: "#4b4b4b",
+            }}
+          >
             {description}
           </Text>
           <Button

@@ -86,7 +86,7 @@ export default function InsightsScreen({ embed = false, onChooseExercise }: Insi
         headerShadowVisible: false,
         headerBackButtonDisplayMode: "minimal",
         headerRight: isLocked
-          ? () => <View style={{ width: 0, height: 0 }} />
+          ? () => null
           : () => (
               <TimeRangeSelector value={timeRange} onChange={setTimeRange} />
             ),
@@ -144,7 +144,8 @@ export default function InsightsScreen({ embed = false, onChooseExercise }: Insi
         contentContainerStyle={{ paddingBottom: 120, paddingTop: 16 }}
       >
         <View className="flex-row items-center justify-between px-4 mb-2">
-          <Text className="happy-font-heading text-[24px] leading-tight text-happy-label">
+          {/* ponytail: font matches .agents/exercises.html .ph h2 — Nunito 20pt bold -0.01em */}
+          <Text style={{ fontFamily: "NunitoBold", fontSize: 20, lineHeight: 24, letterSpacing: -0.2, color: "#142414", fontWeight: "700" }}>
             {t("timelineAnalytics.title")}
           </Text>
           <TimeRangeSelector value={timeRange} onChange={setTimeRange} />
@@ -172,7 +173,8 @@ export default function InsightsScreen({ embed = false, onChooseExercise }: Insi
           <MoodWeekSection start={startOfWeekDate} end={endOfWeekDate} />
         </View>
         <View className="px-4 mt-7">
-          <Text className="text-[20px] happy-font-body-bold tracking-tight text-happy-label mb-3">
+          {/* ponytail: font matches .agents/exercises.html h2.sec — Nunito 20pt bold -0.01em */}
+          <Text style={{ fontFamily: "NunitoBold", fontSize: 20, lineHeight: 24, letterSpacing: -0.2, color: "#142414", fontWeight: "700", marginBottom: 12 }}>
             {t("timelineAnalytics.byTopic", { defaultValue: "By topic" })}
           </Text>
           <View className="flex-row flex-wrap gap-2">
@@ -197,8 +199,7 @@ function MoodWeekSection({ start, end }: { start: Date; end: Date }) {
   return (
     <PracticeMoodChart
       week={week}
-      title={t("timelineAnalytics.moodTrends", { defaultValue: "Mood this week" })}
-      caption={t("timelineAnalytics.moodCaption", { defaultValue: "Mood you logged each day, out of 5. A leaf marks a day you practised." })}
+      title={t("timelineAnalytics.moodThisWeek", { defaultValue: "Mood this week" })}
     />
   );
 }

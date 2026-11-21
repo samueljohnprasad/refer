@@ -62,25 +62,25 @@ export function TimelineEntryCard(props: TimelineEntryCardProps): React.JSX.Elem
 
         <View className="flex-1 min-w-0">
           <View className="flex-row items-baseline justify-between gap-2">
-            <Text className="text-[17px] happy-font-body-bold leading-[21px] text-happy-label" numberOfLines={1}>{title}</Text>
-            <Text className="text-[12px] happy-font-body-bold text-happy-label-3">{timeLabel}</Text>
+            <Text style={{ fontFamily: 'NunitoBold', fontSize: 17, lineHeight: 21, color: '#142414', fontWeight: '700' }} numberOfLines={1}>{title}</Text>
+            <Text style={{ fontFamily: 'NunitoBold', fontSize: 12, color: '#767676', fontWeight: '700' }}>{timeLabel}</Text>
           </View>
 
           {!isExpanded && collapsedPreviewText && (
-            <Text className="text-[15px] happy-font-body-medium leading-[20px] text-happy-label-2 mt-0.5" numberOfLines={2}>
+            <Text style={{ fontFamily: 'NunitoMedium', fontSize: 15, lineHeight: 20, color: '#4b4b4b', marginTop: 2 }} numberOfLines={2}>
               "{collapsedPreviewText}"
             </Text>
           )}
           {!isExpanded && !collapsedPreviewText && moveTrack && (
             <View className="flex-row items-center gap-2 mt-2">
               <MoveTrack before={moveTrack.before} after={moveTrack.after} tone={moveTrack.tone} />
-              <Text className="text-[13px] happy-font-body-bold text-happy-label-2" numberOfLines={1}>
+              <Text style={{ fontFamily: 'NunitoBold', fontSize: 13, color: '#4b4b4b', fontWeight: '700' }} numberOfLines={1}>
                 {moveTrack.label} went {moveTrack.after < moveTrack.before ? 'down' : moveTrack.after > moveTrack.before ? 'up' : 'nowhere'}, {moveTrack.before} to {moveTrack.after}
               </Text>
             </View>
           )}
           {!isExpanded && !collapsedPreviewText && !moveTrack && inProgressText && (
-            <Text className="text-[15px] happy-font-body-medium text-happy-label-2 mt-0.5">{inProgressText}</Text>
+            <Text style={{ fontFamily: 'NunitoMedium', fontSize: 15, color: '#4b4b4b', marginTop: 2 }}>{inProgressText}</Text>
           )}
         </View>
 
@@ -102,7 +102,7 @@ export function TimelineEntryCard(props: TimelineEntryCardProps): React.JSX.Elem
           {gratitudeEntries && gratitudeEntries.length > 0 && <GratitudeList entries={gratitudeEntries} />}
 
           <Pressable onPress={onOpenAgain} className="self-start min-h-[44px] justify-center">
-            <Text className="text-[13px] happy-font-body-bold text-happy-accent">Do it again →</Text>
+            <Text style={{ fontFamily: 'NunitoBold', fontSize: 13, color: '#44633f', fontWeight: '700' }}>Do it again →</Text>
           </Pressable>
         </View>
       )}

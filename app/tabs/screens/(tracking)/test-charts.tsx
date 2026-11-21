@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { ScrollView, View } from "react-native";
-import { Stack } from "expo-router";
+import { router, Stack } from "expo-router";
 import { EmotionRadarChart } from "@/src/components/charts/EmotionRadarChart";
 import { LifeDomainBalanceWheel } from "@/src/components/charts/LifeDomainBalanceWheel";
 import { Text } from "@/src/components/ui/Text";
@@ -93,6 +93,30 @@ export default function TestChartsScreen() {
         contentContainerStyle={{ padding: 16, paddingBottom: 100 }}
         showsVerticalScrollIndicator={false}
       >
+        <TouchableOpacity
+          onPress={() => router.push("/tabs/screens/sprout-stats" as never)}
+          style={{
+            padding: 16,
+            backgroundColor: "#FCF8F1",
+            borderRadius: 16,
+            borderWidth: 2,
+            borderColor: "#E7DED0",
+            marginBottom: 16,
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <View>
+            <Text style={{ fontFamily: "Fredoka", fontSize: 18, color: "#2A2633", fontWeight: "700" }}>
+              🌱 Sprout Stats (Garden & Chart)
+            </Text>
+            <Text style={{ fontFamily: "NunitoMedium", fontSize: 13, color: "#7D7488", marginTop: 2 }}>
+              Native Cook morphing habit plants & bars
+            </Text>
+          </View>
+        </TouchableOpacity>
+
         <TouchableOpacity
           onPress={(e) =>
             navigateWithReveal(e, "/tabs/screens/reveal-destination", "#4ECDC4")

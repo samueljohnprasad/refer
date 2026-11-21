@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useCallback, useEffect, useMemo, useState, Suspense, type ReactElement } from "react";
 import { ScrollView, View } from "react-native";
+import Animated, { FadeIn } from "react-native-reanimated";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getExerciseConfig, getExercisesGrouped } from "@/src/data/exerciseRegistry";
@@ -113,40 +114,42 @@ export default function ExercisesScreen(): ReactElement {
         }}
       />
       {activeTab === "discover" ? (
-        <ScrollView
-          className="flex-1 bg-white"
-          contentInsetAdjustmentBehavior="automatic"
-          scrollEventThrottle={16}
-          contentContainerStyle={{ paddingTop: 16, paddingBottom: insets.bottom + 120, paddingHorizontal: 16 }}
-          showsVerticalScrollIndicator={false}
-        >
-          {recommendation && getExerciseConfig(recommendation.exerciseType) ? null : null}
-          {exerciseGroups.length === 0 ? <EmptyDiscoverState /> : (
-            <>
-              <LessonsChatPicker exercises={allExercises} recentIds={recentIds} onStart={handleExercisePress} />
-              <JumpBackInShelf
-                items={jumpBackInItems}
-                onPress={handleExercisePress}
-                title={completion ? t("runtime.practiceAgain") : undefined}
-              />
-              <ExerciseLibrary groups={exerciseGroups} excludedExerciseTypes={jumpBackInTypes} onPress={handleExercisePress} />
-              <HelpRowWithSheet />
-            </>
-          )}
-        </ScrollView>
+        <Animated.View entering={FadeIn.duration(180)} className="flex-1">
+          <ScrollView
+            className="flex-1 bg-white"
+            contentInsetAdjustmentBehavior="automatic"
+            scrollEventThrottle={16}
+            contentContainerStyle={{ paddingTop: 16, paddingBottom: insets.bottom + 120, paddingHorizontal: 16 }}
+            showsVerticalScrollIndicator={false}
+          >
+            {recommendation && getExerciseConfig(recommendation.exerciseType) ? null : null}
+            {exerciseGroups.length === 0 ? <EmptyDiscoverState /> : (
+              <>
+                <LessonsChatPicker exercises={allExercises} recentIds={recentIds} onStart={handleExercisePress} />
+                <JumpBackInShelf
+                  items={jumpBackInItems}
+                  onPress={handleExercisePress}
+                  title={completion ? t("runtime.practiceAgain") : undefined}
+                />
+                <ExerciseLibrary groups={exerciseGroups} excludedExerciseTypes={jumpBackInTypes} onPress={handleExercisePress} />
+                <HelpRowWithSheet />
+              </>
+            )}
+          </ScrollView>
+        </Animated.View>
       ) : activeTab === "log" ? (
-        <View className="flex-1 bg-white">
+        <Animated.View entering={FadeIn.duration(180)} className="flex-1 bg-white">
           <Suspense fallback={<TimelineSkeleton />}>
             <ExerciseTimeline
               onPressItem={handleLogPress}
               header={<WeekPresenceStrip showedUp={showedUp ?? new Set()} totalEntries={completedCount} />}
             />
           </Suspense>
-        </View>
+        </Animated.View>
       ) : (
-        <View className="flex-1 bg-white">
+        <Animated.View entering={FadeIn.duration(180)} className="flex-1 bg-white">
           <InsightsScreen embed onChooseExercise={() => handleTabPress("discover")} />
-        </View>
+        </Animated.View>
       )}
     </>
   );

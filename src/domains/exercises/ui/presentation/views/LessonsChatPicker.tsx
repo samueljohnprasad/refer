@@ -84,8 +84,14 @@ export function LessonsChatPicker({ exercises, recentIds, onStart }: LessonsChat
                 borderRightColor: '#f2f8ef',
               }}
             />
-            <Text className="happy-font-body-bold text-t-h leading-[28px] text-happy-label">What's on your mind?</Text>
-            <Text className="happy-font-body-medium text-t-sub leading-[20px] text-happy-label-2 mt-0.5">Pick the closest. I'll suggest one.</Text>
+            {/* ponytail: font matches .agents/exercises.html .say h1 — Nunito 24pt bold -0.01em */}
+            <Text style={{ fontFamily: 'NunitoBold', fontSize: 24, lineHeight: 28, letterSpacing: -0.24, color: '#142414', fontWeight: '700' }}>
+              What's on your mind?
+            </Text>
+            {/* ponytail: font matches .agents/exercises.html .say p — Nunito 15pt semi-bold */}
+            <Text style={{ fontFamily: 'NunitoSemiBold', fontSize: 15, lineHeight: 20, color: '#4b4b4b', marginTop: 2, fontWeight: '600' }}>
+              Pick the closest. I'll suggest one.
+            </Text>
           </View>
         </View>
 
