@@ -10,14 +10,13 @@ import { TouchableGlass } from "@/src/components/touchable-glass";
 import { SEMANTIC_COLORS } from "@/src/theme/colors";
 import { HelpSheetModal } from "@/src/domains/home/ui/containers/HelpRowWithSheet";
 
-type ExercisesTab = "discover" | "log";
+export type ExercisesTab = "discover" | "log" | "practice";
 
 interface ExercisesTabHeaderProps {
   activeTab: ExercisesTab;
   completedCount: number;
   tabPillStyle: AnimatedStyle<ViewStyle>;
   onTabChange: (tab: ExercisesTab) => void;
-  onPracticePress: () => void;
 }
 
 export function ExercisesTabHeader({
@@ -25,7 +24,6 @@ export function ExercisesTabHeader({
   completedCount,
   tabPillStyle,
   onTabChange,
-  onPracticePress,
 }: ExercisesTabHeaderProps) {
   const { t } = useTranslation("exercises");
   const [helpOpen, setHelpOpen] = useState(false);
@@ -37,7 +35,7 @@ export function ExercisesTabHeader({
   const selectionHandlers: Record<string, () => void> = {
     discover: () => onTabChange("discover"),
     log: () => onTabChange("log"),
-    practice: onPracticePress,
+    practice: () => onTabChange("practice"),
   };
 
   return (

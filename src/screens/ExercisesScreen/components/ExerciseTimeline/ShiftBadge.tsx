@@ -9,11 +9,10 @@
  */
 
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/src/components/ui/Text";
 import { MoveTrack } from "@/src/domains/exercises/ui/presentation/components/MoveTrack";
 import { moveTone } from "@/src/domains/exercises/domain/timelineEntry";
-import { APP_FONT_FAMILIES } from "@/src/theme/typography";
-import { SEMANTIC_COLORS } from "@/src/theme/colors";
 
 interface ShiftBadgeProps {
   /** Human label like "Distress", "Calm", "Anxiety" */
@@ -31,7 +30,7 @@ const ShiftBadge: React.FC<ShiftBadgeProps> = React.memo(
     const hasBoth = before !== undefined && after !== undefined;
     if (!hasBoth) {
       return (
-        <Text style={styles.text}>{`${label}: ${before ?? after}`}</Text>
+        <Text className="text-[11px] leading-[14px] happy-font-body-semibold text-happy-label-2">{`${label}: ${before ?? after}`}</Text>
       );
     }
 
@@ -39,9 +38,9 @@ const ShiftBadge: React.FC<ShiftBadgeProps> = React.memo(
     const accessibleText = `${label} went ${direction}, ${before} to ${after}`;
 
     return (
-      <View style={styles.row} accessibilityRole="text" accessibilityLabel={accessibleText}>
+      <View className="flex-row items-center gap-1.5 self-start" accessibilityRole="text" accessibilityLabel={accessibleText}>
         <MoveTrack before={before!} after={after!} tone={moveTone(label, before!, after!)} />
-        <Text style={styles.text}>{`${label} ${before} → ${after}`}</Text>
+        <Text className="text-[11px] leading-[14px] happy-font-body-semibold text-happy-label-2">{`${label} ${before} → ${after}`}</Text>
       </View>
     );
   },
@@ -49,18 +48,3 @@ const ShiftBadge: React.FC<ShiftBadgeProps> = React.memo(
 
 ShiftBadge.displayName = "ShiftBadge";
 export { ShiftBadge };
-
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-    alignSelf: "flex-start",
-  },
-  text: {
-    fontFamily: APP_FONT_FAMILIES.semiBold,
-    fontSize: 11,
-    lineHeight: 14,
-    color: SEMANTIC_COLORS.text.secondary,
-  },
-});

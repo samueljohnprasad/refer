@@ -1,7 +1,8 @@
 // ponytail: pure JSX for .agents/exercises.html's `chart()` — props in, SVG out. A line of the days
 // you logged, a leaf under days you practised, numbers only on today and the brightest day.
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '@/src/components/ui/Text';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import Svg, { Circle, Defs, G, Line, LinearGradient, Path, Stop, Text as SvgText } from 'react-native-svg';
 import { CHART_H, CHART_W, moodY, type MoodWeek } from '../domain/moodWeek';
@@ -26,8 +27,8 @@ export function PracticeMoodChart({ week, title, caption }: PracticeMoodChartPro
 
   return (
     <View>
-      <Text className="text-t-lead font-bold tracking-tight text-happy-label">{title}</Text>
-      <Text className="mt-1 text-t-sub font-semibold text-happy-label-2">{sub}</Text>
+      <Text className="text-[20px] happy-font-body-bold tracking-tight text-happy-label">{title}</Text>
+      <Text className="mt-1 text-[15px] happy-font-body-semibold text-happy-label-2">{sub}</Text>
 
       <Animated.View entering={FadeIn.duration(600)} style={{ aspectRatio: CHART_W / CHART_H }} className="w-full mt-2">
         <Svg width="100%" height="100%" viewBox={`0 0 ${CHART_W} ${CHART_H}`} accessibilityLabel={`Mood you logged this week, out of 5. ${spoken}`}>
@@ -66,7 +67,7 @@ export function PracticeMoodChart({ week, title, caption }: PracticeMoodChartPro
         </Svg>
       </Animated.View>
 
-      <Text className="mt-3 text-t-cap font-semibold text-happy-label-3">{caption}</Text>
+      <Text className="mt-3 text-[12px] happy-font-body-semibold text-happy-label-3">{caption}</Text>
     </View>
   );
 }

@@ -1,7 +1,8 @@
 // ponytail: matches .agents/exercises.html's `.next` — one exercise you have not tried, one pill.
 // Navigation reuses CircularRevealWrapper like every other exercise card.
 import React from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { Text } from '@/src/components/ui/Text';
 import { CircularRevealWrapper } from '@/src/components/CircularRevealWrapper';
 import { ExerciseArt } from '@/src/domains/exercises/ui/presentation/components/ExerciseArt';
 import { buildExerciseRoute, getCategoryBadgeTheme } from '@/src/screens/ExercisesScreen/exerciseScreenUtils';
@@ -20,12 +21,12 @@ export function PracticeNextCard({ exercise }: { exercise: ExerciseConfig<any> }
           <ExerciseArt type={exercise.type} />
         </View>
         <View className="flex-1 min-w-0">
-          <Text className="text-t-foot font-bold text-happy-accent">Not tried yet</Text>
-          <Text className="font-bold leading-tight text-happy-label" numberOfLines={1}>{exercise.title}</Text>
-          <Text className="mt-0.5 text-t-foot font-semibold text-happy-label-2">{exercise.duration}</Text>
+          <Text className="text-[13px] happy-font-body-bold text-happy-accent">Not tried yet</Text>
+          <Text className="happy-font-body-bold text-[17px] leading-[21px] text-happy-label" numberOfLines={1}>{exercise.title}</Text>
+          <Text className="mt-0.5 text-[13px] happy-font-body-semibold text-happy-label-2">{exercise.duration}</Text>
         </View>
-        <View className="min-h-11 px-4 justify-center rounded-pill bg-happy-ink">
-          <Text className="text-t-foot font-bold text-white">Try it</Text>
+        <View className="min-h-[44px] px-4 justify-center items-center rounded-full bg-happy-accent">
+          <Text className="text-[13px] happy-font-body-bold text-white">Try it</Text>
         </View>
       </Pressable>
     </CircularRevealWrapper>

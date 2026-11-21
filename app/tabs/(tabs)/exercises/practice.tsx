@@ -1,6 +1,6 @@
 import React from "react";
-import InsightsScreen from "@/src/screens/InsightsScreen/InsightsScreen";
+import { Redirect } from "expo-router";
 
 export default function ExercisesPracticeScreen() {
-  return <InsightsScreen />;
+  return <Redirect href="/tabs/(tabs)/exercises?tab=practice" />;
 }

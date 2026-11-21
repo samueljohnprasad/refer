@@ -49,7 +49,12 @@ const CATEGORY_ROUTES: Record<ExerciseCategory, string> = {
   overthinking: "/tabs/(tabs)/insights/overthinking-deep-dive",
 };
 
-export default function InsightsScreen() {
+interface InsightsScreenProps {
+  embed?: boolean;
+  onChooseExercise?: () => void;
+}
+
+export default function InsightsScreen({ embed = false, onChooseExercise }: InsightsScreenProps = {}) {
   const { t } = useTranslation("common");
   const [timeRange, setTimeRange] = useState<TimeRange>("30d");
   const { data, isLoading, isError } = useInsightsOverview(timeRange);
@@ -69,6 +74,8 @@ export default function InsightsScreen() {
     };
   }, []);
 
+  const isLocked = !data || data.lifetimeExercises < 3;
+
   const HeaderComponent = (
     <Stack.Screen
       options={{
@@ -78,9 +85,11 @@ export default function InsightsScreen() {
         headerLargeTitle: false,
         headerShadowVisible: false,
         headerBackButtonDisplayMode: "minimal",
-        headerRight: () => (
-          <TimeRangeSelector value={timeRange} onChange={setTimeRange} />
-        ),
+        headerRight: isLocked
+          ? () => <View style={{ width: 0, height: 0 }} />
+          : () => (
+              <TimeRangeSelector value={timeRange} onChange={setTimeRange} />
+            ),
       }}
     />
   );
@@ -88,7 +97,7 @@ export default function InsightsScreen() {
   if (isLoading || !gardenReady) {
     return (
       <>
-        {HeaderComponent}
+        {!embed && HeaderComponent}
         <View className="flex-1 happy-brand-screen items-center justify-center">
           <Text className="happy-font-body-medium text-sm text-ink-muted">
             {t("timelineAnalytics.loading")}
@@ -101,7 +110,7 @@ export default function InsightsScreen() {
   if (isError && !data) {
     return (
       <>
-        {HeaderComponent}
+        {!embed && HeaderComponent}
         <View className="flex-1 happy-brand-screen items-center justify-center px-8">
           <Text className="happy-font-body-medium text-sm text-ink-muted text-center">
             {t("timelineAnalytics.error", { defaultValue: "Couldn't load your practice. Check your connection and try again." })}
@@ -111,12 +120,15 @@ export default function InsightsScreen() {
     );
   }
 
-  if (!data || data.lifetimeExercises < 3) {
+  if (isLocked) {
     return (
       <>
-        {HeaderComponent}
-        <View className="flex-1 happy-brand-screen">
-          <PracticeEmptyState completedCount={data?.lifetimeExercises ?? 0} seenCount={gardenPrev?.lifetime} onChooseExercise={handleStartExercise} />
+        {!embed && HeaderComponent}
+        <View className="flex-1 bg-white">
+          <PracticeEmptyState
+            completedCount={data?.lifetimeExercises ?? 0}
+            onChooseExercise={onChooseExercise ?? handleStartExercise}
+          />
         </View>
       </>
     );
@@ -124,15 +136,22 @@ export default function InsightsScreen() {
 
   return (
     <>
-      {HeaderComponent}
+      {!embed && HeaderComponent}
       <ScrollView
-        className="flex-1 happy-brand-screen"
+        className="flex-1 bg-white"
         showsVerticalScrollIndicator={false}
-        contentInsetAdjustmentBehavior="automatic"
-        contentContainerStyle={{ paddingBottom: 128, paddingTop: 110 }}
+        contentInsetAdjustmentBehavior={embed ? "never" : "automatic"}
+        contentContainerStyle={{ paddingBottom: 120, paddingTop: 16 }}
       >
+        <View className="flex-row items-center justify-between px-4 mb-2">
+          <Text className="happy-font-heading text-[24px] leading-tight text-happy-label">
+            {t("timelineAnalytics.title")}
+          </Text>
+          <TimeRangeSelector value={timeRange} onChange={setTimeRange} />
+        </View>
+
         {data.reframeWin && (
-          <View className="px-4 mt-5">
+          <View className="px-4 mt-3">
             <PracticeWinCard win={data.reframeWin} />
           </View>
         )}
@@ -144,23 +163,17 @@ export default function InsightsScreen() {
             ]}
           />
         </View>
-        <View className="px-4 mt-5">
-          <InsightNarrativeCard />
-        </View>
-        <View className="px-4 mt-4">
-          <InsightNudgeCard />
-        </View>
         {untried && (
-          <View className="px-4 mt-5">
+          <View className="px-4 mt-4">
             <PracticeNextCard exercise={untried} />
           </View>
         )}
-        <View className="px-4 mt-8">
+        <View className="px-4 mt-7">
           <MoodWeekSection start={startOfWeekDate} end={endOfWeekDate} />
         </View>
-        <View className="px-4 mt-8">
-          <Text className="text-t-lead font-bold tracking-tight text-happy-label mb-3">
-            {t("timelineAnalytics.deepDives")}
+        <View className="px-4 mt-7">
+          <Text className="text-[20px] happy-font-body-bold tracking-tight text-happy-label mb-3">
+            {t("timelineAnalytics.byTopic", { defaultValue: "By topic" })}
           </Text>
           <View className="flex-row flex-wrap gap-2">
             {data.categories.map((cat) => (
@@ -168,7 +181,7 @@ export default function InsightsScreen() {
             ))}
           </View>
         </View>
-        <View className="px-4">
+        <View className="px-4 mt-6">
           <HelpRowWithSheet />
         </View>
       </ScrollView>
@@ -213,7 +226,7 @@ function CategoryGridTile({ summary, seenCount }: { summary: CategorySummary; se
         </View>
         <HugeiconsIcon icon={ArrowRight01Icon} size={18} color={theme.text} />
       </View>
-      <Text className="font-bold leading-tight mt-auto" style={{ color: theme.text }}>
+      <Text className="happy-font-body-bold text-[17px] leading-tight mt-auto" style={{ color: theme.text }}>
         {summary.label}
       </Text>
       <View className="flex-row items-center gap-0.5 mt-2 min-h-4">
@@ -226,7 +239,7 @@ function CategoryGridTile({ summary, seenCount }: { summary: CategorySummary; se
           <View className="w-3 h-3 rounded-full border-[1.5px] border-dashed" style={{ borderColor: theme.text }} />
         )}
       </View>
-      <Text className="text-[13px] font-semibold mt-1" style={{ color: theme.text }}>
+      <Text className="text-[13px] happy-font-body-semibold mt-1" style={{ color: theme.text }}>
         {[
           summary.count > 0 ? t("timelineAnalytics.sessions", { count: summary.count }) : null,
           summary.inProgress > 0 ? t("timelineAnalytics.inProgress", { count: summary.inProgress, defaultValue: "{{count}} in progress" }) : null,

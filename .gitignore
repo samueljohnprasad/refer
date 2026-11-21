@@ -80,5 +80,10 @@ credentials.json
 .update-state.json
 # docs
 # app-soul-design
+
+# Native simulator and binaries
+*.app
+*.app.tar.gz
+*.tar.gz
 *.app
 *.app.tar.gz

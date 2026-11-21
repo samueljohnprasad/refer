@@ -22,9 +22,10 @@ import { useRecentPracticeCompletion } from "./hooks/useRecentPracticeCompletion
 import { useWeekShowedUp } from "@/src/domains/exercises/ui/containers/useWeekShowedUp";
 import { LessonsChatPicker } from "@/src/domains/exercises/ui/presentation/views/LessonsChatPicker";
 import { WeekPresenceStrip } from "@/src/domains/exercises/ui/presentation/components/WeekPresenceStrip";
+import InsightsScreen from "@/src/screens/InsightsScreen/InsightsScreen";
 
-type TabKey = "discover" | "log";
-const TAB_KEYS = ["discover", "log"] as const;
+type TabKey = "discover" | "log" | "practice";
+const TAB_KEYS = ["discover", "log", "practice"] as const;
 
 function isTabKey(value: unknown): value is TabKey {
   return typeof value === "string" && TAB_KEYS.includes(value as TabKey);
@@ -72,10 +73,6 @@ export default function ExercisesScreen(): ReactElement {
     router.setParams({ tab });
   }, []);
 
-  const handlePracticePress = useCallback(() => {
-    router.push("/tabs/(tabs)/exercises/practice" as never);
-  }, []);
-
   const navigateWithReveal = useCircularRevealNavigate();
   const handleLogPress = useCallback((item: HistoryLogItem, event?: any) => {
     const color = item.exerciseType
@@ -111,7 +108,6 @@ export default function ExercisesScreen(): ReactElement {
               completedCount={completedCount}
               tabPillStyle={tabPillStyle}
               onTabChange={handleTabPress}
-              onPracticePress={handlePracticePress}
             />
           ),
         }}
@@ -138,7 +134,7 @@ export default function ExercisesScreen(): ReactElement {
             </>
           )}
         </ScrollView>
-      ) : (
+      ) : activeTab === "log" ? (
         <View className="flex-1 bg-white">
           <Suspense fallback={<TimelineSkeleton />}>
             <ExerciseTimeline
@@ -146,6 +142,10 @@ export default function ExercisesScreen(): ReactElement {
               header={<WeekPresenceStrip showedUp={showedUp ?? new Set()} totalEntries={completedCount} />}
             />
           </Suspense>
+        </View>
+      ) : (
+        <View className="flex-1 bg-white">
+          <InsightsScreen embed onChooseExercise={() => handleTabPress("discover")} />
         </View>
       )}
     </>

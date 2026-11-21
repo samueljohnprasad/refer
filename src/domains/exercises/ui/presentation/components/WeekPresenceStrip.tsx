@@ -40,7 +40,7 @@ export function WeekPresenceStrip({ showedUp, totalEntries }: WeekPresenceStripP
     <View className="p-4 rounded-[20px] bg-happy-tint">
       <Text className="text-[13px] happy-font-body-bold text-happy-accent">This week</Text>
       <Text className="mt-1 happy-font-heading text-[24px] leading-[28px] tracking-tight text-happy-label">
-        {count === 0 ? 'A fresh week.' : `You showed up on ${count} ${count === 1 ? 'day' : 'days'}.`}
+        {count === 0 ? 'A fresh week.' : `You practised on ${count} ${count === 1 ? 'day' : 'days'}.`}
       </Text>
       <Text className="mt-1 happy-font-body-medium text-[15px] leading-[20px] text-happy-label-2">
         {totalEntries !== undefined && totalEntries > 0
@@ -71,7 +71,7 @@ export function WeekPresenceStrip({ showedUp, totalEntries }: WeekPresenceStripP
                     isToday ? 'border-2 border-happy-ink' : ''
                   }`}
                 >
-                  <View className="w-[6px] h-[6px] rounded-full bg-[#a9bfa0]" />
+                  <View className="w-[6px] h-[6px] rounded-full bg-happy-cloud-hi" />
                 </View>
               )}
               {isToday && logged && (

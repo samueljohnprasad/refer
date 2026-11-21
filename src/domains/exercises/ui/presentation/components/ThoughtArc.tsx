@@ -26,7 +26,7 @@ export function ThoughtArc({ arc }: ThoughtArcProps): React.JSX.Element {
       <View className="relative pl-[22px]">
         <ArcDot hollow />
         {arc.toText && (
-          <View className="absolute left-[4.5px] top-[18px] bottom-[-20px] w-0.5 bg-[#a9bfa0] rounded-full" />
+          <View className="absolute left-[4.5px] top-[18px] bottom-[-20px] w-0.5 bg-happy-cloud-hi rounded-full" />
         )}
         <Text className="text-[13px] happy-font-body-semibold text-happy-label-3 leading-5">{arc.fromLabel}</Text>
         <Text className="text-[15px] happy-font-body-medium text-happy-label-2 mt-0.5 leading-[21px]">

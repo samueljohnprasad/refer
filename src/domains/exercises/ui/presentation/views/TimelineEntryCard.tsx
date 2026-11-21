@@ -48,7 +48,7 @@ export function TimelineEntryCard(props: TimelineEntryCardProps): React.JSX.Elem
   const thumbBg = getExerciseHue(exerciseType) || categoryBg;
 
   return (
-    <View className="mb-2 px-3 rounded-2xl bg-white border border-[#e5e5e5]">
+    <View className="mb-2 px-3 rounded-2xl bg-happy-surface border border-happy-sep">
       <AnimatedPressable
         style={animatedStyle}
         onPress={onToggle}

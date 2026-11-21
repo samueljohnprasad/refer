@@ -7,7 +7,6 @@ import { Button } from "@/src/components/ui/Button";
 import { Mascot } from "@/src/components/ui/Mascot";
 import { ExerciseArt } from "@/src/domains/exercises/ui/presentation/components/ExerciseArt";
 import type { ExerciseType } from "@/src/types/exerciseFlow";
-import { getCategoryBadgeTheme } from "../exerciseScreenUtils";
 
 interface ExerciseTimelineEmptyStateProps {
   readonly title?: string;
@@ -33,11 +32,11 @@ export const ExerciseTimelineEmptyState: React.FC<ExerciseTimelineEmptyStateProp
       return (
         <View className="items-center justify-center px-4 py-8">
           {artType ? (
-            <View className="mb-4 h-[120px] w-[160px] overflow-hidden rounded-[20px] items-center justify-center bg-[#e6f0e2]">
+            <View className="mb-4 h-[120px] w-[160px] overflow-hidden rounded-[20px] items-center justify-center bg-hue-catch">
               <ExerciseArt type={artType} />
             </View>
           ) : (
-            <View className="mb-4 h-28 w-28 items-center justify-center rounded-[20px] bg-[#e6f0e2]">
+            <View className="mb-4 h-28 w-28 items-center justify-center rounded-[20px] bg-hue-catch">
               <Mascot state="panda-bubble" size={96} />
             </View>
           )}
