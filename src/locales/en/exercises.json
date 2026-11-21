@@ -164,6 +164,10 @@
   },
   "flow": {
     "ui": {
+      "copy": {
+        "behavioral_activation_nyxrom": "Behavioral Activation",
+        "fear_ladder_v1wkjt": "Fear Ladder"
+      },
       "exerciseNotFound": "Exercise not found",
       "goBack": "Go back",
       "loading": "Loading...",

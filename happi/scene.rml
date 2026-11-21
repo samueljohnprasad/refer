@@ -1,0 +1,886 @@
+<Rive version="1" kind="fragment">
+    <Artboard width="560" height="741" name="panda-hi" id="0:1">
+        <Node name="eye-highlights">
+            <Shape x="399" y="303" name="circle">
+                <Ellipse originX="0.5" originY="0.5" width="22" height="22" name="Path"/>
+                <Fill name="Fill">
+                    <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                </Fill>
+            </Shape>
+            <Shape x="405" y="198" name="circle">
+                <Ellipse originX="0.5" originY="0.5" width="34" height="34" name="Path"/>
+                <Fill name="Fill">
+                    <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                </Fill>
+            </Shape>
+            <Shape x="194" y="301" name="circle">
+                <Ellipse originX="0.5" originY="0.5" width="22" height="22" name="Path"/>
+                <Fill name="Fill">
+                    <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                </Fill>
+            </Shape>
+            <Shape x="190" y="200" name="circle">
+                <Ellipse originX="0.5" originY="0.5" width="32" height="32" name="Path"/>
+                <Fill name="Fill">
+                    <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                </Fill>
+            </Shape>
+        </Node>
+        <Shape x="284.533" y="569.032" name="belly-heart">
+            <PointsPath isClosed="true" name="Path">
+                <CubicMirroredVertex x="-24.5333" y="-36.0316" rotation="0.148884" distance="2.02237"/>
+                <CubicMirroredVertex x="-12.5333" y="-33.0316" rotation="0.475008" distance="3.93573"/>
+                <CubicMirroredVertex x="-3.53329" y="-25.0316" rotation="0.837985" distance="2.69072"/>
+                <CubicMirroredVertex x="-1.53329" y="-21.0316" rotation="0.718846" distance="1.06301"/>
+                <CubicMirroredVertex x="1.46671" y="-21.0316" rotation="-0.674734" distance="1.28062"/>
+                <CubicMirroredVertex x="4.46671" y="-26.0316" rotation="-0.785398" distance="1.13135"/>
+                <CubicMirroredVertex x="6.46671" y="-26.0316" rotation="-0.674734" distance="1.28062"/>
+                <CubicMirroredVertex x="10.4667" y="-31.0316" rotation="-0.745429" distance="1.76918"/>
+                <CubicMirroredVertex x="14.4667" y="-33.0316" rotation="-0.0996646" distance="3.01496"/>
+                <CubicMirroredVertex x="28.4667" y="-33.0316" rotation="0.305883" distance="3.98496"/>
+                <CubicMirroredVertex x="37.4667" y="-26.0316" rotation="0.938045" distance="3.72022"/>
+                <CubicMirroredVertex x="41.4667" y="-15.0316" rotation="1.46014" distance="4.52769"/>
+                <CubicMirroredVertex x="40.4667" y="0.968384" rotation="1.75391" distance="2.74592"/>
+                <CubicMirroredVertex x="38.4667" y="0.968384" rotation="1.95132" distance="0.538521"/>
+                <CubicMirroredVertex x="39.4667" y="3.96838" rotation="1.87368" distance="3.35262"/>
+                <CubicMirroredVertex x="32.4667" y="19.9684" rotation="2.14799" distance="5.13126"/>
+                <CubicMirroredVertex x="22.4667" y="29.9684" rotation="2.48751" distance="3.7802"/>
+                <CubicMirroredVertex x="14.4667" y="33.9684" rotation="2.79857" distance="2.9732"/>
+                <CubicMirroredVertex x="5.46671" y="35.9684" rotation="3.08759" distance="3.70541"/>
+                <CubicMirroredVertex x="-7.53329" y="34.9684" rotation="-2.86036" distance="4.68401"/>
+                <CubicMirroredVertex x="-21.5333" y="27.9684" rotation="-2.52383" distance="4.66154"/>
+                <CubicMirroredVertex x="-30.5333" y="18.9684" rotation="-2.26554" distance="2.34307"/>
+                <CubicMirroredVertex x="-30.5333" y="16.9684" rotation="-2.1588" distance="1.44223"/>
+                <CubicMirroredVertex x="-35.5333" y="11.9684" rotation="-2.11645" distance="3.27566"/>
+                <CubicMirroredVertex x="-40.5333" y="-0.0316162" rotation="-1.75065" distance="5.59017"/>
+                <CubicMirroredVertex x="-41.5333" y="-21.0316" rotation="-1.52638" distance="4.50444"/>
+                <CubicMirroredVertex x="-39.5333" y="-27.0316" rotation="-0.97238" distance="2.66272"/>
+                <CubicMirroredVertex x="-32.5333" y="-34.0316" rotation="-0.479515" distance="2.81779"/>
+                <CubicMirroredVertex x="-24.5333" y="-35.0316" rotation="-0.226792" distance="1.33415"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFC8BEE6" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="106" y="372" name="paw-pad-accent">
+            <Ellipse originX="0.5" originY="0.5" width="28" height="28" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="280.36" y="362.398" name="charcoal-anatomy">
+            <PointsPath isClosed="true" name="Path">
+                <CubicMirroredVertex x="-178.36" y="-362.398" rotation="-0.0713074" distance="2.80714"/>
+                <CubicMirroredVertex x="-161.36" y="-362.398" rotation="0.0940612" distance="5.32354"/>
+                <CubicMirroredVertex x="-146.36" y="-359.398" rotation="0.316286" distance="5.78705"/>
+                <CubicMirroredVertex x="-128.36" y="-351.398" rotation="0.524795" distance="4.3909"/>
+                <CubicMirroredVertex x="-123.36" y="-346.398" rotation="0.588003" distance="1.44222"/>
+                <CubicMirroredVertex x="-121.36" y="-346.398" rotation="0.715743" distance="3.04795"/>
+                <CubicMirroredVertex x="-109.36" y="-334.398" rotation="0.855053" distance="3.04795"/>
+                <CubicMirroredVertex x="-109.36" y="-332.398" rotation="0.982794" distance="1.80278"/>
+                <CubicMirroredVertex x="-103.36" y="-325.398" rotation="1.06795" distance="4.56508"/>
+                <CubicMirroredVertex x="-96.3603" y="-308.398" rotation="1.28996" distance="5.41202"/>
+                <CubicMirroredVertex x="-94.3603" y="-294.398" rotation="0.293589" distance="4.49222"/>
+                <CubicMirroredVertex x="-70.3603" y="-300.398" rotation="-0.204421" distance="8.37436"/>
+                <CubicMirroredVertex x="-45.3603" y="-304.398" rotation="-0.270947" distance="7.47261"/>
+                <CubicMirroredVertex x="-27.3603" y="-312.398" rotation="-0.488333" distance="3.62355"/>
+                <CubicMirroredVertex x="-26.3603" y="-314.398" rotation="-0.56192" distance="3.19062"/>
+                <CubicMirroredVertex x="-11.3603" y="-322.398" rotation="-0.430691" distance="4.07187"/>
+                <CubicMirroredVertex x="-4.36026" y="-324.398" rotation="-0.0934762" distance="3.21404"/>
+                <CubicMirroredVertex x="7.63974" y="-324.398" rotation="0.197396" distance="3.56931"/>
+                <CubicMirroredVertex x="16.6397" y="-320.398" rotation="0.683707" distance="3.48283"/>
+                <CubicMirroredVertex x="23.6397" y="-311.398" rotation="1.1659" distance="3.80789"/>
+                <CubicMirroredVertex x="25.6397" y="-299.398" rotation="0.637547" distance="3.36007"/>
+                <CubicMirroredVertex x="39.6397" y="-299.398" rotation="0.110658" distance="6.33876"/>
+                <CubicMirroredVertex x="63.6397" y="-295.398" rotation="0.237535" distance="9.77446"/>
+                <CubicMirroredVertex x="96.6397" y="-285.398" rotation="0.335968" distance="6.67307"/>
+                <CubicMirroredVertex x="101.64" y="-282.398" rotation="0.197398" distance="1.52971"/>
+                <CubicMirroredVertex x="105.64" y="-283.398" rotation="-1.03037" distance="2.33239"/>
+                <CubicMirroredVertex x="108.64" y="-294.398" rotation="-1.15013" distance="4.16294"/>
+                <CubicMirroredVertex x="115.64" y="-306.398" rotation="-0.896053" distance="5.12251"/>
+                <CubicMirroredVertex x="127.64" y="-318.398" rotation="-0.588001" distance="6.85056"/>
+                <CubicMirroredVertex x="149.64" y="-329.398" rotation="-0.28533" distance="7.81601"/>
+                <CubicMirroredVertex x="172.64" y="-331.398" rotation="0.0285638" distance="7.00286"/>
+                <CubicMirroredVertex x="191.64" y="-328.398" rotation="0.235545" distance="5.14198"/>
+                <CubicMirroredVertex x="202.64" y="-324.398" rotation="0.463648" distance="5.59017"/>
+                <CubicMirroredVertex x="221.64" y="-313.398" rotation="0.637962" distance="7.2201"/>
+                <CubicMirroredVertex x="237.64" y="-298.398" rotation="0.803576" distance="3.88974"/>
+                <CubicMirroredVertex x="237.64" y="-296.398" rotation="0.934285" distance="2.86008"/>
+                <CubicMirroredVertex x="247.64" y="-284.398" rotation="1.0894" distance="7.5591"/>
+                <CubicMirroredVertex x="258.64" y="-256.398" rotation="1.33105" distance="9.26499"/>
+                <CubicMirroredVertex x="260.64" y="-230.398" rotation="1.59857" distance="7.20277"/>
+                <CubicMirroredVertex x="257.64" y="-213.398" rotation="1.87667" distance="5.97745"/>
+                <CubicMirroredVertex x="249.64" y="-196.398" rotation="2.15417" distance="5.99082"/>
+                <CubicMirroredVertex x="237.64" y="-183.398" rotation="2.39464" distance="3.67968"/>
+                <CubicMirroredVertex x="233.64" y="-181.398" rotation="2.35621" distance="0.989956"/>
+                <CubicMirroredVertex x="233.64" y="-179.398" rotation="1.03709" distance="2.55538"/>
+                <CubicMirroredVertex x="241.64" y="-168.398" rotation="1.02514" distance="3.27568"/>
+                <CubicMirroredVertex x="243.64" y="-162.398" rotation="1.04271" distance="1.38925"/>
+                <CubicMirroredVertex x="245.64" y="-161.398" rotation="1.11898" distance="7.55844"/>
+                <CubicMirroredVertex x="263.64" y="-121.398" rotation="1.20307" distance="13.074"/>
+                <CubicMirroredVertex x="273.64" y="-88.398" rotation="1.34019" distance="11.8127"/>
+                <CubicMirroredVertex x="279.64" y="-52.398" rotation="1.49402" distance="13.0384"/>
+                <CubicMirroredVertex x="279.64" y="-10.398" rotation="1.60304" distance="9.30482"/>
+                <CubicMirroredVertex x="277.64" y="3.60196" rotation="1.82492" distance="7.95551"/>
+                <CubicMirroredVertex x="267.64" y="35.602" rotation="1.97942" distance="10.5703"/>
+                <CubicMirroredVertex x="252.64" y="61.602" rotation="2.22006" distance="10.4202"/>
+                <CubicMirroredVertex x="229.64" y="85.602" rotation="2.38058" distance="5.80001"/>
+                <CubicMirroredVertex x="227.64" y="85.602" rotation="2.48589" distance="1.64011"/>
+                <CubicMirroredVertex x="221.64" y="91.602" rotation="2.56021" distance="4.18807"/>
+                <CubicMirroredVertex x="206.64" y="99.602" rotation="2.57967" distance="3.19063"/>
+                <CubicMirroredVertex x="205.64" y="101.602" rotation="2.73672" distance="0.761584"/>
+                <CubicMirroredVertex x="202.64" y="101.602" rotation="2.73672" distance="0.761584"/>
+                <CubicMirroredVertex x="201.64" y="103.602" rotation="2.71496" distance="3.6249"/>
+                <CubicMirroredVertex x="182.64" y="110.602" rotation="2.7367" distance="3.80789"/>
+                <CubicMirroredVertex x="180.64" y="112.602" rotation="2.83266" distance="4.93357"/>
+                <CubicMirroredVertex x="154.64" y="119.602" rotation="1.75065" distance="5.59017"/>
+                <CubicMirroredVertex x="174.64" y="145.602" rotation="0.994878" distance="9.18097"/>
+                <CubicMirroredVertex x="184.64" y="165.602" rotation="1.21074" distance="9.08241"/>
+                <CubicMirroredVertex x="193.64" y="196.602" rotation="1.42478" distance="10.3097"/>
+                <CubicMirroredVertex x="193.64" y="226.602" rotation="1.64757" distance="6.5192"/>
+                <CubicMirroredVertex x="190.64" y="235.602" rotation="2.05031" distance="2.81779"/>
+                <CubicMirroredVertex x="185.64" y="241.602" rotation="2.12245" distance="1.52642"/>
+                <CubicMirroredVertex x="185.64" y="243.602" rotation="2.2265" distance="1.64011"/>
+                <CubicMirroredVertex x="179.64" y="249.602" rotation="2.55359" distance="3.60555"/>
+                <CubicMirroredVertex x="167.64" y="255.602" rotation="2.83571" distance="3.98496"/>
+                <CubicMirroredVertex x="156.64" y="256.602" rotation="-3.07029" distance="4.21071"/>
+                <CubicMirroredVertex x="142.64" y="253.602" rotation="-2.81129" distance="3.7"/>
+                <CubicMirroredVertex x="135.64" y="249.602" rotation="-2.39464" distance="3.67968"/>
+                <CubicMirroredVertex x="126.64" y="238.602" rotation="2.35619" distance="2.40418"/>
+                <CubicMirroredVertex x="125.64" y="259.602" rotation="1.69645" distance="9.57549"/>
+                <CubicMirroredVertex x="119.64" y="295.602" rotation="1.80534" distance="11.6181"/>
+                <CubicMirroredVertex x="109.64" y="327.602" rotation="1.9614" distance="9.19239"/>
+                <CubicMirroredVertex x="98.6397" y="346.602" rotation="2.24043" distance="6.12207"/>
+                <CubicMirroredVertex x="86.6397" y="356.602" rotation="2.66142" distance="5.41201"/>
+                <CubicMirroredVertex x="69.6397" y="361.602" rotation="3.03939" distance="7.8409"/>
+                <CubicMirroredVertex x="39.6397" y="361.602" rotation="-3.07029" distance="7.01783"/>
+                <CubicMirroredVertex x="27.6397" y="358.602" rotation="-2.75644" distance="3.9925"/>
+                <CubicMirroredVertex x="17.6397" y="352.602" rotation="-2.35619" distance="3.95978"/>
+                <CubicMirroredVertex x="10.6397" y="341.602" rotation="-1.97267" distance="4.34627"/>
+                <CubicMirroredVertex x="7.63974" y="328.602" rotation="-1.67808" distance="6.53758"/>
+                <CubicMirroredVertex x="6.63974" y="302.602" rotation="-2.06196" distance="4.87646"/>
+                <CubicMirroredVertex x="-6.36026" y="302.602" rotation="1.99742" distance="6.04152"/>
+                <CubicMirroredVertex x="-8.36026" y="335.602" rotation="1.73805" distance="7.80898"/>
+                <CubicMirroredVertex x="-14.3603" y="348.602" rotation="2.19105" distance="4.30116"/>
+                <CubicMirroredVertex x="-23.3603" y="356.602" rotation="2.65908" distance="4.74131"/>
+                <CubicMirroredVertex x="-39.3603" y="361.602" rotation="2.98894" distance="6.57647"/>
+                <CubicMirroredVertex x="-62.3603" y="362.602" rotation="-3.10934" distance="6.20322"/>
+                <CubicMirroredVertex x="-76.3603" y="360.602" rotation="-2.83871" distance="5.02892"/>
+                <CubicMirroredVertex x="-91.3603" y="353.602" rotation="-2.55359" distance="5.04776"/>
+                <CubicMirroredVertex x="-101.36" y="343.602" rotation="-2.19399" distance="3.94082"/>
+                <CubicMirroredVertex x="-105.36" y="334.602" rotation="-2.11121" distance="2.33238"/>
+                <CubicMirroredVertex x="-108.36" y="331.602" rotation="-1.95432" distance="6.14656"/>
+                <CubicMirroredVertex x="-119.36" y="300.602" rotation="-1.86786" distance="10.2489"/>
+                <CubicMirroredVertex x="-126.36" y="272.602" rotation="-1.73329" distance="12.3629"/>
+                <CubicMirroredVertex x="-131.36" y="227.602" rotation="-1.62148" distance="13.8177"/>
+                <CubicMirroredVertex x="-130.36" y="189.602" rotation="-1.49617" distance="10.7299"/>
+                <CubicMirroredVertex x="-126.36" y="163.602" rotation="-2.10808" distance="5.47084"/>
+                <CubicMirroredVertex x="-147.36" y="161.602" rotation="-2.91869" distance="7.69026"/>
+                <CubicMirroredVertex x="-171.36" y="153.602" rotation="-2.75699" distance="4.53101"/>
+                <CubicMirroredVertex x="-172.36" y="151.602" rotation="-2.583" distance="0.943401"/>
+                <CubicMirroredVertex x="-176.36" y="150.602" rotation="-2.56522" distance="2.38537"/>
+                <CubicMirroredVertex x="-184.36" y="143.602" rotation="-2.52692" distance="2.08087"/>
+                <CubicMirroredVertex x="-186.36" y="143.602" rotation="-2.37437" distance="3.88974"/>
+                <CubicMirroredVertex x="-201.36" y="127.602" rotation="-2.2377" distance="5.98165"/>
+                <CubicMirroredVertex x="-208.36" y="115.602" rotation="-1.9853" distance="5.4626"/>
+                <CubicMirroredVertex x="-214.36" y="97.602" rotation="-1.81133" distance="5.45709"/>
+                <CubicMirroredVertex x="-216.36" y="83.602" rotation="-1.62338" distance="5.7079"/>
+                <CubicMirroredVertex x="-216.36" y="63.602" rotation="-1.80454" distance="4.31742"/>
+                <CubicMirroredVertex x="-222.36" y="58.602" rotation="-2.58994" distance="1.52643"/>
+                <CubicMirroredVertex x="-224.36" y="58.602" rotation="-2.40378" distance="4.45982"/>
+                <CubicMirroredVertex x="-242.36" y="40.602" rotation="-2.30861" distance="4.45981"/>
+                <CubicMirroredVertex x="-242.36" y="38.602" rotation="-2.24554" distance="1.28062"/>
+                <CubicMirroredVertex x="-247.36" y="34.602" rotation="-2.24554" distance="1.28062"/>
+                <CubicMirroredVertex x="-247.36" y="32.602" rotation="-2.19104" distance="0.860242"/>
+                <CubicMirroredVertex x="-250.36" y="30.602" rotation="-2.16797" distance="3.02324"/>
+                <CubicMirroredVertex x="-257.36" y="17.602" rotation="-2.1487" distance="2.7459"/>
+                <CubicMirroredVertex x="-259.36" y="16.602" rotation="-2.11645" distance="3.27566"/>
+                <CubicMirroredVertex x="-267.36" y="0.601959" rotation="-1.96559" distance="6.5"/>
+                <CubicMirroredVertex x="-274.36" y="-19.398" rotation="-1.8314" distance="7.76209"/>
+                <CubicMirroredVertex x="-279.36" y="-44.398" rotation="-1.63849" distance="11.8271"/>
+                <CubicMirroredVertex x="-279.36" y="-90.398" rotation="-1.4782" distance="14.0602"/>
+                <CubicMirroredVertex x="-271.36" y="-128.398" rotation="-1.31855" distance="10.017"/>
+                <CubicMirroredVertex x="-264.36" y="-148.398" rotation="-1.18019" distance="7.35391"/>
+                <CubicMirroredVertex x="-254.36" y="-169.398" rotation="-1.07524" distance="4.20595"/>
+                <CubicMirroredVertex x="-252.36" y="-170.398" rotation="-1.04272" distance="1.38924"/>
+                <CubicMirroredVertex x="-250.36" y="-176.398" rotation="-1.04272" distance="1.38924"/>
+                <CubicMirroredVertex x="-248.36" y="-177.398" rotation="-1.0122" distance="0.943401"/>
+                <CubicMirroredVertex x="-247.36" y="-181.398" rotation="-1.0122" distance="0.943401"/>
+                <CubicMirroredVertex x="-245.36" y="-182.398" rotation="-0.973619" distance="3.02324"/>
+                <CubicMirroredVertex x="-237.36" y="-196.398" rotation="-0.940763" distance="5.94054"/>
+                <CubicMirroredVertex x="-224.36" y="-211.398" rotation="-0.982794" distance="3.60555"/>
+                <CubicMirroredVertex x="-225.36" y="-214.398" rotation="-2.4859" distance="1.64012"/>
+                <CubicMirroredVertex x="-232.36" y="-217.398" rotation="-2.47562" distance="3.5609"/>
+                <CubicMirroredVertex x="-242.36" y="-227.398" rotation="-2.27529" distance="2.62488"/>
+                <CubicMirroredVertex x="-242.36" y="-229.398" rotation="-2.1588" distance="1.44222"/>
+                <CubicMirroredVertex x="-247.36" y="-234.398" rotation="-2.08319" distance="3.67151"/>
+                <CubicMirroredVertex x="-253.36" y="-248.398" rotation="-1.87973" distance="4.93356"/>
+                <CubicMirroredVertex x="-256.36" y="-262.398" rotation="-1.65" distance="6.31981"/>
+                <CubicMirroredVertex x="-256.36" y="-286.398" rotation="-1.4916" distance="6.31981"/>
+                <CubicMirroredVertex x="-253.36" y="-300.398" rotation="-1.23516" distance="4.55412"/>
+                <CubicMirroredVertex x="-247.36" y="-312.398" rotation="-1.19029" distance="2.69258"/>
+                <CubicMirroredVertex x="-247.36" y="-315.398" rotation="-1.16591" distance="0.761578"/>
+                <CubicMirroredVertex x="-245.36" y="-316.398" rotation="-0.982793" distance="2.16333"/>
+                <CubicMirroredVertex x="-240.36" y="-326.398" rotation="-0.909753" distance="5.70088"/>
+                <CubicMirroredVertex x="-224.36" y="-343.398" rotation="-0.670858" distance="8.04301"/>
+                <CubicMirroredVertex x="-202.36" y="-356.398" rotation="-0.432408" distance="7.15891"/>
+                <CubicMirroredVertex x="-185.36" y="-361.398" rotation="-0.197396" distance="4.07922"/>
+                <CubicMirroredVertex x="-178.36" y="-361.398" rotation="-0.165149" distance="1.21655"/>
+            </PointsPath>
+            <PointsPath isClosed="true" name="Path">
+                <CubicMirroredVertex x="-2.36026" y="-308.398" rotation="2.9442" distance="1.0198"/>
+                <CubicMirroredVertex x="-7.36026" y="-307.398" rotation="2.76109" distance="2.69258"/>
+                <CubicMirroredVertex x="-17.3603" y="-302.398" rotation="2.56369" distance="2.7459"/>
+                <CubicMirroredVertex x="-21.3603" y="-298.398" rotation="2.58993" distance="1.52643"/>
+                <CubicMirroredVertex x="-25.3603" y="-297.398" rotation="2.583" distance="0.943401"/>
+                <CubicMirroredVertex x="-26.3603" y="-295.398" rotation="2.7367" distance="0.761576"/>
+                <CubicMirroredVertex x="-29.3603" y="-295.398" rotation="2.77442" distance="1.39284"/>
+                <CubicMirroredVertex x="-34.3603" y="-292.398" rotation="2.90687" distance="9.45938"/>
+                <CubicMirroredVertex x="-84.3603" y="-282.398" rotation="2.87763" distance="15.331"/>
+                <CubicMirroredVertex x="-123.36" y="-268.398" rotation="2.72111" distance="13.4737"/>
+                <CubicMirroredVertex x="-158.36" y="-249.398" rotation="2.61352" distance="6.94622"/>
+                <CubicMirroredVertex x="-159.36" y="-247.398" rotation="2.55359" distance="1.80278"/>
+                <CubicMirroredVertex x="-167.36" y="-243.398" rotation="2.52693" distance="2.08086"/>
+                <CubicMirroredVertex x="-169.36" y="-240.398" rotation="2.52134" distance="0.86023"/>
+                <CubicMirroredVertex x="-171.36" y="-240.398" rotation="2.52134" distance="0.86023"/>
+                <CubicMirroredVertex x="-173.36" y="-237.398" rotation="2.52134" distance="0.86023"/>
+                <CubicMirroredVertex x="-175.36" y="-237.398" rotation="2.42277" distance="1.06301"/>
+                <CubicMirroredVertex x="-178.36" y="-233.398" rotation="2.42277" distance="1.06301"/>
+                <CubicMirroredVertex x="-180.36" y="-233.398" rotation="2.44685" distance="1.56205"/>
+                <CubicMirroredVertex x="-185.36" y="-227.398" rotation="2.44685" distance="1.56205"/>
+                <CubicMirroredVertex x="-187.36" y="-227.398" rotation="2.40615" distance="5.66392"/>
+                <CubicMirroredVertex x="-210.36" y="-204.398" rotation="2.30624" distance="5.66392"/>
+                <CubicMirroredVertex x="-210.36" y="-202.398" rotation="2.24554" distance="3.20156"/>
+                <CubicMirroredVertex x="-222.36" y="-189.398" rotation="2.24554" distance="3.20156"/>
+                <CubicMirroredVertex x="-222.36" y="-187.398" rotation="2.16797" distance="3.02324"/>
+                <CubicMirroredVertex x="-232.36" y="-174.398" rotation="2.1294" distance="3.77359"/>
+                <CubicMirroredVertex x="-234.36" y="-168.398" rotation="2.09887" distance="1.38924"/>
+                <CubicMirroredVertex x="-236.36" y="-167.398" rotation="2.07364" distance="4.56509"/>
+                <CubicMirroredVertex x="-247.36" y="-144.398" rotation="1.96011" distance="8.4309"/>
+                <CubicMirroredVertex x="-255.36" y="-120.398" rotation="1.83916" distance="8.29699"/>
+                <CubicMirroredVertex x="-260.36" y="-96.398" rotation="1.65534" distance="11.8423"/>
+                <CubicMirroredVertex x="-261.36" y="-49.398" rotation="1.50838" distance="12.825"/>
+                <CubicMirroredVertex x="-255.36" y="-19.398" rotation="1.30868" distance="8.49001"/>
+                <CubicMirroredVertex x="-248.36" y="-0.398041" rotation="1.11832" distance="8.00563"/>
+                <CubicMirroredVertex x="-234.36" y="23.602" rotation="0.933559" distance="9.5802"/>
+                <CubicMirroredVertex x="-214.36" y="45.602" rotation="0.7854" distance="5.2326"/>
+                <CubicMirroredVertex x="-212.36" y="45.602" rotation="-1.1999" distance="1.93131"/>
+                <CubicMirroredVertex x="-210.36" y="34.602" rotation="-1.25656" distance="4.20595"/>
+                <CubicMirroredVertex x="-204.36" y="21.602" rotation="-0.96007" distance="4.88262"/>
+                <CubicMirroredVertex x="-193.36" y="10.602" rotation="-0.568105" distance="5.57584"/>
+                <CubicMirroredVertex x="-176.36" y="3.60196" rotation="-0.14816" distance="6.77421"/>
+                <CubicMirroredVertex x="-153.36" y="4.60196" rotation="0.197398" distance="6.11883"/>
+                <CubicMirroredVertex x="-140.36" y="10.602" rotation="0.617757" distance="4.66155"/>
+                <CubicMirroredVertex x="-130.36" y="20.602" rotation="0.916713" distance="3.78021"/>
+                <CubicMirroredVertex x="-126.36" y="28.602" rotation="1.22777" distance="2.9732"/>
+                <CubicMirroredVertex x="-124.36" y="37.602" rotation="1.52321" distance="4.20477"/>
+                <CubicMirroredVertex x="-125.36" y="53.602" rotation="1.05525" distance="3.44819"/>
+                <CubicMirroredVertex x="-114.36" y="55.602" rotation="0.463648" distance="3.3541"/>
+                <CubicMirroredVertex x="-107.36" y="62.602" rotation="0.992892" distance="2.7459"/>
+                <CubicMirroredVertex x="-105.36" y="69.602" rotation="1.47113" distance="3.01496"/>
+                <CubicMirroredVertex x="-105.36" y="80.602" rotation="1.70512" distance="3.73364"/>
+                <CubicMirroredVertex x="-108.36" y="91.602" rotation="0.740654" distance="4.74237"/>
+                <CubicMirroredVertex x="-84.3603" y="99.602" rotation="0.24036" distance="10.5019"/>
+                <CubicMirroredVertex x="-47.3603" y="106.602" rotation="0.11849" distance="21.1483"/>
+                <CubicMirroredVertex x="41.6397" y="114.602" rotation="0.0590217" distance="22.0384"/>
+                <CubicMirroredVertex x="84.6397" y="114.602" rotation="-0.0256343" distance="11.7039"/>
+                <CubicMirroredVertex x="111.64" y="112.602" rotation="-0.11444" distance="8.75729"/>
+                <CubicMirroredVertex x="136.64" y="108.602" rotation="-0.192395" distance="7.84476"/>
+                <CubicMirroredVertex x="157.64" y="103.602" rotation="-0.296547" distance="7.52863"/>
+                <CubicMirroredVertex x="179.64" y="95.602" rotation="-0.404892" distance="7.61577"/>
+                <CubicMirroredVertex x="199.64" y="85.602" rotation="-0.519146" distance="4.03113"/>
+                <CubicMirroredVertex x="200.64" y="83.602" rotation="-0.576371" distance="2.38537"/>
+                <CubicMirroredVertex x="211.64" y="77.602" rotation="-0.714092" distance="7.93978"/>
+                <CubicMirroredVertex x="236.64" y="52.602" rotation="-0.819866" distance="6.15549"/>
+                <CubicMirroredVertex x="236.64" y="50.602" rotation="-0.994425" distance="2.38537"/>
+                <CubicMirroredVertex x="244.64" y="40.602" rotation="-1.04752" distance="6.00334"/>
+                <CubicMirroredVertex x="254.64" y="19.602" rotation="-1.18727" distance="6.14655"/>
+                <CubicMirroredVertex x="258.64" y="6.60196" rotation="-1.3673" distance="6.43271"/>
+                <CubicMirroredVertex x="262.64" y="-18.398" rotation="-1.52537" distance="11.0114"/>
+                <CubicMirroredVertex x="261.64" y="-59.398" rotation="-1.69337" distance="13.9043"/>
+                <CubicMirroredVertex x="252.64" y="-101.398" rotation="-1.83916" distance="12.4455"/>
+                <CubicMirroredVertex x="241.64" y="-131.398" rotation="-1.9625" distance="9.95389"/>
+                <CubicMirroredVertex x="229.64" y="-156.398" rotation="-2.06196" distance="4.87647"/>
+                <CubicMirroredVertex x="227.64" y="-157.398" rotation="-2.11122" distance="2.33239"/>
+                <CubicMirroredVertex x="222.64" y="-168.398" rotation="-2.11122" distance="2.33239"/>
+                <CubicMirroredVertex x="220.64" y="-169.398" rotation="-2.1588" distance="3.60555"/>
+                <CubicMirroredVertex x="210.64" y="-186.398" rotation="-2.17309" distance="3.8833"/>
+                <CubicMirroredVertex x="207.64" y="-188.398" rotation="-2.19105" distance="0.86023"/>
+                <CubicMirroredVertex x="207.64" y="-190.398" rotation="-2.28107" distance="6.59469"/>
+                <CubicMirroredVertex x="181.64" y="-218.398" rotation="-2.3562" distance="6.64681"/>
+                <CubicMirroredVertex x="179.64" y="-218.398" rotation="-2.39617" distance="1.76917"/>
+                <CubicMirroredVertex x="173.64" y="-225.398" rotation="-2.39617" distance="1.76917"/>
+                <CubicMirroredVertex x="171.64" y="-225.398" rotation="-2.46685" distance="3.20156"/>
+                <CubicMirroredVertex x="158.64" y="-237.398" rotation="-2.46685" distance="3.20156"/>
+                <CubicMirroredVertex x="156.64" y="-237.398" rotation="-2.54442" distance="3.02324"/>
+                <CubicMirroredVertex x="143.64" y="-247.398" rotation="-2.57025" distance="3.32865"/>
+                <CubicMirroredVertex x="139.64" y="-248.398" rotation="-2.58299" distance="0.943388"/>
+                <CubicMirroredVertex x="138.64" y="-250.398" rotation="-2.58299" distance="0.943388"/>
+                <CubicMirroredVertex x="134.64" y="-251.398" rotation="-2.58299" distance="0.943388"/>
+                <CubicMirroredVertex x="133.64" y="-253.398" rotation="-2.64646" distance="5.68243"/>
+                <CubicMirroredVertex x="104.64" y="-267.398" rotation="-2.77442" distance="12.5356"/>
+                <CubicMirroredVertex x="63.6397" y="-280.398" rotation="-2.87626" distance="9.53364"/>
+                <CubicMirroredVertex x="49.6397" y="-282.398" rotation="2.75099" distance="1.83849"/>
+                <CubicMirroredVertex x="53.6397" y="-276.398" rotation="1.1659" distance="3.04632"/>
+                <CubicMirroredVertex x="56.6397" y="-265.398" rotation="1.46014" distance="4.52769"/>
+                <CubicMirroredVertex x="56.6397" y="-249.398" rotation="1.70162" distance="3.83276"/>
+                <CubicMirroredVertex x="53.6397" y="-242.398" rotation="2.24554" distance="1.92094"/>
+                <CubicMirroredVertex x="49.6397" y="-240.398" rotation="2.97644" distance="1.82482"/>
+                <CubicMirroredVertex x="42.6397" y="-240.398" rotation="-2.7707" distance="1.93131"/>
+                <CubicMirroredVertex x="38.6397" y="-244.398" rotation="-2.00743" distance="1.6553"/>
+                <CubicMirroredVertex x="38.6397" y="-249.398" rotation="-1.34401" distance="1.33417"/>
+                <CubicMirroredVertex x="40.6397" y="-252.398" rotation="-1.46407" distance="2.81603"/>
+                <CubicMirroredVertex x="40.6397" y="-266.398" rotation="-1.73217" distance="4.35661"/>
+                <CubicMirroredVertex x="36.6397" y="-278.398" rotation="-2.0779" distance="3.08869"/>
+                <CubicMirroredVertex x="31.6397" y="-282.398" rotation="-2.87064" distance="1.86814"/>
+                <CubicMirroredVertex x="25.6397" y="-281.398" rotation="2.26554" distance="1.56205"/>
+                <CubicMirroredVertex x="25.6397" y="-275.398" rotation="1.92957" distance="3.4176"/>
+                <CubicMirroredVertex x="18.6397" y="-262.398" rotation="2.25846" distance="3.62353"/>
+                <CubicMirroredVertex x="11.6397" y="-258.398" rotation="2.9442" distance="2.54951"/>
+                <CubicMirroredVertex x="3.63974" y="-259.398" rotation="-2.75099" distance="1.83849"/>
+                <CubicMirroredVertex x="1.63974" y="-262.398" rotation="-1.79759" distance="1.33417"/>
+                <CubicMirroredVertex x="1.63974" y="-267.398" rotation="-1.07685" distance="1.47649"/>
+                <CubicMirroredVertex x="5.63974" y="-270.398" rotation="-0.945317" distance="2.22036"/>
+                <CubicMirroredVertex x="9.63974" y="-278.398" rotation="-1.32582" distance="4.12311"/>
+                <CubicMirroredVertex x="11.6397" y="-294.398" rotation="-1.61838" distance="4.20476"/>
+                <CubicMirroredVertex x="8.63974" y="-303.398" rotation="-2.07015" distance="2.506"/>
+                <CubicMirroredVertex x="4.63974" y="-307.398" rotation="-2.70175" distance="1.87884"/>
+                <CubicMirroredVertex x="-1.36026" y="-308.398" rotation="-2.97644" distance="1.21656"/>
+            </PointsPath>
+            <PointsPath isClosed="true" name="Path">
+                <CubicMirroredVertex x="-35.3603" y="145.602" rotation="3.01327" distance="6.2514"/>
+                <CubicMirroredVertex x="-71.3603" y="150.602" rotation="2.93506" distance="10.728"/>
+                <CubicMirroredVertex x="-98.3603" y="158.602" rotation="2.80953" distance="6.13515"/>
+                <CubicMirroredVertex x="-106.36" y="162.602" rotation="2.55359" distance="2.16334"/>
+                <CubicMirroredVertex x="-109.36" y="165.602" rotation="1.77829" distance="5.82496"/>
+                <CubicMirroredVertex x="-113.36" y="196.602" rotation="1.63005" distance="11.8207"/>
+                <CubicMirroredVertex x="-113.36" y="236.602" rotation="1.49949" distance="11.2285"/>
+                <CubicMirroredVertex x="-108.36" y="263.602" rotation="1.31347" distance="5.89408"/>
+                <CubicMirroredVertex x="-104.36" y="270.602" rotation="0.86523" distance="3.54684"/>
+                <CubicMirroredVertex x="-94.3603" y="279.602" rotation="0.588004" distance="5.76889"/>
+                <CubicMirroredVertex x="-75.3603" y="289.602" rotation="0.383079" distance="7.22357"/>
+                <CubicMirroredVertex x="-54.3603" y="295.602" rotation="0.197394" distance="6.62872"/>
+                <CubicMirroredVertex x="-36.3603" y="297.602" rotation="0.0377202" distance="5.30378"/>
+                <CubicMirroredVertex x="-22.3603" y="296.602" rotation="-0.214062" distance="2.35371"/>
+                <CubicMirroredVertex x="-22.3603" y="294.602" rotation="-2.66589" distance="3.71215"/>
+                <CubicMirroredVertex x="-42.3603" y="286.602" rotation="-2.67795" distance="4.47214"/>
+                <CubicMirroredVertex x="-46.3603" y="282.602" rotation="-2.06474" distance="1.47647"/>
+                <CubicMirroredVertex x="-46.3603" y="278.602" rotation="-1.27934" distance="1.04403"/>
+                <CubicMirroredVertex x="-44.3603" y="276.602" rotation="-0.226789" distance="1.33417"/>
+                <CubicMirroredVertex x="-38.3603" y="276.602" rotation="0.273013" distance="2.59615"/>
+                <CubicMirroredVertex x="-29.3603" y="280.602" rotation="0.240533" distance="5.45709"/>
+                <CubicMirroredVertex x="-6.36026" y="284.602" rotation="0.0930653" distance="7.5326"/>
+                <CubicMirroredVertex x="15.6397" y="284.602" rotation="-0.0744887" distance="6.71864"/>
+                <CubicMirroredVertex x="33.6397" y="281.602" rotation="-0.212935" distance="3.78551"/>
+                <CubicMirroredVertex x="37.6397" y="279.602" rotation="-0.174664" distance="1.72628"/>
+                <CubicMirroredVertex x="43.6397" y="279.602" rotation="0.876063" distance="1.56206"/>
+                <CubicMirroredVertex x="43.6397" y="286.602" rotation="2.11122" distance="2.33239"/>
+                <CubicMirroredVertex x="36.6397" y="291.602" rotation="2.73269" distance="3.26955"/>
+                <CubicMirroredVertex x="25.6397" y="294.602" rotation="2.76109" distance="2.15406"/>
+                <CubicMirroredVertex x="24.6397" y="296.602" rotation="0.785398" distance="0.707107"/>
+                <CubicMirroredVertex x="28.6397" y="297.602" rotation="0" distance="4.70001"/>
+                <CubicMirroredVertex x="52.6397" y="296.602" rotation="-0.162928" distance="7.39796"/>
+                <CubicMirroredVertex x="72.6397" y="290.602" rotation="-0.394791" distance="6.5"/>
+                <CubicMirroredVertex x="88.6397" y="281.602" rotation="-0.609165" distance="5.24308"/>
+                <CubicMirroredVertex x="98.6397" y="272.602" rotation="-0.940394" distance="4.58041"/>
+                <CubicMirroredVertex x="104.64" y="259.602" rotation="-1.30454" distance="5.70088"/>
+                <CubicMirroredVertex x="107.64" y="239.602" rotation="-1.5099" distance="8.21524"/>
+                <CubicMirroredVertex x="107.64" y="210.602" rotation="-1.60974" distance="7.70585"/>
+                <CubicMirroredVertex x="105.64" y="193.602" rotation="-1.73594" distance="6.08276"/>
+                <CubicMirroredVertex x="101.64" y="174.602" rotation="-1.82078" distance="4.85079"/>
+                <CubicMirroredVertex x="98.6397" y="165.602" rotation="-2.03444" distance="2.23607"/>
+                <CubicMirroredVertex x="95.6397" y="162.602" rotation="-2.77442" distance="5.57137"/>
+                <CubicMirroredVertex x="67.6397" y="153.602" rotation="-2.89139" distance="9.28924"/>
+                <CubicMirroredVertex x="41.6397" y="148.602" rotation="-2.99327" distance="8.7966"/>
+                <CubicMirroredVertex x="15.6397" y="145.602" rotation="-3.10224" distance="12.7099"/>
+                <CubicMirroredVertex x="-34.3603" y="145.602" rotation="3.14159" distance="8.5"/>
+            </PointsPath>
+            <PointsPath isClosed="true" name="Path">
+                <CubicMirroredVertex x="-123.36" y="-184.398" rotation="-0.0540007" distance="3.7054"/>
+                <CubicMirroredVertex x="-101.36" y="-184.398" rotation="0.0804711" distance="6.22013"/>
+                <CubicMirroredVertex x="-86.3603" y="-181.398" rotation="0.316287" distance="5.78706"/>
+                <CubicMirroredVertex x="-68.3603" y="-173.398" rotation="0.488334" distance="3.62353"/>
+                <CubicMirroredVertex x="-67.3603" y="-171.398" rotation="0.588003" distance="1.80278"/>
+                <CubicMirroredVertex x="-59.3603" y="-167.398" rotation="0.664046" distance="2.92062"/>
+                <CubicMirroredVertex x="-53.3603" y="-160.398" rotation="0.745417" distance="1.76918"/>
+                <CubicMirroredVertex x="-51.3603" y="-160.398" rotation="0.785398" distance="0.424268"/>
+                <CubicMirroredVertex x="-51.3603" y="-158.398" rotation="0.90675" distance="2.92062"/>
+                <CubicMirroredVertex x="-40.3603" y="-146.398" rotation="1.00531" distance="6.15873"/>
+                <CubicMirroredVertex x="-31.3603" y="-127.398" rotation="1.23483" distance="6.67308"/>
+                <CubicMirroredVertex x="-27.3603" y="-108.398" rotation="1.43824" distance="6.0531"/>
+                <CubicMirroredVertex x="-26.3603" y="-91.398" rotation="1.61363" distance="7.00643"/>
+                <CubicMirroredVertex x="-29.3603" y="-66.398" rotation="1.8218" distance="8.05232"/>
+                <CubicMirroredVertex x="-38.3603" y="-44.398" rotation="2.06593" distance="5.68243"/>
+                <CubicMirroredVertex x="-45.3603" y="-36.398" rotation="2.18545" distance="2.08087"/>
+                <CubicMirroredVertex x="-45.3603" y="-34.398" rotation="2.25652" distance="2.84255"/>
+                <CubicMirroredVertex x="-56.3603" y="-23.398" rotation="2.5128" distance="6.80074"/>
+                <CubicMirroredVertex x="-78.3603" y="-10.398" rotation="2.75227" distance="8.4309"/>
+                <CubicMirroredVertex x="-103.36" y="-4.39804" rotation="3.05931" distance="9.73293"/>
+                <CubicMirroredVertex x="-136.36" y="-5.39804" rotation="-3.01189" distance="9.27793"/>
+                <CubicMirroredVertex x="-158.36" y="-11.398" rotation="-2.80414" distance="6.04069"/>
+                <CubicMirroredVertex x="-170.36" y="-17.398" rotation="-2.60789" distance="2.55538"/>
+                <CubicMirroredVertex x="-171.36" y="-19.398" rotation="-2.55359" distance="1.80278"/>
+                <CubicMirroredVertex x="-179.36" y="-23.398" rotation="-2.51611" distance="2.22036"/>
+                <CubicMirroredVertex x="-182.36" y="-27.398" rotation="-2.42276" distance="1.06302"/>
+                <CubicMirroredVertex x="-184.36" y="-27.398" rotation="-2.32173" distance="4.10366"/>
+                <CubicMirroredVertex x="-199.36" y="-45.398" rotation="-2.11355" distance="7.3573"/>
+                <CubicMirroredVertex x="-207.36" y="-65.398" rotation="-1.88677" distance="5.47084"/>
+                <CubicMirroredVertex x="-209.36" y="-76.398" rotation="-1.62734" distance="5.30847"/>
+                <CubicMirroredVertex x="-209.36" y="-97.398" rotation="-1.46014" distance="7.24432"/>
+                <CubicMirroredVertex x="-204.36" y="-119.398" rotation="-1.24444" distance="6.86221"/>
+                <CubicMirroredVertex x="-196.36" y="-136.398" rotation="-1.03436" distance="4.30464"/>
+                <CubicMirroredVertex x="-191.36" y="-141.398" rotation="-0.956134" distance="2.08086"/>
+                <CubicMirroredVertex x="-189.36" y="-146.398" rotation="-0.857736" distance="4.89183"/>
+                <CubicMirroredVertex x="-172.36" y="-163.398" rotation="-0.718831" distance="4.25206"/>
+                <CubicMirroredVertex x="-170.36" y="-163.398" rotation="-0.620252" distance="0.86023"/>
+                <CubicMirroredVertex x="-168.36" y="-166.398" rotation="-0.602287" distance="3.88329"/>
+                <CubicMirroredVertex x="-151.36" y="-176.398" rotation="-0.448145" distance="5.76975"/>
+                <CubicMirroredVertex x="-137.36" y="-181.398" rotation="-0.249978" distance="4.85077"/>
+                <CubicMirroredVertex x="-123.36" y="-183.398" rotation="-0.21406" distance="2.35372"/>
+            </PointsPath>
+            <PointsPath isClosed="true" name="Path">
+                <CubicMirroredVertex x="110.64" y="-170.398" rotation="-0.0665672" distance="3.00666"/>
+                <CubicMirroredVertex x="128.64" y="-170.398" rotation="0.0874952" distance="5.7219"/>
+                <CubicMirroredVertex x="144.64" y="-167.398" rotation="0.280837" distance="5.41204"/>
+                <CubicMirroredVertex x="159.64" y="-161.398" rotation="0.448723" distance="2.99668"/>
+                <CubicMirroredVertex x="160.64" y="-159.398" rotation="0.528068" distance="1.38925"/>
+                <CubicMirroredVertex x="166.64" y="-157.398" rotation="0.588005" distance="2.16332"/>
+                <CubicMirroredVertex x="171.64" y="-152.398" rotation="0.588" distance="1.44223"/>
+                <CubicMirroredVertex x="173.64" y="-152.398" rotation="0.718835" distance="1.063"/>
+                <CubicMirroredVertex x="176.64" y="-148.398" rotation="0.718835" distance="1.063"/>
+                <CubicMirroredVertex x="178.64" y="-148.398" rotation="0.685728" distance="2.84255"/>
+                <CubicMirroredVertex x="189.64" y="-137.398" rotation="0.885069" distance="2.84252"/>
+                <CubicMirroredVertex x="189.64" y="-135.398" rotation="0.950545" distance="0.86023"/>
+                <CubicMirroredVertex x="192.64" y="-133.398" rotation="0.950545" distance="0.86023"/>
+                <CubicMirroredVertex x="192.64" y="-131.398" rotation="0.950545" distance="0.86023"/>
+                <CubicMirroredVertex x="195.64" y="-129.398" rotation="0.994425" distance="2.38537"/>
+                <CubicMirroredVertex x="200.64" y="-119.398" rotation="0.98279" distance="2.16334"/>
+                <CubicMirroredVertex x="202.64" y="-118.398" rotation="1.0637" distance="3.08869"/>
+                <CubicMirroredVertex x="209.64" y="-103.398" rotation="1.27425" distance="7.52863"/>
+                <CubicMirroredVertex x="215.64" y="-75.398" rotation="1.48014" distance="8.83628"/>
+                <CubicMirroredVertex x="214.64" y="-50.398" rotation="1.75614" distance="8.13941"/>
+                <CubicMirroredVertex x="206.64" y="-27.398" rotation="1.97267" distance="4.34627"/>
+                <CubicMirroredVertex x="204.64" y="-26.398" rotation="2.1588" distance="1.80278"/>
+                <CubicMirroredVertex x="200.64" y="-18.398" rotation="2.25653" distance="4.2638"/>
+                <CubicMirroredVertex x="188.64" y="-6.39804" rotation="2.5128" distance="6.80074"/>
+                <CubicMirroredVertex x="167.64" y="5.60196" rotation="2.77534" distance="7.81855"/>
+                <CubicMirroredVertex x="144.64" y="10.602" rotation="3.06397" distance="9.02718"/>
+                <CubicMirroredVertex x="113.64" y="9.60196" rotation="-3.00271" distance="9.39041"/>
+                <CubicMirroredVertex x="88.6397" y="2.60196" rotation="-2.75167" distance="7.89239"/>
+                <CubicMirroredVertex x="69.6397" y="-8.39804" rotation="-2.49508" distance="6.64002"/>
+                <CubicMirroredVertex x="56.6397" y="-21.398" rotation="-2.29245" distance="3.33017"/>
+                <CubicMirroredVertex x="56.6397" y="-23.398" rotation="-2.18546" distance="2.08088"/>
+                <CubicMirroredVertex x="49.6397" y="-31.398" rotation="-2.06473" distance="5.90593"/>
+                <CubicMirroredVertex x="39.6397" y="-54.398" rotation="-1.89716" distance="6.86222"/>
+                <CubicMirroredVertex x="36.6397" y="-70.398" rotation="-1.64419" distance="6.81835"/>
+                <CubicMirroredVertex x="36.6397" y="-95.398" rotation="-1.49402" distance="6.5192"/>
+                <CubicMirroredVertex x="39.6397" y="-109.398" rotation="-1.22075" distance="6.70671"/>
+                <CubicMirroredVertex x="50.6397" y="-133.398" rotation="-0.989144" distance="8.7367"/>
+                <CubicMirroredVertex x="68.6397" y="-153.398" rotation="-0.684052" distance="8.3869"/>
+                <CubicMirroredVertex x="89.6397" y="-165.398" rotation="-0.435683" distance="6.39764"/>
+                <CubicMirroredVertex x="103.64" y="-169.398" rotation="-0.197395" distance="3.56931"/>
+                <CubicMirroredVertex x="110.64" y="-169.398" rotation="-0.165145" distance="1.21656"/>
+            </PointsPath>
+            <PointsPath isClosed="true" name="Path">
+                <CubicMirroredVertex x="-120.36" y="-157.398" rotation="2.91688" distance="3.59027"/>
+                <CubicMirroredVertex x="-140.36" y="-152.398" rotation="2.80835" distance="5.50272"/>
+                <CubicMirroredVertex x="-151.36" y="-146.398" rotation="2.53087" distance="4.88262"/>
+                <CubicMirroredVertex x="-164.36" y="-135.398" rotation="2.35619" distance="3.11127"/>
+                <CubicMirroredVertex x="-164.36" y="-133.398" rotation="2.22649" distance="1.64012"/>
+                <CubicMirroredVertex x="-170.36" y="-127.398" rotation="2.07181" distance="4.78853"/>
+                <CubicMirroredVertex x="-178.36" y="-108.398" rotation="1.77619" distance="7.3546"/>
+                <CubicMirroredVertex x="-179.36" y="-84.398" rotation="1.51912" distance="5.80774"/>
+                <CubicMirroredVertex x="-176.36" y="-73.398" rotation="1.21516" distance="3.73363"/>
+                <CubicMirroredVertex x="-171.36" y="-63.398" rotation="0.930709" distance="5.86004"/>
+                <CubicMirroredVertex x="-155.36" y="-45.398" rotation="0.681018" distance="7.46526"/>
+                <CubicMirroredVertex x="-136.36" y="-35.398" rotation="0.340095" distance="6.89492"/>
+                <CubicMirroredVertex x="-116.36" y="-31.398" rotation="0.139098" distance="5.04876"/>
+                <CubicMirroredVertex x="-106.36" y="-31.398" rotation="-0.110657" distance="4.52769"/>
+                <CubicMirroredVertex x="-89.3603" y="-34.398" rotation="-0.244975" distance="3.29848"/>
+                <CubicMirroredVertex x="-87.3603" y="-36.398" rotation="-0.390614" distance="1.83848"/>
+                <CubicMirroredVertex x="-79.3603" y="-38.398" rotation="-0.436634" distance="1.6553"/>
+                <CubicMirroredVertex x="-78.3603" y="-40.398" rotation="-0.528083" distance="1.38925"/>
+                <CubicMirroredVertex x="-72.3603" y="-42.398" rotation="-0.588003" distance="1.80278"/>
+                <CubicMirroredVertex x="-69.3603" y="-46.398" rotation="-0.718837" distance="1.06302"/>
+                <CubicMirroredVertex x="-67.3603" y="-46.398" rotation="-0.737816" distance="2.97321"/>
+                <CubicMirroredVertex x="-56.3603" y="-58.398" rotation="-0.950548" distance="5.16141"/>
+                <CubicMirroredVertex x="-49.3603" y="-71.398" rotation="-1.18619" distance="4.53101"/>
+                <CubicMirroredVertex x="-46.3603" y="-83.398" rotation="-1.467" distance="4.82596"/>
+                <CubicMirroredVertex x="-46.3603" y="-100.398" rotation="-1.69739" distance="5.54437"/>
+                <CubicMirroredVertex x="-50.3603" y="-116.398" rotation="-1.90643" distance="4.55412"/>
+                <CubicMirroredVertex x="-55.3603" y="-126.398" rotation="-2.21088" distance="5.86003"/>
+                <CubicMirroredVertex x="-71.3603" y="-144.398" rotation="-2.35619" distance="4.24264"/>
+                <CubicMirroredVertex x="-73.3603" y="-144.398" rotation="-2.55359" distance="1.80278"/>
+                <CubicMirroredVertex x="-80.3603" y="-150.398" rotation="-2.60987" distance="1.97231"/>
+                <CubicMirroredVertex x="-83.3603" y="-150.398" rotation="-2.75099" distance="1.83847"/>
+                <CubicMirroredVertex x="-90.3603" y="-154.398" rotation="-2.79282" distance="3.51141"/>
+                <CubicMirroredVertex x="-103.36" y="-157.398" rotation="-3.0378" distance="4.82597"/>
+                <CubicMirroredVertex x="-119.36" y="-157.398" rotation="3.14159" distance="2.8"/>
+            </PointsPath>
+            <PointsPath isClosed="true" name="Path">
+                <CubicMirroredVertex x="121.64" y="-144.398" rotation="3.01076" distance="3.83274"/>
+                <CubicMirroredVertex x="98.6397" y="-140.398" rotation="2.83419" distance="6.60983"/>
+                <CubicMirroredVertex x="83.6397" y="-132.398" rotation="2.50151" distance="5.86004"/>
+                <CubicMirroredVertex x="70.6397" y="-119.398" rotation="2.2275" distance="6.06054"/>
+                <CubicMirroredVertex x="61.6397" y="-103.398" rotation="1.98902" distance="4.92443"/>
+                <CubicMirroredVertex x="58.6397" y="-92.398" rotation="1.66486" distance="5.32352"/>
+                <CubicMirroredVertex x="58.6397" y="-71.398" rotation="1.4486" distance="5.74284"/>
+                <CubicMirroredVertex x="62.6397" y="-58.398" rotation="1.13966" distance="5.50363"/>
+                <CubicMirroredVertex x="72.6397" y="-41.398" rotation="0.872135" distance="6.52994"/>
+                <CubicMirroredVertex x="87.6397" y="-28.398" rotation="0.583637" distance="6.35137"/>
+                <CubicMirroredVertex x="104.64" y="-20.398" rotation="0.361206" distance="4.81041"/>
+                <CubicMirroredVertex x="114.64" y="-18.398" rotation="0.0544892" distance="5.50817"/>
+                <CubicMirroredVertex x="137.64" y="-18.398" rotation="-0.0544892" distance="5.50817"/>
+                <CubicMirroredVertex x="147.64" y="-20.398" rotation="-0.365744" distance="5.0329"/>
+                <CubicMirroredVertex x="165.64" y="-29.398" rotation="-0.610726" distance="6.10328"/>
+                <CubicMirroredVertex x="177.64" y="-41.398" rotation="-0.916226" distance="5.42031"/>
+                <CubicMirroredVertex x="185.64" y="-55.398" rotation="-1.20362" distance="5.57137"/>
+                <CubicMirroredVertex x="189.64" y="-72.398" rotation="-1.52322" distance="6.30713"/>
+                <CubicMirroredVertex x="187.64" y="-93.398" rotation="-1.72945" distance="5.06359"/>
+                <CubicMirroredVertex x="184.64" y="-102.398" rotation="-2.0437" distance="4.83012"/>
+                <CubicMirroredVertex x="174.64" y="-119.398" rotation="-2.20354" distance="5.58032"/>
+                <CubicMirroredVertex x="164.64" y="-129.398" rotation="-2.49052" distance="5.28016"/>
+                <CubicMirroredVertex x="149.64" y="-138.398" rotation="-2.72515" distance="5.68596"/>
+                <CubicMirroredVertex x="133.64" y="-143.398" rotation="-2.973" distance="4.76761"/>
+                <CubicMirroredVertex x="121.64" y="-143.398" rotation="-3.04193" distance="2.00997"/>
+            </PointsPath>
+            <PointsPath isClosed="true" name="Path">
+                <CubicMirroredVertex x="-120.36" y="-143.398" rotation="-0.0798288" distance="2.50799"/>
+                <CubicMirroredVertex x="-105.36" y="-143.398" rotation="0.0748606" distance="4.01123"/>
+                <CubicMirroredVertex x="-96.3603" y="-141.398" rotation="0.404893" distance="4.56946"/>
+                <CubicMirroredVertex x="-80.3603" y="-132.398" rotation="0.651077" distance="5.28015"/>
+                <CubicMirroredVertex x="-71.3603" y="-122.398" rotation="0.947596" distance="3.94081"/>
+                <CubicMirroredVertex x="-66.3603" y="-113.398" rotation="1.24905" distance="4.74342"/>
+                <CubicMirroredVertex x="-62.3603" y="-95.398" rotation="1.51821" distance="5.7079"/>
+                <CubicMirroredVertex x="-64.3603" y="-79.398" rotation="1.80863" distance="3.39557"/>
+                <CubicMirroredVertex x="-67.3603" y="-75.398" rotation="2.00742" distance="1.65529"/>
+                <CubicMirroredVertex x="-68.3603" y="-70.398" rotation="2.17949" distance="4.02243"/>
+                <CubicMirroredVertex x="-81.3603" y="-55.398" rotation="2.37437" distance="3.88974"/>
+                <CubicMirroredVertex x="-85.3603" y="-54.398" rotation="2.65164" distance="1.69999"/>
+                <CubicMirroredVertex x="-90.3603" y="-50.398" rotation="2.78596" distance="3.73363"/>
+                <CubicMirroredVertex x="-106.36" y="-46.398" rotation="2.99374" distance="4.75184"/>
+                <CubicMirroredVertex x="-118.36" y="-46.398" rotation="-2.98727" distance="4.55412"/>
+                <CubicMirroredVertex x="-133.36" y="-50.398" rotation="-2.73927" distance="5.10783"/>
+                <CubicMirroredVertex x="-146.36" y="-58.398" rotation="-2.45586" distance="4.26381"/>
+                <CubicMirroredVertex x="-153.36" y="-66.398" rotation="-2.17308" distance="3.88331"/>
+                <CubicMirroredVertex x="-159.36" y="-77.398" rotation="-1.89255" distance="4.74342"/>
+                <CubicMirroredVertex x="-162.36" y="-93.398" rotation="-1.35673" distance="2.35371"/>
+                <CubicMirroredVertex x="-156.36" y="-91.398" rotation="0.129697" distance="2.31948"/>
+                <CubicMirroredVertex x="-148.36" y="-91.398" rotation="-0.244979" distance="2.06155"/>
+                <CubicMirroredVertex x="-144.36" y="-94.398" rotation="-1.06369" distance="2.05912"/>
+                <CubicMirroredVertex x="-142.36" y="-102.398" rotation="-1.76819" distance="2.54951"/>
+                <CubicMirroredVertex x="-147.36" y="-109.398" rotation="-2.47755" distance="2.92062"/>
+                <CubicMirroredVertex x="-156.36" y="-113.398" rotation="-1.76819" distance="2.54951"/>
+                <CubicMirroredVertex x="-150.36" y="-124.398" rotation="-0.223477" distance="2.2561"/>
+                <CubicMirroredVertex x="-143.36" y="-116.398" rotation="0.704493" distance="2.62488"/>
+                <CubicMirroredVertex x="-138.36" y="-114.398" rotation="0.129704" distance="2.31949"/>
+                <CubicMirroredVertex x="-129.36" y="-114.398" rotation="-0.21406" distance="2.35372"/>
+                <CubicMirroredVertex x="-124.36" y="-117.398" rotation="-0.785398" distance="1.69705"/>
+                <CubicMirroredVertex x="-122.36" y="-121.398" rotation="-1.48014" distance="2.20907"/>
+                <CubicMirroredVertex x="-123.36" y="-130.398" rotation="-2.01832" distance="2.77308"/>
+                <CubicMirroredVertex x="-129.36" y="-136.398" rotation="-2.55359" distance="2.16333"/>
+                <CubicMirroredVertex x="-134.36" y="-137.398" rotation="-1.21202" distance="0.854404"/>
+                <CubicMirroredVertex x="-127.36" y="-141.398" rotation="-0.334738" distance="2.43516"/>
+                <CubicMirroredVertex x="-120.36" y="-142.398" rotation="-0.244982" distance="1.23693"/>
+            </PointsPath>
+            <PointsPath isClosed="true" name="Path">
+                <CubicMirroredVertex x="116.64" y="-129.398" rotation="0" distance="3.29999"/>
+                <CubicMirroredVertex x="136.64" y="-128.398" rotation="0.244979" distance="6.18466"/>
+                <CubicMirroredVertex x="152.64" y="-120.398" rotation="0.609165" distance="5.24308"/>
+                <CubicMirroredVertex x="162.64" y="-110.398" rotation="0.904825" distance="3.56091"/>
+                <CubicMirroredVertex x="165.64" y="-103.398" rotation="1.01914" distance="1.52642"/>
+                <CubicMirroredVertex x="167.64" y="-102.398" rotation="1.19029" distance="3.2311"/>
+                <CubicMirroredVertex x="172.64" y="-85.398" rotation="1.41214" distance="5.06359"/>
+                <CubicMirroredVertex x="172.64" y="-72.398" rotation="1.68929" distance="4.22967"/>
+                <CubicMirroredVertex x="169.64" y="-60.398" rotation="1.97267" distance="4.34627"/>
+                <CubicMirroredVertex x="162.64" y="-48.398" rotation="2.25653" distance="4.2638"/>
+                <CubicMirroredVertex x="153.64" y="-40.398" rotation="2.63449" distance="5.14782"/>
+                <CubicMirroredVertex x="135.64" y="-33.398" rotation="2.95041" distance="6.31508"/>
+                <CubicMirroredVertex x="116.64" y="-33.398" rotation="-3.04192" distance="5.02494"/>
+                <CubicMirroredVertex x="105.64" y="-36.398" rotation="-2.72093" distance="4.16293"/>
+                <CubicMirroredVertex x="93.6397" y="-43.398" rotation="-2.49326" distance="4.14004"/>
+                <CubicMirroredVertex x="85.6397" y="-51.398" rotation="-2.21913" distance="4.14004"/>
+                <CubicMirroredVertex x="78.6397" y="-63.398" rotation="-1.91118" distance="5.09214"/>
+                <CubicMirroredVertex x="75.6397" y="-80.398" rotation="-1.3734" distance="2.54951"/>
+                <CubicMirroredVertex x="81.6397" y="-78.398" rotation="0.135522" distance="2.22037"/>
+                <CubicMirroredVertex x="88.6397" y="-78.398" rotation="-0.165143" distance="1.82481"/>
+                <CubicMirroredVertex x="92.6397" y="-80.398" rotation="-0.785398" distance="1.41421"/>
+                <CubicMirroredVertex x="94.6397" y="-84.398" rotation="-1.40565" distance="1.82481"/>
+                <CubicMirroredVertex x="94.6397" y="-91.398" rotation="-1.9513" distance="2.15406"/>
+                <CubicMirroredVertex x="89.6397" y="-96.398" rotation="-2.62714" distance="2.64195"/>
+                <CubicMirroredVertex x="80.6397" y="-99.398" rotation="-2.65164" distance="1.69999"/>
+                <CubicMirroredVertex x="80.6397" y="-101.398" rotation="-1.10715" distance="2.23607"/>
+                <CubicMirroredVertex x="86.6397" y="-111.398" rotation="-0.917953" distance="2.14008"/>
+                <CubicMirroredVertex x="88.6397" y="-111.398" rotation="0.950545" distance="0.86023"/>
+                <CubicMirroredVertex x="89.6397" y="-107.398" rotation="0.847821" distance="2.26717"/>
+                <CubicMirroredVertex x="97.6397" y="-101.398" rotation="0.237833" distance="3.39557"/>
+                <CubicMirroredVertex x="109.64" y="-102.398" rotation="-0.28805" distance="2.81603"/>
+                <CubicMirroredVertex x="113.64" y="-106.398" rotation="-1.1903" distance="2.15406"/>
+                <CubicMirroredVertex x="114.64" y="-114.398" rotation="-1.84381" distance="2.59615"/>
+                <CubicMirroredVertex x="109.64" y="-121.398" rotation="-2.38476" distance="2.47587"/>
+                <CubicMirroredVertex x="103.64" y="-124.398" rotation="-0.785392" distance="1.69706"/>
+                <CubicMirroredVertex x="116.64" y="-128.398" rotation="-0.34877" distance="2.34095"/>
+            </PointsPath>
+            <PointsPath isClosed="true" name="Path">
+                <CubicMirroredVertex x="-2.36026" y="-58.398" rotation="-0.110665" distance="1.81107"/>
+                <CubicMirroredVertex x="8.63974" y="-58.398" rotation="0.0934726" distance="3.21404"/>
+                <CubicMirroredVertex x="16.6397" y="-56.398" rotation="0.380506" distance="2.69258"/>
+                <CubicMirroredVertex x="23.6397" y="-52.398" rotation="0.732812" distance="2.69072"/>
+                <CubicMirroredVertex x="28.6397" y="-45.398" rotation="1.2925" distance="2.91203"/>
+                <CubicMirroredVertex x="28.6397" y="-35.398" rotation="1.76819" distance="2.54951"/>
+                <CubicMirroredVertex x="25.6397" y="-30.398" rotation="2.28488" distance="1.98494"/>
+                <CubicMirroredVertex x="20.6397" y="-26.398" rotation="2.6607" distance="2.59422"/>
+                <CubicMirroredVertex x="11.6397" y="-23.398" rotation="2.9997" distance="3.53553"/>
+                <CubicMirroredVertex x="-0.36026" y="-23.398" rotation="-3.05094" distance="3.3136"/>
+                <CubicMirroredVertex x="-8.36026" y="-25.398" rotation="-2.62604" distance="3.44819"/>
+                <CubicMirroredVertex x="-18.3603" y="-33.398" rotation="-2.11566" distance="3.85875"/>
+                <CubicMirroredVertex x="-20.3603" y="-45.398" rotation="-1.42042" distance="3.33765"/>
+                <CubicMirroredVertex x="-15.3603" y="-53.398" rotation="-0.715746" distance="3.04794"/>
+                <CubicMirroredVertex x="-6.36026" y="-57.398" rotation="-0.308056" distance="2.30869"/>
+                <CubicMirroredVertex x="-2.36026" y="-57.398" rotation="-0.278311" distance="0.728026"/>
+            </PointsPath>
+            <PointsPath isClosed="true" name="Path">
+                <CubicMirroredVertex x="-34.3603" y="-16.398" rotation="-0.197407" distance="1.01981"/>
+                <CubicMirroredVertex x="-28.3603" y="-16.398" rotation="0.588006" distance="2.16334"/>
+                <CubicMirroredVertex x="-23.3603" y="-9.39804" rotation="0.756841" distance="2.47588"/>
+                <CubicMirroredVertex x="-17.3603" y="-6.39804" rotation="0.197396" distance="2.54951"/>
+                <CubicMirroredVertex x="-8.36026" y="-6.39804" rotation="-0.214062" distance="2.35371"/>
+                <CubicMirroredVertex x="-3.36026" y="-9.39804" rotation="-0.714086" distance="1.98494"/>
+                <CubicMirroredVertex x="0.63974" y="-14.398" rotation="-0.439834" distance="1.87884"/>
+                <CubicMirroredVertex x="6.63974" y="-14.398" rotation="0.576371" distance="2.38537"/>
+                <CubicMirroredVertex x="12.6397" y="-6.39804" rotation="0.664045" distance="2.9206"/>
+                <CubicMirroredVertex x="20.6397" y="-3.39804" rotation="0.110652" distance="2.71663"/>
+                <CubicMirroredVertex x="28.6397" y="-4.39804" rotation="-0.448718" distance="2.99667"/>
+                <CubicMirroredVertex x="36.6397" y="-11.398" rotation="-0.499349" distance="2.50601"/>
+                <CubicMirroredVertex x="41.6397" y="-11.398" rotation="0.226792" distance="1.33415"/>
+                <CubicMirroredVertex x="44.6397" y="-9.39804" rotation="1.20362" distance="1.39283"/>
+                <CubicMirroredVertex x="44.6397" y="-3.39804" rotation="2.01832" distance="2.77309"/>
+                <CubicMirroredVertex x="37.6397" y="5.60196" rotation="2.50884" distance="3.72022"/>
+                <CubicMirroredVertex x="26.6397" y="9.60196" rotation="2.94419" distance="3.56932"/>
+                <CubicMirroredVertex x="16.6397" y="9.60196" rotation="-2.94419" distance="3.56932"/>
+                <CubicMirroredVertex x="5.63974" y="5.60196" rotation="-2.64224" distance="2.50601"/>
+                <CubicMirroredVertex x="3.63974" y="2.60196" rotation="3.03093" distance="1.81107"/>
+                <CubicMirroredVertex x="-5.36026" y="6.60196" rotation="3.02583" distance="4.32896"/>
+                <CubicMirroredVertex x="-22.3603" y="5.60196" rotation="-2.9131" distance="4.41475"/>
+                <CubicMirroredVertex x="-31.3603" y="0.601959" rotation="-2.4837" distance="2.78029"/>
+                <CubicMirroredVertex x="-35.3603" y="-4.39804" rotation="-1.99742" distance="2.41662"/>
+                <CubicMirroredVertex x="-37.3603" y="-12.398" rotation="-1.46014" distance="1.81106"/>
+                <CubicMirroredVertex x="-34.3603" y="-15.398" rotation="-0.950555" distance="0.860242"/>
+            </PointsPath>
+            <PointsPath isClosed="true" name="Path">
+                <CubicMirroredVertex x="-169.36" y="19.602" rotation="2.89662" distance="1.23693"/>
+                <CubicMirroredVertex x="-175.36" y="21.602" rotation="2.45587" distance="2.84252"/>
+                <CubicMirroredVertex x="-182.36" y="30.602" rotation="1.92956" distance="3.41761"/>
+                <CubicMirroredVertex x="-182.36" y="40.602" rotation="1.45137" distance="2.51794"/>
+                <CubicMirroredVertex x="-180.36" y="45.602" rotation="0.956138" distance="2.08087"/>
+                <CubicMirroredVertex x="-175.36" y="50.602" rotation="0.614669" distance="2.08087"/>
+                <CubicMirroredVertex x="-170.36" y="52.602" rotation="0.119424" distance="2.51793"/>
+                <CubicMirroredVertex x="-160.36" y="52.602" rotation="-0.183111" distance="2.7459"/>
+                <CubicMirroredVertex x="-154.36" y="49.602" rotation="-0.785394" distance="2.54558"/>
+                <CubicMirroredVertex x="-149.36" y="41.602" rotation="-1.31019" distance="3.10484"/>
+                <CubicMirroredVertex x="-149.36" y="31.602" rotation="-1.81578" distance="2.88616"/>
+                <CubicMirroredVertex x="-153.36" y="24.602" rotation="-2.32763" distance="2.47587"/>
+                <CubicMirroredVertex x="-159.36" y="20.602" rotation="-2.83189" distance="2.62488"/>
+                <CubicMirroredVertex x="-168.36" y="19.602" rotation="-3.02448" distance="1.71172"/>
+            </PointsPath>
+            <PointsPath isClosed="true" name="Path">
+                <CubicMirroredVertex x="103.64" y="144.602" rotation="2.60119" distance="0.583089"/>
+                <CubicMirroredVertex x="101.64" y="146.602" rotation="1.13416" distance="1.6553"/>
+                <CubicMirroredVertex x="107.64" y="153.602" rotation="1.09963" distance="5.9481"/>
+                <CubicMirroredVertex x="117.64" y="178.602" rotation="1.30598" distance="12.2262"/>
+                <CubicMirroredVertex x="126.64" y="224.602" rotation="1.33525" distance="7.71297"/>
+                <CubicMirroredVertex x="128.64" y="223.602" rotation="-1.48529" distance="3.51283"/>
+                <CubicMirroredVertex x="128.64" y="203.602" rotation="-1.63918" distance="7.31709"/>
+                <CubicMirroredVertex x="125.64" y="179.602" rotation="-1.82925" distance="8.9989"/>
+                <CubicMirroredVertex x="114.64" y="151.602" rotation="-2.00648" distance="6.39765"/>
+                <CubicMirroredVertex x="109.64" y="144.602" rotation="-2.52693" distance="2.08088"/>
+                <CubicMirroredVertex x="104.64" y="144.602" rotation="3.14159" distance="1"/>
+            </PointsPath>
+            <PointsPath isClosed="true" name="Path">
+                <CubicMirroredVertex x="-125.36" y="67.602" rotation="2.58995" distance="1.52643"/>
+                <CubicMirroredVertex x="-132.36" y="72.602" rotation="2.20354" distance="3.72021"/>
+                <CubicMirroredVertex x="-138.36" y="85.602" rotation="1.74674" distance="4.57056"/>
+                <CubicMirroredVertex x="-137.36" y="99.602" rotation="1.40565" distance="3.04138"/>
+                <CubicMirroredVertex x="-135.36" y="103.602" rotation="0.785398" distance="2.12132"/>
+                <CubicMirroredVertex x="-128.36" y="108.602" rotation="0.436634" distance="1.6553"/>
+                <CubicMirroredVertex x="-126.36" y="107.602" rotation="-1.5708" distance="3.79999"/>
+                <CubicMirroredVertex x="-128.36" y="85.602" rotation="-1.53308" distance="5.30376"/>
+                <CubicMirroredVertex x="-125.36" y="75.602" rotation="-1.19029" distance="2.15407"/>
+                <CubicMirroredVertex x="-123.36" y="73.602" rotation="-1.41815" distance="1.31528"/>
+                <CubicMirroredVertex x="-124.36" y="67.602" rotation="-1.86226" distance="1.04403"/>
+            </PointsPath>
+            <Fill fillRule="1" name="Fill">
+                <SolidColor colorValue="FF1E1E24" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="280.36" y="362.398" name="body-white-silhouette">
+            <PointsPath isClosed="true" name="Path">
+                <CubicMirroredVertex x="-178.36" y="-362.398" rotation="-0.0713074" distance="2.80714"/>
+                <CubicMirroredVertex x="-161.36" y="-362.398" rotation="0.0940612" distance="5.32354"/>
+                <CubicMirroredVertex x="-146.36" y="-359.398" rotation="0.316286" distance="5.78705"/>
+                <CubicMirroredVertex x="-128.36" y="-351.398" rotation="0.524795" distance="4.3909"/>
+                <CubicMirroredVertex x="-123.36" y="-346.398" rotation="0.588003" distance="1.44222"/>
+                <CubicMirroredVertex x="-121.36" y="-346.398" rotation="0.715743" distance="3.04795"/>
+                <CubicMirroredVertex x="-109.36" y="-334.398" rotation="0.855053" distance="3.04795"/>
+                <CubicMirroredVertex x="-109.36" y="-332.398" rotation="0.982794" distance="1.80278"/>
+                <CubicMirroredVertex x="-103.36" y="-325.398" rotation="1.06795" distance="4.56508"/>
+                <CubicMirroredVertex x="-96.3603" y="-308.398" rotation="1.28996" distance="5.41202"/>
+                <CubicMirroredVertex x="-94.3603" y="-294.398" rotation="0.293589" distance="4.49222"/>
+                <CubicMirroredVertex x="-70.3603" y="-300.398" rotation="-0.204421" distance="8.37436"/>
+                <CubicMirroredVertex x="-45.3603" y="-304.398" rotation="-0.270947" distance="7.47261"/>
+                <CubicMirroredVertex x="-27.3603" y="-312.398" rotation="-0.488333" distance="3.62355"/>
+                <CubicMirroredVertex x="-26.3603" y="-314.398" rotation="-0.56192" distance="3.19062"/>
+                <CubicMirroredVertex x="-11.3603" y="-322.398" rotation="-0.430691" distance="4.07187"/>
+                <CubicMirroredVertex x="-4.36026" y="-324.398" rotation="-0.0934762" distance="3.21404"/>
+                <CubicMirroredVertex x="7.63974" y="-324.398" rotation="0.197396" distance="3.56931"/>
+                <CubicMirroredVertex x="16.6397" y="-320.398" rotation="0.683707" distance="3.48283"/>
+                <CubicMirroredVertex x="23.6397" y="-311.398" rotation="1.1659" distance="3.80789"/>
+                <CubicMirroredVertex x="25.6397" y="-299.398" rotation="0.637547" distance="3.36007"/>
+                <CubicMirroredVertex x="39.6397" y="-299.398" rotation="0.110658" distance="6.33876"/>
+                <CubicMirroredVertex x="63.6397" y="-295.398" rotation="0.237535" distance="9.77446"/>
+                <CubicMirroredVertex x="96.6397" y="-285.398" rotation="0.335968" distance="6.67307"/>
+                <CubicMirroredVertex x="101.64" y="-282.398" rotation="0.197398" distance="1.52971"/>
+                <CubicMirroredVertex x="105.64" y="-283.398" rotation="-1.03037" distance="2.33239"/>
+                <CubicMirroredVertex x="108.64" y="-294.398" rotation="-1.15013" distance="4.16294"/>
+                <CubicMirroredVertex x="115.64" y="-306.398" rotation="-0.896053" distance="5.12251"/>
+                <CubicMirroredVertex x="127.64" y="-318.398" rotation="-0.588001" distance="6.85056"/>
+                <CubicMirroredVertex x="149.64" y="-329.398" rotation="-0.28533" distance="7.81601"/>
+                <CubicMirroredVertex x="172.64" y="-331.398" rotation="0.0285638" distance="7.00286"/>
+                <CubicMirroredVertex x="191.64" y="-328.398" rotation="0.235545" distance="5.14198"/>
+                <CubicMirroredVertex x="202.64" y="-324.398" rotation="0.463648" distance="5.59017"/>
+                <CubicMirroredVertex x="221.64" y="-313.398" rotation="0.637962" distance="7.2201"/>
+                <CubicMirroredVertex x="237.64" y="-298.398" rotation="0.803576" distance="3.88974"/>
+                <CubicMirroredVertex x="237.64" y="-296.398" rotation="0.934285" distance="2.86008"/>
+                <CubicMirroredVertex x="247.64" y="-284.398" rotation="1.0894" distance="7.5591"/>
+                <CubicMirroredVertex x="258.64" y="-256.398" rotation="1.33105" distance="9.26499"/>
+                <CubicMirroredVertex x="260.64" y="-230.398" rotation="1.59857" distance="7.20277"/>
+                <CubicMirroredVertex x="257.64" y="-213.398" rotation="1.87667" distance="5.97745"/>
+                <CubicMirroredVertex x="249.64" y="-196.398" rotation="2.15417" distance="5.99082"/>
+                <CubicMirroredVertex x="237.64" y="-183.398" rotation="2.39464" distance="3.67968"/>
+                <CubicMirroredVertex x="233.64" y="-181.398" rotation="2.35621" distance="0.989956"/>
+                <CubicMirroredVertex x="233.64" y="-179.398" rotation="1.03709" distance="2.55538"/>
+                <CubicMirroredVertex x="241.64" y="-168.398" rotation="1.02514" distance="3.27568"/>
+                <CubicMirroredVertex x="243.64" y="-162.398" rotation="1.04271" distance="1.38925"/>
+                <CubicMirroredVertex x="245.64" y="-161.398" rotation="1.11898" distance="7.55844"/>
+                <CubicMirroredVertex x="263.64" y="-121.398" rotation="1.20307" distance="13.074"/>
+                <CubicMirroredVertex x="273.64" y="-88.398" rotation="1.34019" distance="11.8127"/>
+                <CubicMirroredVertex x="279.64" y="-52.398" rotation="1.49402" distance="13.0384"/>
+                <CubicMirroredVertex x="279.64" y="-10.398" rotation="1.60304" distance="9.30482"/>
+                <CubicMirroredVertex x="277.64" y="3.60196" rotation="1.82492" distance="7.95551"/>
+                <CubicMirroredVertex x="267.64" y="35.602" rotation="1.97942" distance="10.5703"/>
+                <CubicMirroredVertex x="252.64" y="61.602" rotation="2.22006" distance="10.4202"/>
+                <CubicMirroredVertex x="229.64" y="85.602" rotation="2.38058" distance="5.80001"/>
+                <CubicMirroredVertex x="227.64" y="85.602" rotation="2.48589" distance="1.64011"/>
+                <CubicMirroredVertex x="221.64" y="91.602" rotation="2.56021" distance="4.18807"/>
+                <CubicMirroredVertex x="206.64" y="99.602" rotation="2.57967" distance="3.19063"/>
+                <CubicMirroredVertex x="205.64" y="101.602" rotation="2.73672" distance="0.761584"/>
+                <CubicMirroredVertex x="202.64" y="101.602" rotation="2.73672" distance="0.761584"/>
+                <CubicMirroredVertex x="201.64" y="103.602" rotation="2.71496" distance="3.6249"/>
+                <CubicMirroredVertex x="182.64" y="110.602" rotation="2.7367" distance="3.80789"/>
+                <CubicMirroredVertex x="180.64" y="112.602" rotation="2.83266" distance="4.93357"/>
+                <CubicMirroredVertex x="154.64" y="119.602" rotation="1.75065" distance="5.59017"/>
+                <CubicMirroredVertex x="174.64" y="145.602" rotation="0.994878" distance="9.18097"/>
+                <CubicMirroredVertex x="184.64" y="165.602" rotation="1.21074" distance="9.08241"/>
+                <CubicMirroredVertex x="193.64" y="196.602" rotation="1.42478" distance="10.3097"/>
+                <CubicMirroredVertex x="193.64" y="226.602" rotation="1.64757" distance="6.5192"/>
+                <CubicMirroredVertex x="190.64" y="235.602" rotation="2.05031" distance="2.81779"/>
+                <CubicMirroredVertex x="185.64" y="241.602" rotation="2.12245" distance="1.52642"/>
+                <CubicMirroredVertex x="185.64" y="243.602" rotation="2.2265" distance="1.64011"/>
+                <CubicMirroredVertex x="179.64" y="249.602" rotation="2.55359" distance="3.60555"/>
+                <CubicMirroredVertex x="167.64" y="255.602" rotation="2.83571" distance="3.98496"/>
+                <CubicMirroredVertex x="156.64" y="256.602" rotation="-3.07029" distance="4.21071"/>
+                <CubicMirroredVertex x="142.64" y="253.602" rotation="-2.81129" distance="3.7"/>
+                <CubicMirroredVertex x="135.64" y="249.602" rotation="-2.39464" distance="3.67968"/>
+                <CubicMirroredVertex x="126.64" y="238.602" rotation="2.35619" distance="2.40418"/>
+                <CubicMirroredVertex x="125.64" y="259.602" rotation="1.69645" distance="9.57549"/>
+                <CubicMirroredVertex x="119.64" y="295.602" rotation="1.80534" distance="11.6181"/>
+                <CubicMirroredVertex x="109.64" y="327.602" rotation="1.9614" distance="9.19239"/>
+                <CubicMirroredVertex x="98.6397" y="346.602" rotation="2.24043" distance="6.12207"/>
+                <CubicMirroredVertex x="86.6397" y="356.602" rotation="2.66142" distance="5.41201"/>
+                <CubicMirroredVertex x="69.6397" y="361.602" rotation="3.03939" distance="7.8409"/>
+                <CubicMirroredVertex x="39.6397" y="361.602" rotation="-3.07029" distance="7.01783"/>
+                <CubicMirroredVertex x="27.6397" y="358.602" rotation="-2.75644" distance="3.9925"/>
+                <CubicMirroredVertex x="17.6397" y="352.602" rotation="-2.35619" distance="3.95978"/>
+                <CubicMirroredVertex x="10.6397" y="341.602" rotation="-1.97267" distance="4.34627"/>
+                <CubicMirroredVertex x="7.63974" y="328.602" rotation="-1.67808" distance="6.53758"/>
+                <CubicMirroredVertex x="6.63974" y="302.602" rotation="-2.06196" distance="4.87646"/>
+                <CubicMirroredVertex x="-6.36026" y="302.602" rotation="1.99742" distance="6.04152"/>
+                <CubicMirroredVertex x="-8.36026" y="335.602" rotation="1.73805" distance="7.80898"/>
+                <CubicMirroredVertex x="-14.3603" y="348.602" rotation="2.19105" distance="4.30116"/>
+                <CubicMirroredVertex x="-23.3603" y="356.602" rotation="2.65908" distance="4.74131"/>
+                <CubicMirroredVertex x="-39.3603" y="361.602" rotation="2.98894" distance="6.57647"/>
+                <CubicMirroredVertex x="-62.3603" y="362.602" rotation="-3.10934" distance="6.20322"/>
+                <CubicMirroredVertex x="-76.3603" y="360.602" rotation="-2.83871" distance="5.02892"/>
+                <CubicMirroredVertex x="-91.3603" y="353.602" rotation="-2.55359" distance="5.04776"/>
+                <CubicMirroredVertex x="-101.36" y="343.602" rotation="-2.19399" distance="3.94082"/>
+                <CubicMirroredVertex x="-105.36" y="334.602" rotation="-2.11121" distance="2.33238"/>
+                <CubicMirroredVertex x="-108.36" y="331.602" rotation="-1.95432" distance="6.14656"/>
+                <CubicMirroredVertex x="-119.36" y="300.602" rotation="-1.86786" distance="10.2489"/>
+                <CubicMirroredVertex x="-126.36" y="272.602" rotation="-1.73329" distance="12.3629"/>
+                <CubicMirroredVertex x="-131.36" y="227.602" rotation="-1.62148" distance="13.8177"/>
+                <CubicMirroredVertex x="-130.36" y="189.602" rotation="-1.49617" distance="10.7299"/>
+                <CubicMirroredVertex x="-126.36" y="163.602" rotation="-2.10808" distance="5.47084"/>
+                <CubicMirroredVertex x="-147.36" y="161.602" rotation="-2.91869" distance="7.69026"/>
+                <CubicMirroredVertex x="-171.36" y="153.602" rotation="-2.75699" distance="4.53101"/>
+                <CubicMirroredVertex x="-172.36" y="151.602" rotation="-2.583" distance="0.943401"/>
+                <CubicMirroredVertex x="-176.36" y="150.602" rotation="-2.56522" distance="2.38537"/>
+                <CubicMirroredVertex x="-184.36" y="143.602" rotation="-2.52692" distance="2.08087"/>
+                <CubicMirroredVertex x="-186.36" y="143.602" rotation="-2.37437" distance="3.88974"/>
+                <CubicMirroredVertex x="-201.36" y="127.602" rotation="-2.2377" distance="5.98165"/>
+                <CubicMirroredVertex x="-208.36" y="115.602" rotation="-1.9853" distance="5.4626"/>
+                <CubicMirroredVertex x="-214.36" y="97.602" rotation="-1.81133" distance="5.45709"/>
+                <CubicMirroredVertex x="-216.36" y="83.602" rotation="-1.62338" distance="5.7079"/>
+                <CubicMirroredVertex x="-216.36" y="63.602" rotation="-1.80454" distance="4.31742"/>
+                <CubicMirroredVertex x="-222.36" y="58.602" rotation="-2.58994" distance="1.52643"/>
+                <CubicMirroredVertex x="-224.36" y="58.602" rotation="-2.40378" distance="4.45982"/>
+                <CubicMirroredVertex x="-242.36" y="40.602" rotation="-2.30861" distance="4.45981"/>
+                <CubicMirroredVertex x="-242.36" y="38.602" rotation="-2.24554" distance="1.28062"/>
+                <CubicMirroredVertex x="-247.36" y="34.602" rotation="-2.24554" distance="1.28062"/>
+                <CubicMirroredVertex x="-247.36" y="32.602" rotation="-2.19104" distance="0.860242"/>
+                <CubicMirroredVertex x="-250.36" y="30.602" rotation="-2.16797" distance="3.02324"/>
+                <CubicMirroredVertex x="-257.36" y="17.602" rotation="-2.1487" distance="2.7459"/>
+                <CubicMirroredVertex x="-259.36" y="16.602" rotation="-2.11645" distance="3.27566"/>
+                <CubicMirroredVertex x="-267.36" y="0.601959" rotation="-1.96559" distance="6.5"/>
+                <CubicMirroredVertex x="-274.36" y="-19.398" rotation="-1.8314" distance="7.76209"/>
+                <CubicMirroredVertex x="-279.36" y="-44.398" rotation="-1.63849" distance="11.8271"/>
+                <CubicMirroredVertex x="-279.36" y="-90.398" rotation="-1.4782" distance="14.0602"/>
+                <CubicMirroredVertex x="-271.36" y="-128.398" rotation="-1.31855" distance="10.017"/>
+                <CubicMirroredVertex x="-264.36" y="-148.398" rotation="-1.18019" distance="7.35391"/>
+                <CubicMirroredVertex x="-254.36" y="-169.398" rotation="-1.07524" distance="4.20595"/>
+                <CubicMirroredVertex x="-252.36" y="-170.398" rotation="-1.04272" distance="1.38924"/>
+                <CubicMirroredVertex x="-250.36" y="-176.398" rotation="-1.04272" distance="1.38924"/>
+                <CubicMirroredVertex x="-248.36" y="-177.398" rotation="-1.0122" distance="0.943401"/>
+                <CubicMirroredVertex x="-247.36" y="-181.398" rotation="-1.0122" distance="0.943401"/>
+                <CubicMirroredVertex x="-245.36" y="-182.398" rotation="-0.973619" distance="3.02324"/>
+                <CubicMirroredVertex x="-237.36" y="-196.398" rotation="-0.940763" distance="5.94054"/>
+                <CubicMirroredVertex x="-224.36" y="-211.398" rotation="-0.982794" distance="3.60555"/>
+                <CubicMirroredVertex x="-225.36" y="-214.398" rotation="-2.4859" distance="1.64012"/>
+                <CubicMirroredVertex x="-232.36" y="-217.398" rotation="-2.47562" distance="3.5609"/>
+                <CubicMirroredVertex x="-242.36" y="-227.398" rotation="-2.27529" distance="2.62488"/>
+                <CubicMirroredVertex x="-242.36" y="-229.398" rotation="-2.1588" distance="1.44222"/>
+                <CubicMirroredVertex x="-247.36" y="-234.398" rotation="-2.08319" distance="3.67151"/>
+                <CubicMirroredVertex x="-253.36" y="-248.398" rotation="-1.87973" distance="4.93356"/>
+                <CubicMirroredVertex x="-256.36" y="-262.398" rotation="-1.65" distance="6.31981"/>
+                <CubicMirroredVertex x="-256.36" y="-286.398" rotation="-1.4916" distance="6.31981"/>
+                <CubicMirroredVertex x="-253.36" y="-300.398" rotation="-1.23516" distance="4.55412"/>
+                <CubicMirroredVertex x="-247.36" y="-312.398" rotation="-1.19029" distance="2.69258"/>
+                <CubicMirroredVertex x="-247.36" y="-315.398" rotation="-1.16591" distance="0.761578"/>
+                <CubicMirroredVertex x="-245.36" y="-316.398" rotation="-0.982793" distance="2.16333"/>
+                <CubicMirroredVertex x="-240.36" y="-326.398" rotation="-0.909753" distance="5.70088"/>
+                <CubicMirroredVertex x="-224.36" y="-343.398" rotation="-0.670858" distance="8.04301"/>
+                <CubicMirroredVertex x="-202.36" y="-356.398" rotation="-0.432408" distance="7.15891"/>
+                <CubicMirroredVertex x="-185.36" y="-361.398" rotation="-0.197396" distance="4.07922"/>
+                <CubicMirroredVertex x="-178.36" y="-361.398" rotation="-0.165149" distance="1.21655"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="282" y="712" name="ground-shadow">
+            <Ellipse originX="0.5" originY="0.5" width="290" height="36" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFE5EAE4" name="Color"/>
+            </Fill>
+        </Shape>
+    </Artboard>
+</Rive>

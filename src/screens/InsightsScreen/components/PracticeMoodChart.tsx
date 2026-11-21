@@ -36,6 +36,7 @@ export function PracticeMoodChart({ week, title }: PracticeMoodChartProps): Reac
   const reduced = useReducedMotion();
   const [layoutWidth, setLayoutWidth] = useState(0);
   const font = useFont(require("@/src/blocks/charts/sprout-stats/assets/fonts/Nunito-ExtraBold.ttf"), 12);
+  const numFont = useFont(require("@/src/blocks/charts/sprout-stats/assets/fonts/Nunito-ExtraBold.ttf"), 13);
   const { days, peak } = week;
   const maxV = useMemo(() => {
     const vals = days.map((d) => d.value ?? 0);
@@ -56,10 +57,10 @@ export function PracticeMoodChart({ week, title }: PracticeMoodChartProps): Reac
 
   const W = layoutWidth > 0 ? layoutWidth : 340;
   const g: Geo = useMemo(() => ({
-    x0: 28,
-    step: (W - 56) / 6,
-    base: 145,
-    hmax: 85,
+    x0: 22,
+    step: (W - 44) / 6,
+    base: 158,
+    hmax: 105,
   }), [W]);
 
   const st = useSharedValue({
@@ -97,20 +98,20 @@ export function PracticeMoodChart({ week, title }: PracticeMoodChartProps): Reac
     .activeOffsetX([-8, 8])
     .onStart((e) => {
       const s = st.get();
-      s.scrub = Math.max(0, Math.min(6, (e.x - (g.x0 - 14)) / g.step));
+      s.scrub = Math.max(0, Math.min(6, (e.x - (g.x0 - 16)) / g.step));
     })
     .onUpdate((e) => {
       const s = st.get();
-      s.scrub = Math.max(0, Math.min(6, (e.x - (g.x0 - 14)) / g.step));
+      s.scrub = Math.max(0, Math.min(6, (e.x - (g.x0 - 16)) / g.step));
     })
     .onFinalize(() => {
       const s = st.get();
       s.scrub = -1;
     });
 
-  const picture = useDerivedValue(
-    () => createPicture((cv) => drawGarden(cv, g, out.get(), dayData, maxV, font, reduced)),
-    [g, dayData, maxV, font, reduced],
+  // ponytail: Reanimated on native captures worklet closures; no dependency array needed
+  const picture = useDerivedValue(() =>
+    createPicture((cv) => drawGarden(cv, g, out.get(), dayData, maxV, font, numFont, reduced)),
   );
 
   const activeDay = activeDayIdx >= 0 && activeDayIdx < days.length ? days[activeDayIdx] : null;
@@ -135,7 +136,7 @@ export function PracticeMoodChart({ week, title }: PracticeMoodChartProps): Reac
 
       <View
         onLayout={(e) => setLayoutWidth(e.nativeEvent.layout.width)}
-        style={{ width: "100%", height: 180 }}
+        style={{ width: "100%", height: 192 }}
       >
         <Canvas style={StyleSheet.absoluteFill} pointerEvents="none">
           <Picture picture={picture} />

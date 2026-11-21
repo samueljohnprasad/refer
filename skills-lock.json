@@ -1,1943 +1,1950 @@
 {
-  "version": 1,
+  "version": 2,
   "skills": {
     "Expo UI SwiftUI": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/expo-ui-swift-ui/SKILL.md",
-      "computedHash": "409d466e43888f62987ceaf5c8be34aa76a49328528ebe290bab866f6d07e958"
+      "computedHash": "d178eb6baed32742638889e9a2962d0e6c66ec0bf688afbfb6bd63005e65a371"
     },
     "ab-test-store-listing": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/ab-test-store-listing/SKILL.md",
-      "computedHash": "a146d36a8725cee8a93893d8399dcc7eebd9889849aea2ce5eb033da7db0cad3"
+      "computedHash": "ee266b706a5f1c683d485a29e57655fbce8ab2f8ac294fb4e8045fc5bea7a066"
     },
     "ad-campaign-optimization": {
       "source": "TerminalSkills/skills",
       "sourceType": "github",
-      "computedHash": "bc258b331aab9f3c8ff2e8fd9c15e4c5129b3cecc0bb52dbde7df1ad07520ad0"
+      "computedHash": ""
     },
     "add-app-clip": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/add-app-clip/SKILL.md",
-      "computedHash": "6bbeeae2814231780a4ee1bbd89e6916e35803a78a9a57778dc883cc3113c6fc"
+      "computedHash": "f918ca0a5bbe82442bc606c2474f256520a031d443399a100b7ee19e61a946a0"
     },
     "agent-device": {
       "source": "callstackincubator/agent-device",
       "sourceType": "github",
       "skillPath": "skills/agent-device/SKILL.md",
-      "computedHash": "a09ff3456969a416fb35de14484a933e70df307bc11ba77bf3b0a9ea2f723c07"
+      "computedHash": "1955897fd1a4382f7a836040715253b30ee899c137e3861b8758a7d84503c07f"
     },
     "agent-update-manager": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/agent-update-manager/SKILL.md",
-      "computedHash": "b95314180bcf95c12cc3f601900b71414846c7f06b3441e4b6d9e0cd3df508b3"
+      "computedHash": "fb14d19e1b699a08837fd7ff794e5810855a8cb650f40321816a73bcddf7faf3"
     },
     "ai-slides": {
       "source": "TerminalSkills/skills",
       "sourceType": "github",
-      "computedHash": "8a2ae6594627df7ff7d9721e503686343dfcaf9caf298aed2f112899e050160d"
+      "computedHash": ""
     },
     "ai-video-generator": {
       "source": "TerminalSkills/skills",
       "sourceType": "github",
-      "computedHash": "2cb0ed52299b00b06017a5a59a378fcfb1827e5a0c8d7bd7982b23f60c09adcb"
+      "computedHash": ""
     },
     "analytics-optimization-analyst": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/analytics-optimization-analyst/SKILL.md",
-      "computedHash": "fba6a5baa0958d3554772f0ed3b603d3b5fcf8d0690fdbd53411c03fc2bef310"
+      "computedHash": "50ff92fedf4bcf59e9082f0ace12f89667163fd67456e496a34ef690f6d2971d"
     },
     "android-aso": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/android-aso/SKILL.md",
-      "computedHash": "f5402ea96ce5a41918382de166827a94a28cf6cc35ba29cebfbf811cd619f0b8"
+      "computedHash": "8f339e0ca59c3e47db4dc6af52c7a5cb7c6b2f337a81c6f7427f59ea687390e6"
     },
     "animation-vocabulary": {
       "source": "emilkowalski/skills",
       "sourceType": "github",
       "skillPath": "skills/animation-vocabulary/SKILL.md",
-      "computedHash": "39319fc9a33c15be08666b3685f58666f042ff36bb902b7814c0834a5ba99df4"
+      "computedHash": "9c7f01918f4bacf2378c8644155f3cfc875244afba6047feac7e1bda8b65eefd"
     },
     "anti-ai-slop": {
       "source": "d-oit/do-web-doc-resolver",
       "sourceType": "github",
-      "computedHash": "aca4700fdbc5e52a78b7b346a46f6b0ab784bb6a65295e0fa1c6073a35fa703e"
+      "computedHash": ""
     },
     "app-analytics": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/app-analytics/SKILL.md",
-      "computedHash": "d448c0b063be9aaf8a50e34e396708a705cf5a03553ecd7d6a09d621b6e11cc4"
+      "computedHash": "02b8426956844a4015f5ee081a5180d6b370e058d38c628a2a99bc73135ca1e7"
     },
     "app-clips": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/app-clips/SKILL.md",
-      "computedHash": "0d3ae448ca7832326876110775fce256dd75664033a62e05c6f83f72afd0490b"
+      "computedHash": "84a10db41516e5a3e663578d6c7d8b73da94094739ec6522a8ca258250b810c7"
     },
     "app-icon-optimization": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/app-icon-optimization/SKILL.md",
-      "computedHash": "cbd6d2c1ad5708dc4c00fe542dad3dcc575cc66ceb82b3ead411d6ac20173a1a"
+      "computedHash": "a198fd261ae5ec810aee1bfc75322195827654c15dca5628571b3794ee50ed6b"
     },
     "app-launch": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/app-launch/SKILL.md",
-      "computedHash": "8297e9160f591268bc6005c6f8996efd8dbfc2000811ffe5b1a79c75ebd9123d"
+      "computedHash": "40bab158d6fe8018d8760771b37b3c20d0d7457d3ebfc78e8482ed27af2f3e9c"
     },
     "app-marketing-context": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/app-marketing-context/SKILL.md",
-      "computedHash": "190347fce5aee1aad7c946d954289547c0475b325d46359cbde83323f3d5fb02"
+      "computedHash": "ced1ef993bc99db64b5c878a3b7df12d9ff0194087e3ce97f133445f96a80fac"
     },
     "app-preview-video": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/app-preview-video/SKILL.md",
-      "computedHash": "3e8340da41bba08c79781daf618b0b9b8d04f3325d67b2bb0754c5090acbc3b8"
+      "computedHash": "7fbe3bed4a4459ff113b586187ddbdba3ea9a16b88104bea324a82cba1e67132"
     },
     "app-rejection-recovery": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/app-rejection-recovery/SKILL.md",
-      "computedHash": "5148516364825cda6b70152418c8429b4252bc0f6d993b223d41c8560a1a9bba"
+      "computedHash": "719bdd8b655cb6e745c640b318958b92bdb78e821f53fc92a0776b40f52ced13"
     },
     "app-store-featured": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/app-store-featured/SKILL.md",
-      "computedHash": "775924f2040d0895ab321cf726adb45a2130420351d9ae26c7ca1e1801a59395"
+      "computedHash": "07ef9da84ec7c77eab9adfd9e0bd80103d5c2cae072ab81f1d68d9a2064421ba"
     },
     "app-store-optimization": {
       "source": "TerminalSkills/skills",
       "sourceType": "github",
-      "computedHash": "d964f328784a7aa2b8288d64a95e933412576e4a79a8017ca9a34e1de2e89242"
+      "computedHash": ""
     },
     "app-store-screenshots": {
       "source": "ParthJadhav/app-store-screenshots",
       "sourceType": "github",
       "skillPath": "skills/app-store-screenshots/SKILL.md",
-      "computedHash": "e3a533208ad40237352549c91cb5373d07ef146513cac52e715ef924b0d1a136"
+      "computedHash": "d5a9f7a77c82e25060e8e624a96fa1c6328930b21413303320060a3ecbf004e0"
     },
     "apple-design": {
       "source": "emilkowalski/skills",
       "sourceType": "github",
       "skillPath": "skills/apple-design/SKILL.md",
-      "computedHash": "8b94db67cb9edaad5f1501010804caa610131f1d2dfda0a27664b2e858deade3"
+      "computedHash": "4752d2d4207173cf812960e8c1308103aab1786a4919e571d6722653f56b9696"
     },
     "apple-search-ads": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/apple-search-ads/SKILL.md",
-      "computedHash": "735639c0470adc80af02040d9f87b7331f2d38e7af2527f8ffcbfb9c19bd0451"
+      "computedHash": "5842731a4390cc51a2e33522ff4a75dafbce275e6deff56658f1b8ea1607f1fb"
     },
     "apple-ui-designer": {
       "source": "heyman333/atelier-ui",
       "sourceType": "github",
-      "computedHash": "26d43c0a38e7a0ad8cf2cd5418d48ca7525873cc60f203ac67fcf024ce577eb3"
+      "computedHash": ""
     },
     "appllama-app-design-skill": {
       "source": "appllama/appllama-skills",
       "sourceType": "github",
       "skillPath": "skills/appllama-app-design-skill/SKILL.md",
-      "computedHash": "023b25559a5e9a4ab85ccffc9612d0d0f650608eb7f281dce8408a32649b2340"
+      "computedHash": ""
     },
     "appllama-usage": {
       "source": "appllama/appllama-skills",
       "sourceType": "github",
       "skillPath": "skills/appllama-usage/SKILL.md",
-      "computedHash": "44c7559f5c0264ecb5eea37f03b5672b38c9f887d71a4f58c4b52c959cec8071"
+      "computedHash": "599aa55b53a42c980f4c8a5f0b24b4aa89c06a14da53197ac1c04e4a47dd3ff8"
     },
     "argent-android-emulator-setup": {
       "source": "software-mansion/argent",
       "ref": "v0.19.0",
       "sourceType": "github",
       "skillPath": "packages/skills/skills/argent-android-emulator-setup/SKILL.md",
-      "computedHash": "d5037277e3f48f47a146778a61b553a2a08ba9888065c43299a4a2affef114d3"
+      "computedHash": "1dec1d0d445599f04efa271919fbd5b1146de43f50787ec09967a1119c6425a7"
     },
     "argent-create-flow": {
       "source": "software-mansion/argent",
       "ref": "v0.19.0",
       "sourceType": "github",
       "skillPath": "packages/skills/skills/argent-create-flow/SKILL.md",
-      "computedHash": "0df427697b826872bdbd548e4638af780a821c6bfc98a4a88ce3be5a701112ee"
+      "computedHash": "6a636b18f907867d9ec5086ac79832efa735757d2460a2c4010a6de1a640279b"
     },
     "argent-device-interact": {
       "source": "software-mansion/argent",
       "ref": "v0.19.0",
       "sourceType": "github",
       "skillPath": "packages/skills/skills/argent-device-interact/SKILL.md",
-      "computedHash": "709062ee06865ec72c33d6dda13964896e8a73235a74522dee0db3ec1ffc4a5a"
+      "computedHash": "dac61124f341c5cdc6f9242b3a3a38411e09179add8d8763c590c1b83c1b7367"
     },
     "argent-ios-simulator-setup": {
       "source": "software-mansion/argent",
       "ref": "v0.19.0",
       "sourceType": "github",
       "skillPath": "packages/skills/skills/argent-ios-simulator-setup/SKILL.md",
-      "computedHash": "7a7ff28c1be09600ca2c5a14794003d5544eaf4ea5e5348504d4fd0c79e562c5"
+      "computedHash": "c7f43dcb7a4d796787c0ab07f04d23366458ac5119aa9b2899cf6cee46e59f69"
     },
     "argent-lens": {
       "source": "software-mansion/argent",
       "ref": "v0.19.0",
       "sourceType": "github",
       "skillPath": "packages/skills/skills/argent-lens/SKILL.md",
-      "computedHash": "73b34c5717c53c0ceb6dce52430aee190e24f030cda9718465d1f63f6d49f9d8"
+      "computedHash": "0cfbc70dc1f5d8f604426fc9a9262031f51d76bc636a3dc249af77cd77feb80a"
     },
     "argent-metro-debugger": {
       "source": "software-mansion/argent",
       "ref": "v0.19.0",
       "sourceType": "github",
       "skillPath": "packages/skills/skills/argent-metro-debugger/SKILL.md",
-      "computedHash": "23063ef68ba16c7902bc8db589e6a5f53d6696c7849205d7c0ded51aa8fab684"
+      "computedHash": "4dbbd7bcb2ac55605d8a00c25d7113527ceaeffb2d72eade55d77290b095b2e7"
     },
     "argent-native-profiler": {
       "source": "software-mansion/argent",
       "ref": "v0.19.0",
       "sourceType": "github",
       "skillPath": "packages/skills/skills/argent-native-profiler/SKILL.md",
-      "computedHash": "75657cbd08f120c2e00dcb16f0461546783a9650fcaef8263f5d9d2a967eceae"
+      "computedHash": "2759ae28fd5bf1bf60912d58915d49a83ff4dcff1e5cf9b54e70c7b0c472bef6"
     },
     "argent-react-native-app-workflow": {
       "source": "software-mansion/argent",
       "ref": "v0.19.0",
       "sourceType": "github",
       "skillPath": "packages/skills/skills/argent-react-native-app-workflow/SKILL.md",
-      "computedHash": "2150190d8bda93ea6fb2269fa35ccbf3685b8512b261b832e4f083be97b58746"
+      "computedHash": "4bbbac8f0c69f4211658af358884184d43518e6f863d1bbf39f7c32d24b8329b"
     },
     "argent-react-native-optimization": {
       "source": "software-mansion/argent",
       "ref": "v0.19.0",
       "sourceType": "github",
       "skillPath": "packages/skills/skills/argent-react-native-optimization/SKILL.md",
-      "computedHash": "fc04dda9d52c5add1ddb226c6bcc2a984bbd066bda44461f48311de9c2524049"
+      "computedHash": "334317e4e0597fe806d929202649e59a4173c8e32eccba50e907d5cb3fd0c9af"
     },
     "argent-react-native-profiler": {
       "source": "software-mansion/argent",
       "ref": "v0.19.0",
       "sourceType": "github",
       "skillPath": "packages/skills/skills/argent-react-native-profiler/SKILL.md",
-      "computedHash": "553945dae8b923dc37bff5e7251e615f5191dcf8c668663ddf4b10e18754f734"
+      "computedHash": "823057101067abc74053e0042eb3a786768147d71da046ef9a00be55ff67d597"
     },
     "argent-screen-recording": {
       "source": "software-mansion/argent",
       "ref": "v0.19.0",
       "sourceType": "github",
       "skillPath": "packages/skills/skills/argent-screen-recording/SKILL.md",
-      "computedHash": "a349c15cdbe4954ad823b6e4414ae03a7c09dde6d41ea8ec95853c4427d4c2f6"
+      "computedHash": "ea052f7bd69d5ddd23eee93e31c15f552533afce8acbe0030d0f1680ff80ca26"
     },
     "argent-screenshot-diff": {
       "source": "software-mansion/argent",
       "ref": "v0.19.0",
       "sourceType": "github",
       "skillPath": "packages/skills/skills/argent-screenshot-diff/SKILL.md",
-      "computedHash": "0bef30b83e9c0d84510e13ef4a05e049d9fe5177d8bde699ce3e4b0c366d09f8"
+      "computedHash": "ed202ade23d7d11424171bf5359ff192f07fa814cb221c091703d230e03da69c"
     },
     "argent-settings-permissions": {
       "source": "software-mansion/argent",
       "ref": "v0.19.0",
       "sourceType": "github",
       "skillPath": "packages/skills/skills/argent-settings-permissions/SKILL.md",
-      "computedHash": "ec24339ae9c6f12c3d205531047b84aa8954dc3a72019a39181228d9cb8b8220"
+      "computedHash": "96a48f45869bd95217d4787d6d34a457e432cf0cbdd9c4be3ce67c325afb671a"
     },
     "argent-test-ui-flow": {
       "source": "software-mansion/argent",
       "ref": "v0.19.0",
       "sourceType": "github",
       "skillPath": "packages/skills/skills/argent-test-ui-flow/SKILL.md",
-      "computedHash": "395c8b544f4a3a0e8f2494e9092301724b8371fb19d29f5663fc1d2b6afc0ab3"
+      "computedHash": "b5fe927d697ef840f3b97c628cdefa5b8bcd9849f11cf27924f2b381aefdc1ec"
     },
     "argent-tv-interact": {
       "source": "software-mansion/argent",
       "ref": "v0.19.0",
       "sourceType": "github",
       "skillPath": "packages/skills/skills/argent-tv-interact/SKILL.md",
-      "computedHash": "4a4a1916dab5e7d98478b5daeb4978c5ba9b8446959d45428abd0af1d862417d"
+      "computedHash": "6dad190b1fd77bca046392fc55427e34dbe26415752c6188bebc10c7756f8608"
     },
     "asc-metrics": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/asc-metrics/SKILL.md",
-      "computedHash": "f073b14bcbe9f7cc6da9c41799ae5ab2471bfe50ecb0c4432be41ae578da5ce7"
+      "computedHash": "c17c5d8f0c13e98b61d2e8d10205a3facfffc01b9a464bbc56eaa0727f709d76"
     },
     "ask-matt": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/ask-matt/SKILL.md",
-      "computedHash": "0cd14026efa0330083cbc7adf590976c162b60e02f696a8dcce96f0b4dab8a72"
+      "computedHash": "a9cb5ff0e6b79b3e5a75223cba8e3c429628065c425dd66338a241dd3df510ac"
     },
     "aso-audit": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/aso-audit/SKILL.md",
-      "computedHash": "3d2eb475a58f5913bb78802491f6845f713da3bbf1d5581e2a2c54f0ae540941"
+      "computedHash": "2de787d26c309652f1ccc5348675e82ae4f5b828b11a4135c32aa54abcf76423"
     },
     "attribution-setup": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/attribution-setup/SKILL.md",
-      "computedHash": "ea6f8bb64b3922f53789578ef2458eab43fee0ea1c354a2e8d824bba45d769c8"
+      "computedHash": "5ce39b2c9709f9f47b49375068802a5a3cc3d569dba079f5fb7369c08cd48279"
     },
     "batch-grill-me": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/in-progress/batch-grill-me/SKILL.md",
-      "computedHash": "f448831b8f04518b1527408f1d5024384ad5f543bdbaac6fabb7aa053ad60489"
+      "computedHash": "d7d975e49839cbb94f74c0f4884c515406619bf331ae635b528bee85d6681c87"
     },
     "bmad": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad/SKILL.md",
-      "computedHash": "376ac169b1a5f00edb188d9233dd2108613a975ace9af446adde356356845e66"
+      "computedHash": "5df58b3457952d66526158497424715ef3eca0a360427038e693d4358347c829"
     },
     "bmad-advanced-elicitation": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-advanced-elicitation/SKILL.md",
-      "computedHash": "697f8f12b0f6b8f6cb99c98d14141c6789afee43297e706e26ac62e27a884fb1"
+      "computedHash": "bb81eb7b86cd1ccc9af08267b7af41daf8a90fa100ecf400c70f25cb4b6bda89"
     },
     "bmad-agent-analyst": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-agent-analyst/SKILL.md",
-      "computedHash": "6403e3d62df9351a24bac93f70c670e025451cf057b06287e4d1cfb5a09d224b"
+      "computedHash": "cba6daf922c75b3f55a24fb4bcd89b6f26ce973043454c812345bfec7c816b67"
     },
     "bmad-agent-architect": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-agent-architect/SKILL.md",
-      "computedHash": "ed28348c07a6d27ff2d26af704d69f55f541cc1ff37e707a502c2a83f590fdd3"
+      "computedHash": "659de83ed46808a6bf9e0d94207c5a07d65cb490b1b84d52e5e70bec5e0e3d7a"
     },
     "bmad-agent-dev": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-agent-dev/SKILL.md",
-      "computedHash": "f45b6cc89ff9d97de05f6a861dc5b1c60cc54d7d6f69ddf439cd222ef55c57b8"
+      "computedHash": "33c8f643f1a4dd03f1ac388ba26101aa865b8639c7e2b89175b401ab3cde1a51"
     },
     "bmad-agent-pm": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-agent-pm/SKILL.md",
-      "computedHash": "a3d052b676395851cfaab8bf148b12fce5061ebb63739fa34485af929889dafc"
+      "computedHash": "2d1bb606636398dc335819800e7420c9a5d4eb8782089809208e25ea9746516f"
     },
     "bmad-agent-ux-designer": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-agent-ux-designer/SKILL.md",
-      "computedHash": "c85affb3285d78cdaf45e88a2d5899ef4940df55e2a41c2a334541ba7626db95"
+      "computedHash": "1956834e157aa2e0a8f7c0e835af74c3adec13e75e6b4463825bdceacd41e2bc"
     },
     "bmad-architecture": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-architecture/SKILL.md",
-      "computedHash": "32f104edc7d1ce40bc3e7823bb8e3506ec4e7fdfda2af924e0216ec5a072774b"
+      "computedHash": "5cb37693e2691bb294c83d9377ed77f577c5a0ec15d80e423f9e75ea7cde6018"
     },
     "bmad-brainstorming": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-brainstorming/SKILL.md",
-      "computedHash": "62b18d1b0846c3822c5b056e8d2b2506b239238de7b481301b671810be5ab2e6"
+      "computedHash": "dfe4c00e01c6b07631965a21510695a3921c777dfd2fb3e903e5c9c4e7adae5d"
     },
     "bmad-build": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-build/SKILL.md",
-      "computedHash": "aa9911d77b81d555fc41292a9daa7731eaf458b7b8dfe49cf7ccb460b5e02d09"
+      "computedHash": "196abd35c7f00ea0ed24c7a2ae48856436acc8dd30bb0991ef3b6476fb919f59"
     },
     "bmad-build-auto": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-build-auto/SKILL.md",
-      "computedHash": "6f2ec6410a592642e14c212a23afe1ae8938d191557404e302f95f4eb2266bf2"
+      "computedHash": "4a10eedfec5722839fc9d401a3bd95de4f7cc7ec1a2236fb06cc9e0097aab132"
     },
     "bmad-code-review": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-code-review/SKILL.md",
-      "computedHash": "22675f298deada0fc2a23b444e216579044b1d5b128fab0d2df569e560c66662"
+      "computedHash": "616be50bb9ea4af96e7bd5ffbdc4dd5874b1735765d0c09e835a31b8936b40d5"
     },
     "bmad-correct-course": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-correct-course/SKILL.md",
-      "computedHash": "a380ecaae4fc75c8cf03bd3dfe9d8171fdb085c9a8b772f4a29aaa6ba5cffce3"
+      "computedHash": "b2d840977cd036cd06088c653a645388ab78d5545eb00af5198a69c9fdf114b6"
     },
     "bmad-customize": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-customize/SKILL.md",
-      "computedHash": "bf718d2bf43a1b62ef3e32eb4ad0c85aad5e8e6866fb59bddb11e056feae38bc"
+      "computedHash": "b2207fe7287165dd7755281f08ad308162d30ee48f1bcb99d1c0475a1cf4692c"
     },
     "bmad-deep-recon": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-deep-recon/SKILL.md",
-      "computedHash": "21a3f51d9c562ab40f4a9d454ae5adccb4d09f299b6c8b3bdb77a7dd240edb3b"
+      "computedHash": "ae72c22abb9253cc40fc038793a7847663b9aa711a70aaea83906a6bc5279d1b"
     },
     "bmad-forge-idea": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-forge-idea/SKILL.md",
-      "computedHash": "74910c0d04128654182339ae9c37f772bac4d96e8e26d4f526e53bac134478d7"
+      "computedHash": "1c01bdff0c9d36c5b414d2e19227e3dd534275da6e3e30d60c54209a93b44710"
     },
     "bmad-party-mode": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-party-mode/SKILL.md",
-      "computedHash": "032d0fae6021d0d9be8f8733a9dde3a040c9fd1bab172dae6c167fb738b1dde6"
+      "computedHash": "713488420a19aecc544f6b4417414e42a2cc2bc9b2868c8450d4a9a453752611"
     },
     "bmad-prd": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-prd/SKILL.md",
-      "computedHash": "57d7e5541cd1638208272e372965358992efaafb23989830753ca900a20c34c3"
+      "computedHash": "ae77a795aa4f65ec76bba66fa200f205ee0cd82a5df5ad76d1f373abf8d5fc55"
     },
     "bmad-prfaq": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-prfaq/SKILL.md",
-      "computedHash": "2297e29b845fb5640f2da2708cc408176f5f9feb776dcdec6219762cafd82fd8"
+      "computedHash": "4b51f8abe1b3c13291be3e432e2804998381502169ae4344577b0f04932a3452"
     },
     "bmad-product-brief": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-product-brief/SKILL.md",
-      "computedHash": "e9a5493669489cba89028d863dc6735928a7390860faf55eda69c36bbc140472"
+      "computedHash": "fb232d447aff3a25e89168fa8bccebd9744945a4af78d3a1324177d0e86290b3"
     },
     "bmad-project-context": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-project-context/SKILL.md",
-      "computedHash": "d1fe9efb708e7963de3d5ae4967684c10e8f2f13a29333e7504778070aee1fd5"
+      "computedHash": "c38b691a207258c745890659f57f3992dc220b3086c7ace3d38da411ae7371f4"
     },
     "bmad-qa-generate-e2e-tests": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-qa-generate-e2e-tests/SKILL.md",
-      "computedHash": "09192a1cbf43187cf95bf0a47c3619f85cd5842640422d698fdc6afeb7c8b015"
+      "computedHash": "83228b788fb7a61cd166297ebb80193629482ea84a5c19847a3f0d9ff0f6eab3"
     },
     "bmad-retrospective": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-retrospective/SKILL.md",
-      "computedHash": "28046e1fc808cb9d08d5ac2f1f723d9a2b19ce99d58e047380c7152ded95c0fa"
+      "computedHash": "28df615a60406d6f30353e3f7019d3a8fada4cd56b9b0700ea3246445ef27cc1"
     },
     "bmad-review": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-review/SKILL.md",
-      "computedHash": "418d47130c71c096e50202168151874112350e28fdde3f59ba23bd313253c281"
+      "computedHash": "cd498cabb710eeecb84a7ff417e1b5869319334bdb447cd1be99b12c1d41c195"
     },
     "bmad-spec": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-spec/SKILL.md",
-      "computedHash": "c411da78e56cd81bbdbdf6eef6e25ef6d02f4ee09571f18b745296f10588ba3b"
+      "computedHash": "7e833de71b3e7964331d4045ed490ba95ca153577280d5a181e7be960777a849"
     },
     "bmad-ticket": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-ticket/SKILL.md",
-      "computedHash": "102773acbea311186b0d8e0f6012086c2769fd501153eae98731d309c0631057"
+      "computedHash": ""
     },
     "bmad-ux": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-ux/SKILL.md",
-      "computedHash": "c6489000a35a7f03c7f1780979d9ff6fb98f38d9b9bfba7206f03dcbd9008e8b"
+      "computedHash": "f2a4fa7272fadcd5ad817bbf176a5c227d1a0d6c9f22e8846710a72fdb1042db"
     },
     "bmad-walkthrough": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmad-walkthrough/SKILL.md",
-      "computedHash": "9c18ca1ff735431d1910c552a6eca363729f1049f658f788ffd4550ce63eb567"
+      "computedHash": "3c814c06768c3d365ef6e353d022698226f4466c261eec487a0e1125b188bad0"
     },
     "bmod-core-tools": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmod-core-tools/SKILL.md",
-      "computedHash": "4ba321479782b782ab8ac2981e5fd2d30b0c6cd428628e69e32c2dd656347500"
+      "computedHash": "e697404285d2b3ee0dc6fdab1031d826286e11bfb8a155529e87fbe9507bc5b6"
     },
     "bmod-method": {
       "source": "bmad-code-org/BMAD-METHOD",
       "sourceType": "github",
       "skillPath": "skills/bmod-method/SKILL.md",
-      "computedHash": "aa1b249bff295d3f51c8f313d006dcb24701806b67b238bab05471d5dc91f5ae"
+      "computedHash": "aa42cb7c305a39878f41df7cedcb96867a92224bba65d40a8ee03e3e60d261f4"
     },
     "brand-storytelling": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "b5d0f38c9063817d67214ff6dfc003c8bfcbe3e7ce2a94202e6ad7812b9eabc6"
+      "computedHash": ""
     },
     "brand-strategist": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/brand-strategist/SKILL.md",
-      "computedHash": "20f906ad3ba562458449d27d7da83e7effb0ce274e4ccc92d208ce9eb379ce06"
+      "computedHash": "8ef9090c90173197a15cfe589ceba3d5d4c6a01c3cb28d23a3561b2da71f875d"
     },
     "branding": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "7ed51f00b3422d549d18912748caa85278b17f7b78da43b242ea7ce7a0c8766c"
+      "computedHash": ""
     },
     "brandkit": {
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
       "skillPath": "skills/brandkit/SKILL.md",
-      "computedHash": "b63012f3c3d21197e0185d3e9cc7ec40c589fb10e0b5a32a561739de31aa3f20"
+      "computedHash": "c89a5763a53a705a6fb3a3af83796b10d2aa05faf7b8b8fe1db0589c454ba80e"
     },
     "building-native-ui": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/building-native-ui/SKILL.md",
-      "computedHash": "342df93f481a0dba919f372d6c7b40d2b4bf5b51dd24363aea2e5d0bae27a6fa"
+      "computedHash": "ac35d41df7e7f36e022e75432375333c2f7515599f087933eaac0886cb54fcfa"
     },
     "category-positioning": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/category-positioning/SKILL.md",
-      "computedHash": "043a2e8ada2e3f8fa6bc872111de32686219e9d083d7f64384112a5ddff84aac"
+      "computedHash": "6c4f1f2f352d0c4aee49c0f074fcd3d1128866d25de2f821637591cfef620e9b"
     },
     "cavecrew": {
       "source": "JuliusBrussee/caveman",
       "sourceType": "github",
       "skillPath": "skills/cavecrew/SKILL.md",
-      "computedHash": "c5527c994fbd4c22b36714e3b124a0f167a533d114ab164fb1d35e2123533917"
+      "computedHash": "6d02108eb779216b8456903d4187e91a17ff740dfcc9876cf1f4435d77b27503"
     },
     "caveman": {
       "source": "JuliusBrussee/caveman",
       "sourceType": "github",
       "skillPath": "skills/caveman/SKILL.md",
-      "computedHash": "d18cdf73a5f5c496d681a43a6846336b110223bdffa6817b8992529c57f1a815"
+      "computedHash": "e74efa19b96130c4972274cfecf277f041a66ec4d87851059f0a3d1737c216b8"
     },
     "caveman-commit": {
       "source": "JuliusBrussee/caveman",
       "sourceType": "github",
       "skillPath": "skills/caveman-commit/SKILL.md",
-      "computedHash": "790a4eeace0be35c6691faf923518ba5bd50f1f1305d1101d09dd4971be94e00"
+      "computedHash": "248b3a443a6f80ccaa99741c60078379c7d316077e3bb52cc6ccb0f29037a9cf"
     },
     "caveman-compress": {
       "source": "JuliusBrussee/caveman",
       "sourceType": "github",
       "skillPath": "skills/caveman-compress/SKILL.md",
-      "computedHash": "84517cd4cf7a49d8d2bc1baf00f61bc359306c6ad9389756b6937eff958bd374"
+      "computedHash": "d57f2c82c65bb519c46da549acc34c50fef6538dcc9bcf17a27c899d4fe6ac24"
     },
     "caveman-help": {
       "source": "JuliusBrussee/caveman",
       "sourceType": "github",
       "skillPath": "skills/caveman-help/SKILL.md",
-      "computedHash": "dd85267e76baad76995157e7b9f762dfa557cd58951ee92af0c283f48aa26537"
+      "computedHash": "339d1420e9cf715d7e56623459ff6f06a1c576734e2e91f0aa5fe98cfebadcfc"
     },
     "caveman-review": {
       "source": "JuliusBrussee/caveman",
       "sourceType": "github",
       "skillPath": "skills/caveman-review/SKILL.md",
-      "computedHash": "fb7214a1c5793bae6ba8b1be4329e2e6f40dbec6dd911dfb335ad29f09c316a1"
+      "computedHash": "12fb28584817d4073e99fb0cb003562e363348460d85d25c1b08068ec80cad37"
     },
     "caveman-stats": {
       "source": "JuliusBrussee/caveman",
       "sourceType": "github",
       "skillPath": "skills/caveman-stats/SKILL.md",
-      "computedHash": "47ce2de3d6cb39a75047b5c962e4eb3da15594e7397c94103e9a104d42626553"
+      "computedHash": "c10c9cd5e084c70bbf6e81e15c73bab94138f6f6b245fd1354574ded8452e357"
     },
     "character-design": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "4a7b9636547a0d4d5cd396aa0a4e6df73532f200147a58e1961c974647d91112"
+      "computedHash": ""
     },
     "claude-handoff": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/in-progress/claude-handoff/SKILL.md",
-      "computedHash": "f8c4754a25aa4e12601ce69db4388bb0d30ca526b225351180c5b0d2a4649a95"
+      "computedHash": "d8d267bfb1c608ebeaced6c033bc2d1ee5a4e1501e7b5804c6e9cf2cba1a1ab2"
     },
     "clean-code": {
       "source": "claude-dev-suite/claude-dev-suite",
       "sourceType": "github",
-      "computedHash": "dc48fa544872c7cfc6163d39145ffec0a157fa3e2f9d891c1a995f9a5b2db74e"
+      "computedHash": ""
     },
     "code-review": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/code-review/SKILL.md",
-      "computedHash": "caa9a086baaf9e0f7cd71f64edfa83da6821c05e826b083221f3d02e3d6a1905"
+      "computedHash": "478e333e4026d3f96134b1a044d5b6645eb8fa649e8c798a134c0458972de8ed"
     },
     "codebase-design": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/codebase-design/SKILL.md",
-      "computedHash": "5a17552cc1482f1a40124bf4e6c9dbd90ac0dbb47e71c07d47369f9e5f2ae3b5"
+      "computedHash": "ae9516079d0dcc67318c9fb15e48211b820277f4680978cbb00a55741b943f09"
     },
     "competitive-intelligence-agent": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/competitive-intelligence-agent/SKILL.md",
-      "computedHash": "5c75c13f2dadbf6f60804c3c7352eb09fb6ca0c764b98cb1c0811c4de8c3e62d"
+      "computedHash": "85c5212ce2bbcb9ac79c70fb3e93e66f33329b35c2282fcf9544f394b796a03c"
     },
     "competitor-analysis": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/competitor-analysis/SKILL.md",
-      "computedHash": "0cb970b55d107547a5edd9eb833d06644fd27f9c6aef6126b7c3fe5cd045ef0e"
+      "computedHash": "abe910355856d91540fcdcbb65c9da4ce5fdb0acdf8b275af329b8b32babae43"
     },
     "competitor-tracking": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/competitor-tracking/SKILL.md",
-      "computedHash": "63064b2caabfd053c04d6281227dcf7ec29ee43ea1118233815f19d5963b382f"
+      "computedHash": "2411d11a48234640be59c4ca02515f272b0bcc147dc600620dae6a0421a9dbfc"
     },
     "content-creation-ai-tools": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "de6ee08f6c076b7195e8a702f9b759e40bac9477503224c498beee3682c0e072"
+      "computedHash": ""
     },
     "content-strategist": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/content-strategist/SKILL.md",
-      "computedHash": "c6d8e29dd206f79dc8fe442b18f4f96e5c2f5de135276b7198b2ba49099e0bd3"
+      "computedHash": "0933535a93c796d3717dbfd6deb9723fd06fb7917e2fe39c1ea1e73e11b78822"
     },
     "content-strategy": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "0375d4be046c88f5e63a89f72cd0b58def7c0c1b21d5c57b36568b9e8700b777"
+      "computedHash": ""
     },
     "copywriting": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "13e3767775b435668285a6398270dfdc836dbd01b383f1c507e245cec928191d"
+      "computedHash": ""
     },
     "course-creation": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "f699b4ae6ab855ab4e052f51dd6f3663bc031120f94a9a8819eada2d8bd386e9"
+      "computedHash": ""
     },
     "course-designer": {
       "source": "teachingai/full-stack-skills",
       "sourceType": "github",
       "skillPath": "skills/teaching-skills/course-designer/SKILL.md",
-      "computedHash": "6476c010105d5acac69ef442e6018078d57ef4e02b134c1dc8c0962169c72dd6"
+      "computedHash": "87cc657e11a0f548adf4c4f50e85e482caa52412ebc6d2f208da26ad069f7894"
     },
     "crash-analytics": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/crash-analytics/SKILL.md",
-      "computedHash": "4b202563ac2b174b84f9184bee0a20b1b2b94c7cdbd1b6b8b57425bee738cc76"
+      "computedHash": "51eb64493d66ff33215a15b23e874ce82f0c579aafa3e09369f46a7be0c44c6b"
     },
     "create-revenuecat-project": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/create-revenuecat-project/SKILL.md",
-      "computedHash": "af2588c974f1d871405277e589c59977eff9a745ff5b73260f3368a6a23e76ac"
+      "computedHash": "cde9e95b817b92f48d93287f546147c46a485e17d5d5a0e170887cd34f1dcc31"
     },
     "creative-communications": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "f25981fff0e5ffab3edcde381fb98021d8843138e416e2c89ba8e1ce3e14c128"
+      "computedHash": ""
     },
     "creative-strategy": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "2e39c786a23ed426365285675dcf3c404b7aa84d1b5c892ca5163604f722ae19"
+      "computedHash": ""
     },
     "creator-ugc-marketing": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/creator-ugc-marketing/SKILL.md",
-      "computedHash": "1ecda189e848e60bfa2147d4983dfca5063dead6dd96ee714211d8a10540a983"
+      "computedHash": "8c949320101b87668ca8e4f2a1b32f39b6f351bc033406da88bfe44c522a104e"
     },
     "creature-design": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "05195efde734ffada65f3d5b23a21c326c1cb248eca22b97997341c18c0dd037"
+      "computedHash": ""
     },
     "crm-customer-retention-agent": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/crm-customer-retention-agent/SKILL.md",
-      "computedHash": "4998253db4b69ef4e119ea432ec59cffda597ab39faf991990a15a856bbde11c"
+      "computedHash": "0f2d91b55f040db3d6c584a8f359c4e0e5a3b906d362042e6f61e05e0e8884a4"
     },
     "custom-product-pages": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/custom-product-pages/SKILL.md",
-      "computedHash": "56728f769e5a118cbaeba4190989197e291759be64bc4278be6315c9cac99cf6"
+      "computedHash": "80abf3815640cf473a3088df75b7f5ac358d688451b006d141eb35906b4751f0"
     },
     "customer-journey-funnel-strategist": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/customer-journey-funnel-strategist/SKILL.md",
-      "computedHash": "a4a23367a9548110b1fc6ffb81d42804caf8070d254e0a5f09727a4c7336d195"
+      "computedHash": "cfede910664fa509abf9d78556ecfcc15d6125f070e42bcc2a2651f98c4b87d7"
     },
     "design-critique": {
       "source": "anthropics/knowledge-work-plugins",
       "sourceType": "github",
       "skillPath": "design/skills/design-critique/SKILL.md",
-      "computedHash": "55100e100ac2789175128df2899e8ace3c8732300cd2719df26c57b13e391ff8"
+      "computedHash": ""
     },
     "design-philosophy": {
       "source": "mluev/design-philosophy-skill",
       "sourceType": "github",
-      "computedHash": "68dbe485e48d9a9655cb9cd158d1d7a240b73fffd702e5c8e2e56d5df02e7cd2"
+      "computedHash": ""
     },
     "design-taste-frontend": {
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
       "skillPath": "skills/taste-skill/SKILL.md",
-      "computedHash": "6d838b246d0e35d0b53f4f23f98ba7a1dd561937e64f7d0c7553b0928e376c3e"
+      "computedHash": ""
     },
     "design-taste-frontend-v1": {
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
       "skillPath": "skills/taste-skill-v1/SKILL.md",
-      "computedHash": "d704ab912c4d0ca954ffa858983da755ae4cd5cad9ba22554db5557382f5bd34"
+      "computedHash": ""
     },
     "designer": {
       "source": "tim-hub/role-based-skills",
       "sourceType": "github",
-      "computedHash": "9b4001b9916670f52ffff4b7d710d3ef0049a0ea003722c7ff5e967d25eb0121"
+      "computedHash": ""
     },
     "diagnosing-bugs": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
-      "computedHash": "37b5e9c624513551da790b52864dc8c84bff996a6d03a380cc6facdcc0a88354"
+      "computedHash": "dcdc23d479b392b7a59fd54c8a56a01b343f9a50259a95cff36766c07bf6907c"
     },
     "dogfood": {
       "source": "callstackincubator/agent-device",
       "sourceType": "github",
       "skillPath": "skills/dogfood/SKILL.md",
-      "computedHash": "7c14b806787e7793e7b0846c310f66430ffca06bd16c5848c29f09f2fd9dbe65"
+      "computedHash": "fbc2fd14f5ebd664394a25085db7a55860b8a7c85d2c84918e25475b44b231ac"
     },
     "domain-modeling": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/domain-modeling/SKILL.md",
-      "computedHash": "a11713c0ff7870efa3c331b2e273f09116158485246edc89ae5088eefd1b0b48"
+      "computedHash": "b774575abca4507e581d59cdf06b37f5340744dcdef55dd76bda64c00b476a11"
     },
     "eas-app-stores": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/eas-app-stores/SKILL.md",
-      "computedHash": "15e73bdb74697e0fc7dfcb6268626ac65d7ee6d60105d10619181f70f3f5b5a8"
+      "computedHash": "8e9d4bea53d8564a668532921b434241af5985136fd265b6561dc2fce7119157"
     },
     "eas-hosting": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/eas-hosting/SKILL.md",
-      "computedHash": "4f08fe252ea68edcae70eb3882fec3ab3037933ffd061070f880e10ca0d1650e"
+      "computedHash": "33ffcee356b7cb0d09070c9d59a78a6de0b2aed919bb2eacc549fa15c25ae73e"
     },
     "eas-observe": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/eas-observe/SKILL.md",
-      "computedHash": "24f8870e5a8186f753984a8d1438a2e855031114b8681e6861d5e037b701073f"
+      "computedHash": "71d63595313667b7288e6854f8d117dc2bc4167da939fb88aa8e3483b9d9c123"
     },
     "eas-simulator": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/eas-simulator/SKILL.md",
-      "computedHash": "d3f23efd780360a483cd1cbf64978cba8443ce1a40d6be4537d1326a5f9e61f6"
+      "computedHash": "1d3ab8f3adc61a30a060eb8a6a0df068993edfeac60b78cdd16dfba9af85460c"
     },
     "eas-update-insights": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/eas-update-insights/SKILL.md",
-      "computedHash": "c29230383b4a327fe9f643f257058027a2c4b4b814c173370e20da7c94eea293"
+      "computedHash": "8a546f63e1f7d4b400698e876c6d29b7b7af73c1b3f2f971fe533866289fe01e"
     },
     "eas-workflows": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/eas-workflows/SKILL.md",
-      "computedHash": "5cb703e967d4b96c27b38787e4b9fbb92b50f5ed475026decdf428fda8e7fd5b"
+      "computedHash": "71aedd4bff8440d4f5e74c75e0c1fed9d4a10aa7b67e4ed8695ecb5047981fce"
     },
     "email-lifecycle-marketer": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/email-lifecycle-marketer/SKILL.md",
-      "computedHash": "a50e366e67f22582bd4ed75a2d258775d27d0e83e438cf92b0b9e045507fb395"
+      "computedHash": "7bfa235ddf12cac2c13a844bb3429278357e7e8ba647cb43e4a84b65c086bc96"
     },
     "emil-design-eng": {
       "source": "emilkowalski/skills",
       "sourceType": "github",
       "skillPath": "skills/emil-design-eng/SKILL.md",
-      "computedHash": "8bdf9e4e6de7a4969147bf4828a4ad2c5aacd9fba4b690b250a85e0467ca387d"
+      "computedHash": "2e5e59a85c38f9be5051dcf785a6de8035e3707afe747b9b5a981e69c2a96573"
     },
     "engineering-discipline": {
       "source": "miospotdevteam/claude-control",
       "sourceType": "github",
       "skillPath": "look-before-you-leap/skills/engineering-discipline/SKILL.md",
-      "computedHash": "c526120a97258ee7a17bd717dd75e0b283651f8f4813c251529af5f40f0dbf38"
+      "computedHash": "6125e25222e0a3ef09245c5945f8215e3d0df99edfe6507d43ca64ea635a3651"
     },
     "ethics-compliance-reviewer": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/ethics-compliance-reviewer/SKILL.md",
-      "computedHash": "74fcdd64c5b862c1a9bff9bc2655a7b589228b0fd596a6e55dfa028df0a1f004"
+      "computedHash": "18991c9cb751cfa0f3bd9e60db223616914c977974aa631a8d303eb3bc9f3455"
     },
     "expo": {
       "source": "claude-dev-suite/claude-dev-suite",
       "sourceType": "github",
-      "computedHash": "9b868ba1777f43ed1d7032a375ab1db6b7b5734fb80b76221bd9819c4d2f2d8a"
+      "computedHash": ""
     },
     "expo-api-routes": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/expo-api-routes/SKILL.md",
-      "computedHash": "015c6b849507fda73fcc32d2448f033aaaaa21f5229085342b8421727a90cafb"
+      "computedHash": "cb76c0c98ecef060a1b6f1efcb670f2e7d279b2885cd8e270375fd72a6054ec2"
     },
     "expo-app-clip": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/expo-app-clip/SKILL.md",
-      "computedHash": "f1f6e325b0632b2a5e795c5bd881e503f043a4d91f26773248faf312d06fd314"
+      "computedHash": "bb369fb46433f990ff448b9c76089748cab6331183a8364b9ce0be6152996b24"
     },
     "expo-brownfield": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/expo-brownfield/SKILL.md",
-      "computedHash": "35d5508964118b715c91411ffcb3be1a648059f60650f1db02ce707d80c23f70"
+      "computedHash": "d8fe67714ad0a57ef36931128b4ae9ae2cc12111ef45275b9b1b1c4c675b9e5f"
     },
     "expo-data-fetching": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/expo-data-fetching/SKILL.md",
-      "computedHash": "4059c46e4c2146a21f3cfb1077cfebc15dbcaf3761ebf47daf31bde6b6d4bffd"
+      "computedHash": "f91f2361f0279b7b7e63552d9d65698e08a0f4d483170492e1b2dbc38d7c27e5"
     },
     "expo-deployment": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/expo-deployment/SKILL.md",
-      "computedHash": "9ea9f16374765c1b16764a51bd43a64098921b33f48e94d9c5c1cce24b335c10"
+      "computedHash": "aa387d02416c2195c1e47c7a3ab975b2cca2d94615186a38500a2bb2001b4966"
     },
     "expo-dev-client": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/expo-dev-client/SKILL.md",
-      "computedHash": "b728f7f6152e987159edf9a5d6da2dd78b5bf46cc276f1c0bc8e843fd9747dce"
+      "computedHash": "3c6e78503e5f056fc189138db88f195d8cc2be85218b8c1ab6392127eb3d22f5"
     },
     "expo-dom": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/expo-dom/SKILL.md",
-      "computedHash": "a18196744c9132161238b76c90b5a21f265af9a6922cc3dbb2aa434e58aa0dbd"
+      "computedHash": "09113550c9e88148cfe8367367fa164f6c91d6b8bc02cb77a8333d575fa60fb2"
     },
     "expo-examples": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/expo-examples/SKILL.md",
-      "computedHash": "d75b6550e50fd5110d7f67c3d4d7d69eac3d9ebd2d2c08aa38cc66854c6ac5ed"
+      "computedHash": "50011174cadf02b5a466e7d275a4da9e958551cec3c4d27cc6ea857147580e38"
     },
     "expo-migrate-module": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo-experiments/skills/expo-migrate-module/SKILL.md",
-      "computedHash": "ac79f9ca06bdb3ff3a4ec64f288009ffd2676cecf53b37b8a51b96b64643f037"
+      "computedHash": "786937a02cadddef33062aa41dc92db5ce34f9dbdbc60ce0737e0e8020872761"
     },
     "expo-module": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/expo-module/SKILL.md",
-      "computedHash": "cd4d6ef83ffebd15fb93b67861e56a328b63546f5f905f936ac1f6842adb40ed"
+      "computedHash": "114caf7ecc562a17bb20fcc5cb0aec9d4b548cbd98a17b1457bfc738648ba90f"
     },
     "expo-native-ui": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/expo-native-ui/SKILL.md",
-      "computedHash": "973ddda07f7d338079ae255bf497784cfd66e2b5b103cdb0f59e1b0f6d59f81f"
+      "computedHash": "0b8729a6edb59920316568b8e0fbe495f0738d68880465252fdc41ede77c8bed"
     },
     "expo-project-structure": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/expo-project-structure/SKILL.md",
-      "computedHash": "304707b48d3054cffbcfa4d3e7953c321afb6cc1b80125bbd5c500ddea1515bf"
+      "computedHash": "8b76544c027b3019f58925aa479713672cd12e9f7843e7f2fa8c36bb6c699673"
     },
     "expo-router": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/expo-router/SKILL.md",
-      "computedHash": "4978c86ced5f905036410c3b00f4103fdc9f21b94f23e8aa14ca24f0991b1d8d"
+      "computedHash": "572e572dba134b151ce74835da2a69ea7b60e11989f56dec266acba44b08d00a"
     },
     "expo-skill-eval": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": ".claude/skills/expo-skill-eval/SKILL.md",
-      "computedHash": "01213c423623d6f4ceb3f610c05ec3e69f772675c329144c35465162f7794152"
+      "computedHash": "252364f027c1964e54a743954e29fd8a59dd8e3b2423e95c571bd310c1ce867d"
     },
     "expo-skill-feedback": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/expo-skill-feedback/SKILL.md",
-      "computedHash": "b6950b40f616336b740c28546bd0fefd1d370b5a43990aa5040d572251ff0131"
+      "computedHash": "37fd9c333dd383ffa98d39ca6f65d10b507efe7f8f27401f1196884e97be5372"
     },
     "expo-tailwind-setup": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/expo-tailwind-setup/SKILL.md",
-      "computedHash": "41346c8d5a1140106e088e3c7e022e38181b5ccc2161831c1e9fea57f58896c7"
+      "computedHash": "a98fad080c011cc6d389c43e196c529b9011c9be9de619a249d2901964c6351f"
     },
     "expo-ui": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/expo-ui/SKILL.md",
-      "computedHash": "5d538b466ab9d56803db5ba1cada627ab9eb51883fc21b2e8c1bd3d95b6129ee"
+      "computedHash": "84c4769a20f72064c85bba028f60d288f76d1f7530297809bf1c94ce7dee9511"
     },
     "expo-upgrade": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/expo-upgrade/SKILL.md",
-      "computedHash": "a1f5d3a380aea7f266cac154380cc403df8b8e05ce0e0ef419146a79b1ee2a64"
+      "computedHash": "72df9f8cf630a3b568804c79f9913522f99165c430e1c9b5ea28b9b50a20ec33"
     },
     "expo-web-to-native": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/expo-web-to-native/SKILL.md",
-      "computedHash": "7dc8a5dea2cb88c29af7a7ae1769b9cec0d0dab8650b053fc0a94ac25a44aaa1"
+      "computedHash": "91c38edc4b7509ce203280bf1dd44896cf824c0fe70a8ab15659f464b810cf97"
     },
     "find-animation-opportunities": {
       "source": "emilkowalski/skills",
       "sourceType": "github",
       "skillPath": "skills/find-animation-opportunities/SKILL.md",
-      "computedHash": "15dc983ce2cd00489fcdc4a92e2752d47e1620f7619038b00eb84c2b97d50597"
+      "computedHash": "718973f39981b78251ff0e7a624bc75468f5df6bbfeabc6fd0d39b9b55fb5871"
     },
     "fixing-motion-performance": {
       "source": "ibelick/ui-skills",
       "sourceType": "github",
       "skillPath": "skills/fixing-motion-performance/SKILL.md",
-      "computedHash": "426dcf33f23419643f2aab71e2253e1a5b5684a808fabb8a4ad135e489ed7a0f"
+      "computedHash": "f9d9c68f117fdf33701fc8b103bfefda48903aa68bef70e157ae8f455c954daa"
     },
     "frontend-design": {
       "source": "anthropics/skills",
       "sourceType": "github",
       "skillPath": "skills/frontend-design/SKILL.md",
-      "computedHash": "4eabc66183767153e404b39d1b839b1c37f2d82d86f0a0d7e880a579d8d62336"
+      "computedHash": "e1481fcd7484d1bc55f2ca7170b788d7357821f5595d27e7132ec7df6841b0cf"
     },
     "full-output-enforcement": {
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
       "skillPath": "skills/output-skill/SKILL.md",
-      "computedHash": "26bd29ce4c5e02c7666b2d503609bf466bd32290822e91f0e984147048dbb924"
+      "computedHash": "9f39bf2e92322e91e2446f709b44537aaee222949dd5860c56eccb50d66331b3"
     },
     "game-design": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "b718cc2e642b144b1d58f1729e733b183081ada806139e3be1b30061600d697e"
+      "computedHash": ""
     },
     "game-design-core": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "63dbf2110d16745f999fd67061571f891e3ed7a7de24e355b5dd0abf845ea0a6"
+      "computedHash": ""
     },
     "game-ui-design": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "cff8acaf58f3f4255f76fb962775fb1a2fec1fce49a54a50bde2c1efd5eb33ec"
+      "computedHash": ""
     },
     "gamification-loops": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
       "skillPath": "skills/gamification-loops/SKILL.md",
-      "computedHash": "5c6d90890a2bb618ded9387244dd9d146c2d9f56933208875942038601d489b6"
+      "computedHash": "e25f3c8b18fe8a0fc65044dad1f10dda09d1cce65790e6952421101f97f15bdc"
     },
     "git-guardrails-claude-code": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/misc/git-guardrails-claude-code/SKILL.md",
-      "computedHash": "ccf581d304132095c2787b0a3bcb7b4ff125863c9f796fb16311d8f1cacef470"
+      "computedHash": "7aa92e9d469c6cd0b24ed8accb2e4be681c44c1524d71604c06b4055b7b56482"
     },
     "gpt-taste": {
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
       "skillPath": "skills/gpt-tasteskill/SKILL.md",
-      "computedHash": "cc8f0c601d8240a124e1d11634351a2be7b8a72fd807c75e5b6bf7afcd5ddee0"
+      "computedHash": "f0eefce6ce80f76a3645e0ad4cecfd45ef185fed1311e45b1b467d3fedc7bf52"
     },
     "grill-me": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/productivity/grill-me/SKILL.md",
-      "computedHash": "9cdbb4b8f7a3aeaef82e6230c9e823500d4a8a1214c726cf342cf9829d34fc7d"
+      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9"
     },
     "grill-with-docs": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
-      "computedHash": "35e62aa423aaeab6a414bcac273f56dfb17802ef2334b41b6a3b00f28196c8cf"
+      "computedHash": "02e258f41d210f9b2e7cce9faf62b3c59e8fcebe5d2736369c3cd07d471324f8"
     },
     "grilling": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/productivity/grilling/SKILL.md",
-      "computedHash": "4dd886b0196bf43729d954ae326016f2bd9f5f79d892500b407c33a753362f14"
+      "computedHash": "7e2b96501235f1cbfb2a8dad79cb89d40272004822a0ec461923a5b3a6606f87"
     },
     "growth-creative-agent": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/growth-creative-agent/SKILL.md",
-      "computedHash": "24f97c5c69b639176103d3fabea71751bf00e5d8ca0d1b2707684fee6086d6b2"
+      "computedHash": "664219c55b05b2eb29ad6f9142ba2d85b11325b8305d5615514c4883387283a0"
     },
     "growth-loops": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "d2cdabdb6a3e69c3fcc5c360e2baea92d6b5979d5b0cad47ed4a8808b59f43db"
+      "computedHash": ""
     },
     "growth-strategy": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "4185c50f4c271d62ca9d6605c7f580ee7c1fcabba3ee5f28fd499c49436fbd95"
+      "computedHash": ""
     },
     "handoff": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/productivity/handoff/SKILL.md",
-      "computedHash": "20e5f4afdef502637510bc5c64d27645d3c85c88df9cb006824bbb0980166319"
+      "computedHash": "8f843422dbcedef905ef2d694ec5422f48799514f80ab9335b89de08228ae72f"
     },
     "high-end-visual-design": {
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
       "skillPath": "skills/soft-skill/SKILL.md",
-      "computedHash": "7db385e4c5370e5a7fca9704a1361b056e4504ea6a03924bb86f33a4f00b5c73"
+      "computedHash": ""
     },
     "icon-design": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "2f62173457084a6b47aee605763fdb53f03236535e98639bfa0c7b052fb7e43f"
+      "computedHash": ""
     },
     "image-to-code": {
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
       "skillPath": "skills/image-to-code-skill/SKILL.md",
-      "computedHash": "58517b03b2a01f4c9ba65861559d03df931400871bbc200978c975b24bb92c73"
+      "computedHash": "95eb38f750f046fafe47f4c053f2a075ed07f2ae1925774a6f435c81f503fba8"
     },
     "imagegen-frontend-mobile": {
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
       "skillPath": "skills/imagegen-frontend-mobile/SKILL.md",
-      "computedHash": "9ab7f4f6ce66a3cff02bbf5894e5bd5af50bf5d6ef0adffdc88e8fab772fe44f"
+      "computedHash": "bf3296b937c3fd58c9d1531983bb339ec86d612fe6db7eb5bb48935c838b27d3"
     },
     "imagegen-frontend-web": {
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
       "skillPath": "skills/imagegen-frontend-web/SKILL.md",
-      "computedHash": "65f5ae59fa317567809438310b1c54f78cd133426deb43e4d3d4ca4c8f541628"
+      "computedHash": "5494a06e7bd76130ffad8d1f36d26fe28cdd53f3ba27f2f9f4525e487dc1b1bd"
     },
     "implement": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/implement/SKILL.md",
-      "computedHash": "2139cfedf24791adbc839aaab6019cff158af1e28bfead020ec6e0ce01b3e74d"
+      "computedHash": "125de9503b6d2aec4eb4b5bbcdeadf7b68edd305a367dc5a14e08c543babd2ab"
     },
     "implement-spec": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/in-progress/implement-spec/SKILL.md",
-      "computedHash": "91670f6f5239fc64da91c2b2f6ada62a27d2f0e8e18215fefe53feeea7a43801"
+      "computedHash": "3c8e19c879aa08ee71db60e4cd428ab1e6bc6b46464ce02077d2f0eb94add74c"
     },
     "improve-animations": {
       "source": "emilkowalski/skills",
       "sourceType": "github",
       "skillPath": "skills/improve-animations/SKILL.md",
-      "computedHash": "32f23d860467841f5b07cef198fb53efc70f2adaaa6144cf1a3434d782aed246"
+      "computedHash": "a214cbc71ece86211d9a49b8ee7e5450cd57b7aa7325cde0f19a23eaec7da5ee"
     },
     "improve-codebase-architecture": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
-      "computedHash": "2449db6ab1ded9581f69fcc56c1f64818112d05e271fd4c5da23c6523f9d3d9d"
+      "computedHash": "9f3492d2e406d9794c6b77299a87100408fc49a300357ccfb29f3f277e6678eb"
     },
     "in-app-events": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/in-app-events/SKILL.md",
-      "computedHash": "ecba95962ddc4055e364174ffdc0e68f6408fdf8d918bf12399d60752c399c7d"
+      "computedHash": "883becbfade6503bccb0237ac49aea2882144ad6c9ec57f9a02477d0c73a8695"
     },
     "industrial-brutalist-ui": {
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
       "skillPath": "skills/brutalist-skill/SKILL.md",
-      "computedHash": "8fc355c4aadb7d29c53ca28bc41be3cd6eea765d121e3737c4dc2d0f90a8effa"
+      "computedHash": "5a181aaf5fcacff516dbc4773eca28d8cca472733b2b22687c9bf8d10ea73365"
     },
     "influencer-partnership-strategist": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/influencer-partnership-strategist/SKILL.md",
-      "computedHash": "6793fb0b55bc73cf442cd6c1f637c4efde44d9035ff5afaab575ad4df225df46"
+      "computedHash": "413afd503d903ee70b104a6ae8f74fe9f2f1dcc8250e7a07647b0fdd7f30e54f"
     },
     "integrate-revenuecat": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/integrate-revenuecat/SKILL.md",
-      "computedHash": "a7a59216308d9ec53a90b68167446295195deabfe3c8515010bf99c7859772a9"
+      "computedHash": "f5483b3f29698b4474d3b03eba0aea9926c59c63cd8ae91941bcd53a933d1bce"
     },
     "jotai": {
       "source": "vercel-labs/json-render",
       "sourceType": "github",
-      "computedHash": "25bddfd76eba7f21fe4b8bafd8309200674c3d61e125797601a49f3d8650b480"
+      "computedHash": ""
     },
     "jotai-x": {
       "source": "udecode/kitcn",
       "sourceType": "github",
-      "computedHash": "88ee20422c32b282c5eba480f419a30ec9787e59024255b3ca6105ab81a3f7de"
+      "computedHash": ""
     },
     "keyword-research": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/keyword-research/SKILL.md",
-      "computedHash": "16189d57cc4e195b71ddc82445b3a16e8b2f9090669e01fb39e8c8d094f6a06c"
+      "computedHash": "61de7fe473e948e5ce2ef9a6ea87c51c828cb9eabeb680edacad9abde088796f"
     },
     "landing-page-conversion-specialist": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/landing-page-conversion-specialist/SKILL.md",
-      "computedHash": "8b8dd8f0d9cade193295afe5f183b9963913013b002e0af501392b5468b553c6"
+      "computedHash": "6f09ff2ede85ad02b8d4fca760178d2429767fb0ffbbdf56a9b4c9424ee7f6e3"
     },
     "landing-page-design": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "73bd88ca54f5a9bb75b5bcf8a61601bbda27f16d37eed69b4562ffc88e60e4b6"
+      "computedHash": ""
     },
     "launch-storytelling": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "da43f154ff8928688a01027349b57b98ce18e6365b1eff3e5279bc0158e87c24"
+      "computedHash": ""
     },
     "layers-conceptual-model": {
       "source": "jamiemill/layers-skills",
       "sourceType": "github",
       "skillPath": "skills/layers-conceptual-model/SKILL.md",
-      "computedHash": "25d5a8abd3d4d6c5ff101de4faac54c77bb0376cd3f7b00a26885d720da4cd91"
+      "computedHash": "e9d9519b229089cecd6630b98f6e53dc4eb3d2c763e809b1183f76507ced0ccb"
     },
     "layers-domain": {
       "source": "jamiemill/layers-skills",
       "sourceType": "github",
       "skillPath": "skills/layers-domain/SKILL.md",
-      "computedHash": "3807bc1403019134adb29084710bc29d5e997d1ecbd81d2cce3204fd29d9595e"
+      "computedHash": "5420b7d8ec8dd150914769b62f509c69ed5fc6fb1cec78935c22e4a2916bfe61"
     },
     "layers-interaction-flow": {
       "source": "jamiemill/layers-skills",
       "sourceType": "github",
       "skillPath": "skills/layers-interaction-flow/SKILL.md",
-      "computedHash": "33ec33d33c6ae1da090e1f48d91c157d8da7c286c87df230278a12f3b506133d"
+      "computedHash": "f36ba7fd57ee52a5ba7436b56a54eb18dd9417b76f811553a691c15df7470ef6"
     },
     "layers-intro": {
       "source": "jamiemill/layers-skills",
       "sourceType": "github",
       "skillPath": "skills/layers-intro/SKILL.md",
-      "computedHash": "7e78e5b687444da74374295945a168494d3f7d99fefb0383f765cce7fb675515"
+      "computedHash": "59eef5b5d03537e91ce82c2ead618c8018a924ebb96c1c65b2dbe5b09630b524"
     },
     "layers-observed-behaviour": {
       "source": "jamiemill/layers-skills",
       "sourceType": "github",
       "skillPath": "skills/layers-observed-behaviour/SKILL.md",
-      "computedHash": "197f93800b42cd8db86ff26f10e99289e04ea83d788591259a8e3c9f0e574e24"
+      "computedHash": "a1f8d88fe0adb0b622e40c91a9a229263b6737f0bbe06fa8fb22bca42990b754"
     },
     "layers-orient": {
       "source": "jamiemill/layers-skills",
       "sourceType": "github",
       "skillPath": "skills/layers-orient/SKILL.md",
-      "computedHash": "9b694c6a280973e9b1a8b9c7c8b5c5ff7b9895451f3aa0326e3d36fcb1e155bb"
+      "computedHash": "55c2a651397102f681089f94b5fd19b79f51d30941012be2560fd43fe201d7ad"
     },
     "layers-product-strategy": {
       "source": "jamiemill/layers-skills",
       "sourceType": "github",
       "skillPath": "skills/layers-product-strategy/SKILL.md",
-      "computedHash": "f93121c630f6070747c04fb067c2016c4ea26d8211f1f55ee9decd51af942813"
+      "computedHash": "32d1f2f77b1767419f82f37244f71136898dc84ecaef4a2afc7f1a35f0aa8262"
     },
     "layers-surface": {
       "source": "jamiemill/layers-skills",
       "sourceType": "github",
       "skillPath": "skills/layers-surface/SKILL.md",
-      "computedHash": "a5bb1d766321608ba0fd673ccf72125748f7a2c6d89d6d1c15b18c210b380cb7"
+      "computedHash": "b337f67ad17c9f2fb2a3e3fe672c58d8f60b8d156ef7bb51c3a3c8ee84965fbb"
     },
     "layers-user-needs": {
       "source": "jamiemill/layers-skills",
       "sourceType": "github",
       "skillPath": "skills/layers-user-needs/SKILL.md",
-      "computedHash": "7e24f45ec9bddb89c0c4ba9b629407173f34dcbad6f3185362a2a0d6b41bc114"
+      "computedHash": "47704f1d81822055c390c6aa035be36261124da6f4381caf318f429f8bae3fa9"
     },
     "level-design": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "4caca3577444e720e892a44b1e26176646896c8fefc1dbb5e8b6e3cba3bd7849"
+      "computedHash": ""
     },
     "localization": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/localization/SKILL.md",
-      "computedHash": "279d66d00f89289182335e62a3bb780058c9daf0944c1584676501df66aeb2a5"
+      "computedHash": "7b104d2a1b741643dd9d64d0009fac27f7075151f72272ca661cc96f8603484b"
     },
     "loop-me": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/in-progress/loop-me/SKILL.md",
-      "computedHash": "72e01a16929dbf6583afc469a49d64b28b1be4a6034c900decd94cd5a69ba6e6"
+      "computedHash": "5dac8f9919f3e1a528a4f1f00db07c81c3e6092e706376d81c697d16422ab163"
     },
     "market-movers": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/market-movers/SKILL.md",
-      "computedHash": "a80f5778b19cce22278923e653dd7f69b2463f25de46c0ccb2926e72b5ceb638"
+      "computedHash": "ad8253ced0bd494668f540ab66715e7014e43f00b28fd7d9fc8c6650811c1d04"
     },
     "market-pulse": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/market-pulse/SKILL.md",
-      "computedHash": "2a118a484a70877347bc1f28699ac8451ee64d6e148b41b7c234147557cef47f"
+      "computedHash": "701729db67da3bb45d9177955459a8923b9512c27d5303dd539a9ac606102d71"
     },
     "market-research-analyst": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/market-research-analyst/SKILL.md",
-      "computedHash": "19911d24b04e453318980005c24da87fa7a2ff0d81fe5d69e0e8f9085e2efd49"
+      "computedHash": "221b7235f280079228c7007bd40ce05d29afdd2ae559a139ccdd9d269f27ca16"
     },
     "marketing": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "346e536c384ae82a98d5281fc37545abca7a205b2dc5cc4045ceb17159e82c4d"
+      "computedHash": ""
     },
     "marketing-automation-specialist": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/marketing-automation-specialist/SKILL.md",
-      "computedHash": "616850b27c163c0cce94eaceac22fc0c795f127b273f46b9a5765efacb954054"
+      "computedHash": "3d24152f26a6b252728b8ca70ae8ff437b6623681be725d1775b6832b39ee774"
     },
     "marketing-director": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/marketing-director/SKILL.md",
-      "computedHash": "789e9905c3b86a24c2a1b3fa6a4210a80ab575ec2dbf7617462dcf7d7498353e"
+      "computedHash": "0f3c1533ab612dee00c094929193c99353962ecf2815688dc3d91e43fa3cc199"
     },
     "marketing-orchestrator": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/marketing-orchestrator/SKILL.md",
-      "computedHash": "ff8e393ddbb8daf989412c4511a3dacfd0c8be261791fd0b3548a5924ef78949"
+      "computedHash": "d2dce9bc595947500435d489398d137a3a77599b9711481a0d73b3d98606cf73"
     },
     "mental-health-psychoeducation": {
       "source": "jk-0001/skills",
       "sourceType": "github",
       "skillPath": "mental-health-psychoeducation/SKILL.md",
-      "computedHash": "36af3b8583ebdb065194989db0b1bb4696e24deccb950eedfbc44c135840dd26"
+      "computedHash": "f7672e8ae46db0b8ee37a02d972378a25980232ebf3fac6383b83b55ea14b67e"
     },
     "metadata-optimization": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/metadata-optimization/SKILL.md",
-      "computedHash": "16ad5203b36914d9b19b46f67c394931c9c2eb82fa45c3d3d0f46c1c994c80fd"
+      "computedHash": "c534a02105130bf7b3773cd453b296f4becf0b9d8973cc32bf59aa252b0ce144"
     },
     "micro-interactions": {
       "source": "solinkz/micro-interactions-skill",
       "sourceType": "github",
-      "computedHash": "257eda7f26c7ea19ba02a48c608f3af9b4a97fd13c4f300cce494f5906dfd029"
+      "computedHash": ""
     },
     "microinteractions": {
       "source": "wondelai/skills",
       "sourceType": "github",
       "skillPath": "microinteractions/SKILL.md",
-      "computedHash": "875eca02a058bca5467850587d6c7aed62f3de1cd9f509f52c95253ec267b518"
+      "computedHash": "bdc352a80ae648643b9299270a80c5e744f047e47db3c0a678f5ed3bd7b8810a"
     },
     "migrate-to-shoehorn": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/misc/migrate-to-shoehorn/SKILL.md",
-      "computedHash": "6397731ced114f3657aa88b55ed13d1344a56d77ca449c568e3200c21740fa99"
+      "computedHash": "a63549df6d5b5c6595029f8c504ccf31a12f01312f03db70da4b45cb10ba5ca8"
     },
     "minimalist-ui": {
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
       "skillPath": "skills/minimalist-skill/SKILL.md",
-      "computedHash": "08873a3131d3be27bef9bf3304b310b16b44ca6e3561aebe532797be3443f6bd"
+      "computedHash": ""
     },
     "mobile-app-ui-design": {
       "source": "ceorkm/mobile-app-ui-design",
       "sourceType": "github",
       "skillPath": "SKILL.md",
-      "computedHash": "fbeba4ea8cc5063c9280a0f29af46f05ff66326d49ff7e59b61ee021b4d424c8"
+      "computedHash": ""
     },
     "mobile-monetization": {
       "source": "tinh2/skills-hub-registry",
       "sourceType": "github",
-      "computedHash": "c8b18eb5797e95dc6e16829f3c952e9247e775283e39e0651eaf9b0a1218a76b"
+      "computedHash": ""
     },
     "monetization-strategy": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/monetization-strategy/SKILL.md",
-      "computedHash": "7b175044a2f7c1e5e747a0c3c8a24f5e2f74c1e52ef8b3fbd463a3badf150fb5"
+      "computedHash": "135f499a0debd0cd5a9025dceebc28c0ce42790650089ad07c1935b3f7bb15fb"
     },
     "native-data-fetching": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/native-data-fetching/SKILL.md",
-      "computedHash": "3cd0ba91f359f9f84cd40f36f356287994a0e952520fac6e03ef7952d0397879"
+      "computedHash": "0a35cfd1fa6af4301c50c34502378ae39cca64a59cd46a8812ab96c0228a2767"
     },
     "onboarding-optimization": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/onboarding-optimization/SKILL.md",
-      "computedHash": "ad4ecee81dec8ecce4a83759e7a5a1f19d8f6a393500d27a231525e735311747"
+      "computedHash": "420b3039099c55b1f6e24efdaead125c512a56efae46d0017bd3e6b43ebfb05d"
     },
     "paid-ads-specialist": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/paid-ads-specialist/SKILL.md",
-      "computedHash": "8f7a2fcc7ec03b5693a9102d9ebca69da05c7bc06cfdf89f1a5568d91c024a8f"
+      "computedHash": "911a2bdb8f47f3e4bfc936a69a8ff30f8835ceea711f664528fa22b9ca2329e6"
     },
     "paywall-optimization": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/paywall-optimization/SKILL.md",
-      "computedHash": "5ac1d3afc2a3ccac0bcfe9d34bea83f2e1fc7a8d81e6b4cc7634852b303a061d"
+      "computedHash": "d19a5ce4b0bd5364db411f80ffdd7df220fbe48e37e6fcae562d9f75a0ef31e3"
     },
     "player-onboarding": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "12d044e45979b2a77dc4bf398dfad67880bf1c83734a55f3e40a5fa76e8ac440"
+      "computedHash": ""
     },
     "press-and-pr": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/press-and-pr/SKILL.md",
-      "computedHash": "52bd8a304af5afc42f73a8cb9653a5864a47bb77c3c45fac9e337b1a6abefe7f"
+      "computedHash": "66b86a4a734d292f89ac1f0c7a246d09cc3f8f3fc6b021efea4568d13f6b5967"
     },
     "project-graveyard": {
       "source": "Shubhamsaboo/awesome-llm-apps",
       "ref": "main",
       "sourceType": "github",
       "skillPath": "agent_skills/project-graveyard/SKILL.md",
-      "computedHash": "871f25c245973b4c6b8ca25b37b4934fdab2a14cd4a6021a88cf3991c6cee3a8"
+      "computedHash": "5528dfa283383c54b044c5dd11828671a3e5e26d020722d857e4bc32d116b41f"
     },
     "prototype": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/prototype/SKILL.md",
-      "computedHash": "d3fc74689bd993e39c44bfae510d014eecffbeec2922764b065377fd1327c0f6"
+      "computedHash": "1e3ba2202a5b77b8aa50bc4447432331d6e42590e53ec0935689662cfed199ca"
     },
     "rating-prompt-strategy": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/rating-prompt-strategy/SKILL.md",
-      "computedHash": "d9a3471479fb02249d5c5272e105db7ab53e07a786c5f2041c38479d245adbda"
+      "computedHash": "9e7b55613e7333e957aefdd867bf99562ed5c74610e65ee160f7cc20e8878b97"
     },
     "rc-alternative-billing": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-alternative-billing/SKILL.md",
-      "computedHash": "9335e0e8ea961229db78f5c80e878b9e3d3bdaa222a78f4478791fe34a9b413b"
+      "computedHash": "f6a97a2344738213c8aaf9b9f2d1128257deb4f8127656077c15ce6c137832e9"
     },
     "rc-backend": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-backend/SKILL.md",
-      "computedHash": "1a448faf013fc215d01d758473176432fb1dd3a3ea17deefa48ebe0ffd470a9f"
+      "computedHash": "7db144caf3121ae5d5e2724444c67d5434d313a1d033ee955a5fddc659f31f94"
     },
     "rc-cancellations-pauses-winback": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-cancellations-pauses-winback/SKILL.md",
-      "computedHash": "85ab24a4a6fdc0bf74d6f88fe1bc21556e5c12d9dc4c35613f2a4d31fb7be78f"
+      "computedHash": "9d5632fe13ec155ddb6da2fdcd234ecbd83313f3726ab0b6d878d2866aa899ed"
     },
     "rc-catalog-management": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-catalog-management/SKILL.md",
-      "computedHash": "673c3997b7fd119de35fe0426bf6404b6a352a6608b2273b68159716419e16ae"
+      "computedHash": "6f7f60ec827f743f8202c2341c9ea4a98e96fd4eaf48ee8b7b140d474ca97291"
     },
     "rc-configuring-the-sdk": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-configuring-the-sdk/SKILL.md",
-      "computedHash": "207a7a9deba89f5ac657360275372381078543ec72b47547216621f770273114"
+      "computedHash": "c0a3031c3a14886004b8e8e65d1130689fb9d6aeb5dd1f3282abbb73cb0b7168"
     },
     "rc-error-handling": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-error-handling/SKILL.md",
-      "computedHash": "9cab3aa1ea4b200ed65b8b1ac9973fa21fb6f08d1f66062088db92fca522c91f"
+      "computedHash": "f30150028ad8e5f0769f4a43c9dcadd84cb21cd3f18214b2bb8f656c17ea2fae"
     },
     "rc-one-time-products": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-one-time-products/SKILL.md",
-      "computedHash": "f1e6950a4a183238acb60606dd0632ecbfd7afceac6bf585582480769e657b9b"
+      "computedHash": "e8e884d70e0386ab4bee3d531e53c94da127e9a4c370e97bd546f0c2e14e797d"
     },
     "rc-payment-recovery": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-payment-recovery/SKILL.md",
-      "computedHash": "99ad24adc3808765c96ed1dcf39e6ea8f7083fe4a6e4466cec964d307d776850"
+      "computedHash": "10c8d5726996c4ec3ca72f68e3889a245552ca2bc41266463739c1131d6840b6"
     },
     "rc-plan-changes": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-plan-changes/SKILL.md",
-      "computedHash": "c36d0f7e0e548527ec3a0a8686840eff07dd388de4be817f6a93fa77e4e60e39"
+      "computedHash": "6a4aba770d47a64277888b595fe52c97d4f8ca09aa63b9f286fdab17759530be"
     },
     "rc-price-changes": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-price-changes/SKILL.md",
-      "computedHash": "b65cf522bcf5e8c4ad504a6ad2dfc4ae1975776e3945c27660dcc9a6370aa210"
+      "computedHash": "cc239e62a3febe850276c5754a1ca1a5e1298fbb2a27eb50045702f48b19d44e"
     },
     "rc-purchase-flow": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-purchase-flow/SKILL.md",
-      "computedHash": "daa567d76abdeaa88fa1eeb2ef11608c9e6173df958cb743abc7064a7528e906"
+      "computedHash": "4be9fa78c699b5d5067314b1d4b8d9670ee30a5e8147a69d4a8130a945a973c2"
     },
     "rc-revenuecat-api-quick-reference": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-revenuecat-api-quick-reference/SKILL.md",
-      "computedHash": "2c4f2a9f84b1b3872026d42657ac9cdaf8ad108fad387b36dd964c8a39512a9b"
+      "computedHash": "a2cc764362a38c96ec6088a367b8947b9d18eca4c072e6dff60584b9899ec749"
     },
     "rc-revenuecat-vs-raw-billing": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-revenuecat-vs-raw-billing/SKILL.md",
-      "computedHash": "7a3ec220c4b8f19d0ca215e46ab3e5a719e994a43a7d6c7ae1a35ac24034a425"
+      "computedHash": "ae9d08f2e44bbdd992170dd7fbc0a6210b42d9ee7c727805edeb26b066f1187a"
     },
     "rc-security": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-security/SKILL.md",
-      "computedHash": "6fe1fb50f5017c15991ba44d8c654bc9df8727713f3da5284dfc5686667eeb77"
+      "computedHash": "618a5c8d661321da0c98a69d658b2b121d9307b1c6c7543674b511883a526c1b"
     },
     "rc-setup": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-setup/SKILL.md",
-      "computedHash": "930e5e80a42e8b27266d7cc50bdb2fa5dea420bb96559ec6d261a5685f0cc3c8"
+      "computedHash": "1ee680d1e9e37cf1036a41e519f61c2ec7692baf658d5c3b8a91fff1df999480"
     },
     "rc-subscription-states": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-subscription-states/SKILL.md",
-      "computedHash": "fbcb3409dc037b8b61459886ab2f9ec6b5b2e68548f9f1e14cb886b43cc9e595"
+      "computedHash": "77c3c35e70e7c63a49f9f20f6962dfc961f70f47b5f463036e1c8665d37bd17a"
     },
     "rc-subscriptions": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-subscriptions/SKILL.md",
-      "computedHash": "c3072ae008e2fc5372e1e4ca2654db65e7efc3ce20c01a931f5706549c6dc2fa"
+      "computedHash": "2dad131eb95753af6e25bb00e73df5265bc7b54ff53a3faac57254e86027f018"
     },
     "rc-testing": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-testing/SKILL.md",
-      "computedHash": "5d75b58c4b35490bb7a522ac039754c9876a61c1180d223af8cfbe72f3170943"
+      "computedHash": "8c8f8a8b7690740f97e8427497229c32ceb3cf69ee463de690a01f68a1835373"
     },
     "rc-understanding-revenuecat": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-understanding-revenuecat/SKILL.md",
-      "computedHash": "d450ba3ed09f68f62a5206010229aecd1876702a8e4762f5db7b61104f02cdb4"
+      "computedHash": "e35e22025f426d870005fd1093626a08a9e806d775206d034feea1b487cc2c24"
     },
     "rc-webhooks": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat-play-billing/skills/rc-webhooks/SKILL.md",
-      "computedHash": "3fb140659284145c1ff619882edd214caebb63abaf158f29548f378ed479ea23"
+      "computedHash": "71250c26db399b65d9ab5f878d0b6744dc246f22e3ece7819e1459738d37a525"
     },
     "react-concurrent": {
       "source": "claude-dev-suite/claude-dev-suite",
       "sourceType": "github",
-      "computedHash": "1941f0c773c1d105ffdee220d139c962e9983e97b554076b4de7536d3c626aa1"
+      "computedHash": ""
     },
     "react-hooks": {
       "source": "claude-dev-suite/claude-dev-suite",
       "sourceType": "github",
-      "computedHash": "8492c7895859cbe9ab6debc3328d4562fe5322b6c7da3b09fde74a47cc366519"
+      "computedHash": ""
     },
     "react-native": {
       "source": "vercel-labs/json-render",
       "sourceType": "github",
-      "computedHash": "bce560b25029037d424b5ec55bb9b3ec2b399ef98fd12c572327292744de84fe"
+      "computedHash": ""
     },
     "react-native-mobile": {
       "source": "miospotdevteam/claude-control",
       "sourceType": "github",
       "skillPath": "look-before-you-leap/skills/react-native-mobile/SKILL.md",
-      "computedHash": "3130c24511b3313e06f3d359ae7ab558a66778e632b8b7d8f5a1bba43052d1f7"
+      "computedHash": ""
     },
     "react-patterns": {
       "source": "claude-dev-suite/claude-dev-suite",
       "sourceType": "github",
-      "computedHash": "791f143b4e301c66e337c78860c9d5c0cb0e2dc0a751d7273d356ce2d920111d"
+      "computedHash": ""
     },
     "react-suspense": {
       "source": "claude-dev-suite/claude-dev-suite",
       "sourceType": "github",
-      "computedHash": "5063fe896c4b06141caf049d19018701d41f68062ec449c7ff8e3259d709dc22"
+      "computedHash": ""
     },
     "real-time-content": {
       "source": "omer-metin/skills-for-antigravity",
       "sourceType": "github",
-      "computedHash": "93bbf5d75f0e6e39e9c3fd296be16221da5e01b1ad18a1442ae2ce8326eb2fbc"
+      "computedHash": ""
     },
     "redesign-existing-projects": {
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
       "skillPath": "skills/redesign-skill/SKILL.md",
-      "computedHash": "b405eee0e0e80fc243f731d9aa368bca307e356db7e6157d27101d369dac6726"
+      "computedHash": "a462c359ad5d5d2d96d18f9c1d2abefdf08318a1ec78f7852660d51ae098be4f"
     },
     "refactor-code": {
       "source": "BrOrlandi/my-claude-skills",
       "sourceType": "github",
-      "computedHash": "6ee0cef3ae88713b4e24823f8b4ae74fa2f969937047f5981f6b5ad2ebd47d7d"
+      "computedHash": ""
     },
     "refactor-components": {
       "source": "BrOrlandi/my-claude-skills",
       "sourceType": "github",
-      "computedHash": "414ca27b21e8669775f33a450320c197eb431470b69a7af58cdca5bcbb9e6bca"
+      "computedHash": ""
     },
     "refactoring": {
       "source": "miospotdevteam/claude-control",
       "sourceType": "github",
       "skillPath": "look-before-you-leap/skills/refactoring/SKILL.md",
-      "computedHash": "a54963fb6049b67c6b12c9e57c5cf43401c55b181bc75c30b52b7c02cac3f777"
+      "computedHash": "4e7d6f23c9da651e80b92d2a7e92d3f13cbb0cc68563520819957507366eed4f"
     },
     "referral-program": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/referral-program/SKILL.md",
-      "computedHash": "06222b37e4d53a6dc1307913e07abd6303d59661e05185e1122838105202c69a"
+      "computedHash": "a38a1fe958542458cd2b67cfdd9c958f985933a87f600f40f05981da64388aed"
     },
     "research": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/research/SKILL.md",
-      "computedHash": "c8c1cba327a6f824b554cd978079a3dadd7406d73174f8fb9bfef58824691970"
+      "computedHash": "5bd6a6b833227dd87ee023c2d4734f4c349f290140514bb80bdc041ead1e837e"
     },
     "resolving-merge-conflicts": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/resolving-merge-conflicts/SKILL.md",
-      "computedHash": "63b2dcadbe9124caeb3448f1378286fe18dcefb2494f60e136831b8b4986ca27"
+      "computedHash": "d92926f681907a75982f280875dfd1f06610a39680a00f361ae08a88bf2233cc"
     },
     "retention-engagement": {
       "source": "refoundai/lenny-skills",
       "sourceType": "github",
       "skillPath": "skills/retention-engagement/SKILL.md",
-      "computedHash": "9cdc088da6027459f96fab8e9b41df463519526d228e9b4ad28ea171e1513b44"
+      "computedHash": "465db20ce87bfdfbcfb6e6e0ccfae95876bcec373dbba4eef26499b5d2cf35e7"
     },
     "retention-optimization": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/retention-optimization/SKILL.md",
-      "computedHash": "396b63944c41a206b6c1971a74266ce75ef086a679d72f8054d0f531bf4afc25"
+      "computedHash": "155837c5cdd3993b2849b2072a138a50a41cdcebd26906126682f57526525eb5"
     },
     "retro": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/in-progress/retro/SKILL.md",
-      "computedHash": "b9bd2e5e0378214bf54d2a293df50490669b845a4c2a71c8f747ce8ab365f53a"
+      "computedHash": "ad287286ff224b816ccccf73146809f42e6aae47eef03ce19f6db0315b26bc4b"
     },
     "revenuecat": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat/SKILL.md",
-      "computedHash": "71b0d87f04983b0c6e75a632ec13169ac2d17317e0c6ccaa8bbffd40bbbdb52a"
+      "computedHash": "8c8a42ef8f643fe8fd70aefb573c8d7e890abf74605649fa1e03cb5e629cd353"
     },
     "revenuecat-app-valuation": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-app-valuation/SKILL.md",
-      "computedHash": "5cc6b6b9c453ab6722a2a5e52ba8be1695c93793d9e4ddbb2b6e5db4890fbb6b"
+      "computedHash": "27d01e19b188ee13a3d69d0f2d3257fff45f3664199deb16913cbb10d9cfba26"
     },
     "revenuecat-audiences": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-audiences/SKILL.md",
-      "computedHash": "c3bc2216e4e7fd92fc1ec19abe119a0322e163f139a76987307823d47939e6d8"
+      "computedHash": "4badf154221493c578dae3d2c66399a5ebc57e4aff6a8432790e2f99d6da3b5b"
     },
     "revenuecat-billing": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-billing/SKILL.md",
-      "computedHash": "56501d49cc8632502b05929fbc5805390b57fee70319e2213a148a4f42722d55"
+      "computedHash": "980aa42b59b5ab3e6617c69d24ebd2a063f5cd0fe407f0b3475341aabbfc0c9e"
     },
     "revenuecat-charts": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-charts/SKILL.md",
-      "computedHash": "b7d7a0bfaa286abfeb0b11a6a7cc6833008ecd05948bb20a56477269a761a048"
+      "computedHash": "42ad0f5d7d08f9b95ab417c97fc511dc348e2aadcc7b95e7f737c7b08e7066bd"
     },
     "revenuecat-cli": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-cli/SKILL.md",
-      "computedHash": "b3d19a98ee365999850577e6f052d466a583451ab0419955d2aa02a3821d4cb7"
+      "computedHash": "b5e67b90a879aa60cbc87841cd24db6e243f5f5c51021d56b9c326d659ee6ab0"
     },
     "revenuecat-customer-center": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-customer-center/SKILL.md",
-      "computedHash": "d529993f4b8731b1b4480c4deab3063e10661fcff4031f2888fe711831e2a2ae"
+      "computedHash": "383909010043364a9b5b29fc73141818725adca96757b15f018df87fad862af1"
     },
     "revenuecat-dashboard-links": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-dashboard-links/SKILL.md",
-      "computedHash": "550f8a090fe173d9e0593dca7f37ef825a03395d8a32e5236e98ac297018d7a9"
+      "computedHash": "59aaeeb4fd55ce73744769906a6a543ccf22ae24d813e75187a5496bb0574a20"
     },
     "revenuecat-entitlements-gate": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-entitlements-gate/SKILL.md",
-      "computedHash": "137b725af76eac6250e80b1b562af7a41ffe33bfc9ed569d39f1d4959cf21270"
+      "computedHash": "50d8c1b07c8943471f0f144b93b01b835455a4d3d4a851924146ba1a91100b53"
     },
     "revenuecat-experiment-analysis": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-experiment-analysis/SKILL.md",
-      "computedHash": "ab6fe9bffd169e7632fa0f5c3d42848e642788f04926a79bd63149a5616f4393"
+      "computedHash": "571043f9197bfda2a909623a3c5e294dc38912ffc9e9ff5840bc174d49fa6d05"
     },
     "revenuecat-experiments": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-experiments/SKILL.md",
-      "computedHash": "4e086becc6451b73f48562b3b9a5e176ab059546da802409d91028eea3eb2ee2"
+      "computedHash": "e74ba5bfd76e8c155a7c2c417b6b9b5e3ecc18d71de34485afc8af8e3bdffaec"
     },
     "revenuecat-forecasting": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-forecasting/SKILL.md",
-      "computedHash": "3b5e300a1b9c31c71e4a558efcf79046f0418c2cc1bdc969f9ad6ed4a64c494a"
+      "computedHash": "a6d6c5f95bc7ba4b5d16dfd2bd9f898ddd46a00e61417fc0e0eed0b200b87974"
     },
     "revenuecat-identify-user": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-identify-user/SKILL.md",
-      "computedHash": "50661df3ddc3e12ccf50d478405fb8ffa4c94dc05859a30786ecfc5dcbcc6025"
+      "computedHash": "054d920a29b2a813edf51de0cc1468f78827cbd8194a2afebb60cf22df8cabd6"
     },
     "revenuecat-migrate": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-migrate/SKILL.md",
-      "computedHash": "ca614ac37748f21fa7dc46d35f9f4f84bad8bc18225a1527d56d2f2366097fbe"
+      "computedHash": "730bd5682fc529060a38ac8e78fdf1c8977e0d2f24868f64b68e089fa76dc9c7"
     },
     "revenuecat-paywall": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-paywall/SKILL.md",
-      "computedHash": "5176250381aa90728b9b35579b2dde488b339997e2deb7d4813a52fc33e78ce8"
+      "computedHash": "cc4a18fb093e9ffca2ec51409b2144a80fa43c59d3b6f3bfb0c8c16fc7cf97d0"
     },
     "revenuecat-paywall-design": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-paywall-design/SKILL.md",
-      "computedHash": "eea2c5ad77797d562011b4dba41c2df351b2e81ff87f7243e7923671e4cb110f"
+      "computedHash": "7870513a5dd9ac18e2cbed7c0883c89f264f26ddd19eb2883d7e5749aa2207ef"
     },
     "revenuecat-purchase-flow": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-purchase-flow/SKILL.md",
-      "computedHash": "062b24cb3604fdfb2ec5df2c90b226ef79ff6f2060bea75d1478d9fd330c0d01"
+      "computedHash": "43c64a759fb169ee258d81891839d88f8fc35f78a7ed154f23d5ed0a1872945a"
     },
     "revenuecat-sdk-compatibility": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-sdk-compatibility/SKILL.md",
-      "computedHash": "09efe7d8a1437ed20926da2d2e9e688f6d19342d83082310fe7cf17a05c3c284"
+      "computedHash": "7b3ba92b8458f3d7b35ae82d5b23c95917b3b6664854efde7971faac572c6716"
     },
     "revenuecat-status": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-status/SKILL.md",
-      "computedHash": "9615af573b742ec02b56d782b3be527ed34872c62f9a21ae7e592fbde63c732c"
+      "computedHash": "1283acc76142eeca9bbf8fdeb9fc4bbc86fd586dd1706afdfddad9c097137ec7"
     },
     "revenuecat-store-state": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-store-state/SKILL.md",
-      "computedHash": "561a5c5e4d906aa284c71e5d92792562a5ec7ee9eb1d9e2404b399fab5996872"
+      "computedHash": "4541bccd09612c1494077717b3489e76cbea745de14dec485344269240606755"
     },
     "revenuecat-testing-setup": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-testing-setup/SKILL.md",
-      "computedHash": "c18dfc4a93054d4cdf8389357d63ba3ca9fd92d17a484818c2c51f18f78d7777"
+      "computedHash": "235d22e6e2d85fac2691523f7f1b8f0ab9fd49b457b98e40e0373064e15fa31a"
     },
     "revenuecat-troubleshoot": {
       "source": "RevenueCat/ai-toolkit",
       "sourceType": "github",
       "skillPath": "revenuecat/skills/revenuecat-troubleshoot/SKILL.md",
-      "computedHash": "a4c60c371cc96ba9b0dd44851e1685e9e01e3f1e6cc7e5cdd49458ca379b2c5b"
+      "computedHash": "f76ade50428e79de7f2db8f804bee513a6b4da7bd4d0dbd0e2780705073bdecb"
     },
     "review-animations": {
       "source": "emilkowalski/skills",
       "sourceType": "github",
       "skillPath": "skills/review-animations/SKILL.md",
-      "computedHash": "c92905bff59c3007d07c2638a2a83d5d71c901feef108cce1da0bf3c7cafd579"
+      "computedHash": "034a1a07006bcfb4f4fc1a356cfb81205f1c64ef6d5026d4c5997f150bcc002d"
     },
     "review-management": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/review-management/SKILL.md",
-      "computedHash": "3bf51fff1800b1a8b7984cd232c89ee62f58a1d4b2c2cd88107d1260acfbe21d"
+      "computedHash": "a2b39ab1ff5fd192fc126d13f6ce5c6c9612c0d974f0c5afd44f0acc08b48d0f"
+    },
+    "rive": {
+      "source": "rive-app/skills",
+      "commit": "5f2a8e20c43bb63f470d4cabe259f20eee818f57",
+      "sourceType": "github",
+      "skillPath": "skills/rive/SKILL.md",
+      "computedHash": "3302c163bd30a40c98f424f2cf5279b9ffde08c9af04dfba83f892e7cfadf2a9"
     },
     "rossark-motion-skill": {
       "source": "rossark0/rossark-motion-skill",
       "sourceType": "github",
       "skillPath": "SKILL.md",
-      "computedHash": "213fcf732ba413d9a0ec37dac0eb627419efdf4b4d6e8ec6d02f6e430b82b4b4"
+      "computedHash": "afc5b8216f1481ee901fae908333dab6d75af54779dfc15c8f505b355e788e98"
     },
     "scaffold-exercises": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/misc/scaffold-exercises/SKILL.md",
-      "computedHash": "354c91f6dbc9b058632f30594aacb4edc6d25012596585abb00402af8d7ec5e9"
+      "computedHash": "019bbcc250992c776244aa1c818aed4015364f65bb9d1dbfd3bef9bae196b065"
     },
     "screenshot-optimization": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/screenshot-optimization/SKILL.md",
-      "computedHash": "c48beb6c88a9a56d89fc302d5c1dfe2c48929cad719136edf0029d9d4577d244"
+      "computedHash": "e59f31942e3c063c7fcb6dfdc24dbefd87102c669e2d36317c1aaae730e1cd62"
     },
     "seasonal-aso": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/seasonal-aso/SKILL.md",
-      "computedHash": "9b3a8d8e23e9964ee0d9e91aa6fc8da5c97b29262169f44ed17335121f656a27"
+      "computedHash": "a9fc3831b461293abf15e2ed64206436da5cfee1812556689d0912c244884440"
     },
     "seo-aio-strategist": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/seo-aio-strategist/SKILL.md",
-      "computedHash": "2b375734a578c4dec9443180b24fff2a5448e4ad0bae2fc87263f71dc31902d3"
+      "computedHash": "ffcc7d1c81f0511aed258b41ed91c27e065c9bdbedf110b242e549a4662b78c6"
     },
     "setup-matt-pocock-skills": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "computedHash": "552b0f48b9fe054aa93c5d432fefbd7bd9645e3f2d20b4e22432453a81800b21"
+      "computedHash": "3b22f750ccf78457572704dd2e875781b5a6834f1a09e28103591f825f07f87f"
     },
     "setup-pre-commit": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/misc/setup-pre-commit/SKILL.md",
-      "computedHash": "7fc7b680161a5cb834b165e36efc2378ff63a1f80df0a9efd18448d366bea98a"
+      "computedHash": "98523a8db5977c41a095834df8697123bb845ff6ddbb9500733b161f11441a37"
     },
     "setup-ts-deep-modules": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/in-progress/setup-ts-deep-modules/SKILL.md",
-      "computedHash": "61508216ede38d8cfa712879197a76f75f4896615dbf7abc3f62571f8f5923cc"
+      "computedHash": "8a3136caaea8fa439521917a624496769eba40cf8c59f62b4113a0dc916288a3"
     },
     "skill-writer": {
       "source": "pytorch/pytorch",
       "sourceType": "github",
-      "computedHash": "c220867183e2f6a32290b0c87d6dcc56ce507154e20ae7cb64ad91bee2d4677e"
+      "computedHash": ""
     },
     "sleek-design-mobile-apps": {
       "source": "sleekdotdesign/agent-skills",
       "sourceType": "github",
       "skillPath": "skills/design-mobile-apps/SKILL.md",
-      "computedHash": "40a4e8ce47d78cac424768ec2f45d7934ef9e007545729d8dab7be9b0e518b79"
+      "computedHash": ""
     },
     "social-media-engagement-agent": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/social-media-engagement-agent/SKILL.md",
-      "computedHash": "a4dec8314d6fa072b3c848e514376c39aa03e5db283696422c7eeba73559a253"
+      "computedHash": "29795858e8404937c2e248852ae1388df24ab5201589d71b10ae7c0447b89dd7"
     },
     "solid-principles": {
       "source": "claude-dev-suite/claude-dev-suite",
       "sourceType": "github",
-      "computedHash": "4041ed0cd97b6df405d2f4f19b88f18c7e456897f3bc483171a908423976192b"
+      "computedHash": ""
     },
     "streak": {
       "source": "membranedev/application-skills",
       "sourceType": "github",
       "skillPath": "skills/streak/SKILL.md",
-      "computedHash": "c0d4467f9ef7e2509c03748861e3fa06a76ae5e449a15f5e86e66869f46a5e5a"
+      "computedHash": ""
     },
     "subscription-lifecycle": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/subscription-lifecycle/SKILL.md",
-      "computedHash": "c37ae50bd23c541fddee4ed232d56c2aefcad267dd3a98a4f0b136078570d2ee"
+      "computedHash": "41d2101e48826284379111f89be10ac36ba7915fb368f618038b69954e9af16b"
     },
     "supabase-postgres-best-practices": {
       "source": "ecocee/skills",
       "sourceType": "github",
-      "computedHash": "2cd83130ba699f391d5251f2bb471db0cdbbe35efdcd2e053a6254e8075c5e72"
+      "computedHash": ""
     },
     "superdesign": {
       "source": "superdesigndev/superdesign-skill",
       "sourceType": "github",
       "skillPath": "skills/superdesign/SKILL.md",
-      "computedHash": "120b1ad1978d076ae636286e77496a95703120af93bacebab5e1d727d5386bdb"
+      "computedHash": "ba1650dea9215110f2c3c960478151c309d468b92d10f799a65b982e1ff3d096"
     },
     "svg-art": {
       "source": "miospotdevteam/claude-control",
       "sourceType": "github",
       "skillPath": "look-before-you-leap/skills/svg-art/SKILL.md",
-      "computedHash": "490af8dbe98af5873a4a79a365ff26e2c8caa734c9329e1e028b13740a384111"
+      "computedHash": "1ddac2fb9409883e515df2bff69bb19852768809893661e69f019828d0702252"
     },
     "tailwindcss": {
       "source": "claude-dev-suite/claude-dev-suite",
       "sourceType": "github",
-      "computedHash": "83e2b190cbce750233eddb30ce9b907d8157ed8fe1de7feba935c83a748a518b"
+      "computedHash": ""
     },
     "tanstack-query": {
       "source": "claude-dev-suite/claude-dev-suite",
       "sourceType": "github",
-      "computedHash": "e083fd203e79fc655ecda9af9439941bd89febe56663058d1bd5ce3ca76a684a"
+      "computedHash": ""
     },
     "tdd": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/tdd/SKILL.md",
-      "computedHash": "e753a5da75292bbe59d302d89566bc2c53d0e73944da2f0e944a7578883c07d0"
+      "computedHash": "c0d414480cb33db7b8d833f12aec402714f7a8b21b4e6b1d6598b3e7204bc033"
     },
     "teach": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/productivity/teach/SKILL.md",
-      "computedHash": "b8a69574c7a019bed84e84313dc8bf02e1d1bf925ba43057d433217c63863206"
+      "computedHash": "c6c33df5c521cef1b9410e4cf37af3c165f672654c45f6fa58d4563ae0d31e5d"
     },
     "to-questionnaire": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/productivity/to-questionnaire/SKILL.md",
-      "computedHash": "befbec7005695163741a57bc94810dc5048fb766baaa485d5160b1d7f86335c1"
+      "computedHash": "0bcb2b31a45a3d176daa07c16d6532ee7819b802de081090c3fa856702767b13"
     },
     "to-spec": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/to-spec/SKILL.md",
-      "computedHash": "3fa1a0695d4ea242fae9e569e4d22aa1788623197abb33bfadafae7315789bbf"
+      "computedHash": "eb934b5eda9523c7853a2741544bd4721ee1bea471f5a04f8397827f67bdbdda"
     },
     "to-tickets": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/to-tickets/SKILL.md",
-      "computedHash": "bf5e6ebcb4f1272de0c188d5b3901f265a03d1fa9935a21a7a56938e21e2e761"
+      "computedHash": "67fcce10b73648e720857e0035335523734755778f79ff0c66652e8a4046d887"
     },
     "triage": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/triage/SKILL.md",
-      "computedHash": "b954d74c219c805bf353d6642251a713c9b2e9cfdb11babfe588bcfe7dfd16d5"
+      "computedHash": "0deed480f2bfdea5a5c302d4670caaf761c79f70b41dccb7af45b46819fc9457"
     },
     "typescript": {
       "source": "claude-dev-suite/claude-dev-suite",
       "sourceType": "github",
-      "computedHash": "caae8430d4682c3a352a21909ff016c01b20d4b1ebc6fb4dd01b56ac89f322cb"
+      "computedHash": ""
     },
     "typescript-quality": {
       "source": "claude-dev-suite/claude-dev-suite",
       "sourceType": "github",
-      "computedHash": "aa977536fca9f0d429efd33db2c3a37326250d7960452ce6b155972bbb76bd3d"
+      "computedHash": ""
     },
     "ua-campaign": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/ua-campaign/SKILL.md",
-      "computedHash": "fd7e9079c30e86943060ab7da00d3ef36034b9c318820d28dd53b8424fc7b96d"
+      "computedHash": "20e7a7315141664a15076959b512a4040dcfda167e66e285a1eb44680a94d376"
     },
     "ui-ux-audit-mobile-android": {
       "source": "deichworx/smart-swap",
       "sourceType": "github",
-      "computedHash": "92cc938ff28c8a69080769bf94936007a2dfbe0b4cde99f34fe99fc2afad46f8"
+      "computedHash": ""
     },
     "ui-ux-pro-max": {
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
       "sourceType": "github",
       "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
-      "computedHash": "b0f78bc58cc5a3ac68afdf6f2de214e147b09a3f8686447cb3804a921fa198c2"
+      "computedHash": "a9670dfa5ebde55bcf48b2cf2c2c189445a4145f8cfdfea11238cd31df25557b"
     },
     "upgrading-expo": {
       "source": "expo/skills",
       "sourceType": "github",
       "skillPath": "plugins/expo/skills/upgrading-expo/SKILL.md",
-      "computedHash": "2c65483a035341da654b92b130fd5b45690b139b624613dc94c414bae1067f6c"
+      "computedHash": "70fe1bf94e48f4c3adfe32d0673dd16dc02b2e3531cc01494d7130bf830ab6f0"
     },
     "vercel-react-native-skills": {
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
       "skillPath": "skills/react-native-skills/SKILL.md",
-      "computedHash": "41d24eafa7c3d82e270439808f7cfbc4d51aeb2d14f2809a2267c16275784d06"
+      "computedHash": ""
     },
     "video-creative-director": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/video-creative-director/SKILL.md",
-      "computedHash": "75a5547f24c8aa89b129f4176bc6a4450229ee6547f971a8be68498905043395"
+      "computedHash": ""
     },
     "video-pattern-reverse-engineer": {
       "source": "lensetek/Digital-Marketing-Agent_Skills",
       "sourceType": "github",
       "skillPath": "skills/video-pattern-reverse-engineer/SKILL.md",
-      "computedHash": "f63701ef00d2c8041c8d16e23d1ecf7c28049119025956176365639e3461a3f6"
+      "computedHash": "bd55aca00f2a39ee576d27744d6a041dc4c1c4483a26a88591e4e767ff7e176b"
     },
     "visual-hierarchy": {
       "source": "claude-dev-suite/claude-dev-suite",
       "sourceType": "github",
-      "computedHash": "9d47ac9e7ca142b5fb730ef0095fb6d84b18efed03384b83942dcefb7e3624a9"
+      "computedHash": ""
     },
     "wait-what": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/productivity/wait-what/SKILL.md",
-      "computedHash": "71a9a1f1773d4b1ff70a9d496db63855ef83a7fe906c72b70cdebf4815a2c4c1"
+      "computedHash": "aefda6a18152544c7bf01fa0703e9e324e2a258edfaafc232932fa4e1a4a6415"
     },
     "wayfinder": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/wayfinder/SKILL.md",
-      "computedHash": "fa790eb4255b13d24d7e33ff4891ccd3d621558cc0ab87ae226777538ea16a8f"
+      "computedHash": "c08f90c742637b3104c044e4889929664f64534af34b06c94134afdd248b3b64"
     },
     "web-to-app-funnel": {
       "source": "eronred/aso-skills",
       "sourceType": "github",
       "skillPath": "skills/web-to-app-funnel/SKILL.md",
-      "computedHash": "2f6bc44b80332490a1f22289b699282c4e90b75a2e3ccb1f2151576edbe656b7"
+      "computedHash": "50a9d1b26e06421d253215821f76fd08135fe4c6f4a748fd06918ef5f92147db"
     },
     "wizard": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/wizard/SKILL.md",
-      "computedHash": "dee7f1a523994a1e063c69fe09c2f5b4da97a41ad68107722664e6e472cb2423"
+      "computedHash": "16a7ba9f22f573699cd1a6034ec52dfa776c2eddf68543342e77faabb071b8a1"
     },
     "writing-beats": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/in-progress/writing-beats/SKILL.md",
-      "computedHash": "220b163698de9c1e551b801795cc8ca38132b69018f82188875b3675226fc888"
+      "computedHash": "5af3ce4383f995c76a4780b3d3029af8e9c69aa1a44d57a6c8bc13a820836b8a"
     },
     "writing-for-agents": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
-      "computedHash": "95da47fc97af998e85b7d7e6d57b3ac76727c1e290cfe9ea09005aacb826959f"
+      "computedHash": "e79a2476b2417b228922453478d9505a6b9af19f3a412e560728ce62ed3555ca"
     },
     "writing-fragments": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/in-progress/writing-fragments/SKILL.md",
-      "computedHash": "cbd8c4ed24ebc292017831ef76bc8798719b3adcd18f7781a632a37844a1c369"
+      "computedHash": "00d286876c139f3f764e5021923f632c785dba1eb2fd7afdd9f44854a12772d2"
     },
     "writing-great-skills": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/productivity/writing-great-skills/SKILL.md",
-      "computedHash": "4deb21855fb4deeeb1b8217b041faff003fd0c915d24a22f636851c520bc9c5c"
+      "computedHash": "5cdefedb22f2d2a5a5ac1a068053700d9a7f36f232511f2ca288f47b60cf67d4"
     },
     "writing-shape": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/in-progress/writing-shape/SKILL.md",
-      "computedHash": "0d0ac1150c4d65f8370ad194fc097ee17855247f6e5943d05f075806980e7401"
+      "computedHash": "7e06f4ca8a96c83b5b9a540c0279e998ba449e74586c77d44f9b8183c1bd8ef8"
     }
   }
 }

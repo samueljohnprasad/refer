@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from "react";
-import { InteractionManager } from "react-native";
 import { createLogger } from "@/src/lib/logger";
 import { courseExerciseCategoryEngineRegistry } from "@/src/components/exercise/courseExerciseCategoryEngineRegistry";
 import { resolveCourseExerciseConfig } from "@/src/components/exercise/courseExerciseCategoryConfig";
@@ -352,9 +351,10 @@ export function NodeEngineRouter({
     try {
       await clearV1SessionDraft(nodeId);
       await onNodeComplete(nextResponses);
-      InteractionManager.runAfterInteractions(() => {
+      // ponytail: InteractionManager removed in modern RN; setTimeout yields execution cleanly
+      setTimeout(() => {
         dispatch(clearV1LearningSession({ nodeId }));
-      });
+      }, 0);
     } finally {
       setIsCompleting(false);
     }

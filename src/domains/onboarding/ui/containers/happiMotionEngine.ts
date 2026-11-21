@@ -83,8 +83,6 @@ export interface PropDetail {
   sprout: Matrix;
 }
 
-const NO_SCENE: HappiScene = {};
-
 function propSway(kind: PropKind | undefined, it: number, t: number): number {
   'worklet';
   switch (kind) {
@@ -112,9 +110,10 @@ function placeProp(paw: readonly [number, number], world: number, grow: number, 
 }
 
 export function channelsToRig(
-  keys: Keys, shots: Shots, t: number, idleTime: number, on: 0 | 1, hold = 0, scene: HappiScene = NO_SCENE,
+  keys: Keys, shots: Shots, t: number, idleTime: number, on: 0 | 1, hold = 0, scene?: HappiScene,
 ): RigMatrices {
   'worklet';
+  const sc = scene ?? {};
   const v = {} as PoseChannels;
   for (const c of CHANNELS) v[c] = flow(t, keys[c]);
   const lag = (c: Channel): number => flow(Math.max(0, t - 90), keys[c]) - v[c];
@@ -175,8 +174,8 @@ export function channelsToRig(
     mouthOpenOpacity: v.mouth > .03 ? 1 : 0,
     mouthOpenMatrix: matrix(0, 0, 0, PIVOT.mouth[0], PIVOT.mouth[1], 1, Math.max(.01, v.mouth)),
     stage: matrix(0, v.stage),
-    propL: placeProp(PIVOT.pawL, lean + aL + eL, grow, scene.propL, it, t),
-    propR: placeProp(PIVOT.pawR, lean - aR - eR, grow, scene.propR, it, t),
+    propL: placeProp(PIVOT.pawL, lean + aL + eL, grow, sc.propL, it, t),
+    propR: placeProp(PIVOT.pawR, lean - aR - eR, grow, sc.propR, it, t),
     detail: {
       bob: matrix(1.2 * wave(it, 2600), (-2 * (wave(it, 1900) + 1)) / 2),
       glow: matrix(0, 0, 0, 0, 25, 1 + on * .04 * wave(it, 3200), 1 + on * .04 * wave(it, 3200)),

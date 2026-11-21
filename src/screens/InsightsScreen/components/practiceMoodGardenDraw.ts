@@ -56,14 +56,15 @@ export const drawGarden = (
   days: DayDatum[],
   maxV: number,
   font: SkFont | null,
+  numFont: SkFont | null,
   reduced: boolean,
 ) => {
   "worklet";
   // Windowsill shelf
   cv.drawLine(
-    g.x0 - 20,
+    g.x0 - 18,
     g.base,
-    g.x0 + g.step * 6 + 20,
+    g.x0 + g.step * 6 + 18,
     g.base,
     paint("#E7DED0", 1, 8),
   );
@@ -78,39 +79,39 @@ export const drawGarden = (
       today: false,
     };
     const x = g.x0 + g.step * i;
-    const h = d.hasVal ? (d.val / maxV) * g.hmax : d.practiced ? 0.3 * g.hmax : 0;
+    const h = d.hasVal ? (d.val / maxV) * g.hmax : d.practiced ? 0.35 * g.hmax : 0;
     const sel = o.scrub >= 0 ? clamp01(1 - Math.abs(o.scrub - i)) : 0;
     const lift = sel * 6;
-    const potH = 20;
+    const potH = 23;
     const sway = reduced
       ? 0
       : Math.sin((o.t * 2 * Math.PI * (i % 2 ? 1 : 2)) / LOOP + i * 1.3) * 6;
-    const topY = g.base - Math.max(12, h) - lift;
+    const topY = g.base - Math.max(16, h) - lift;
     const startY = g.base - potH - lift;
     const potBase = g.base - lift;
 
-    // Draw pot on windowsill
+    // Draw pot on windowsill (wider to utilize gaps)
     if (d.ahead && !d.hasVal) {
       // Outline pot for upcoming days
       const pot = Skia.PathBuilder.Make();
-      pot.moveTo(x - 13, startY);
-      pot.lineTo(x + 13, startY);
-      pot.lineTo(x + 10, potBase);
-      pot.lineTo(x - 10, potBase);
+      pot.moveTo(x - 16, startY);
+      pot.lineTo(x + 16, startY);
+      pot.lineTo(x + 12, potBase);
+      pot.lineTo(x - 12, potBase);
       pot.close();
       cv.drawPath(pot.detach(), paint("#A9BFA0", 0.6, 1.5));
     } else {
       // Solid terracotta pot with rim
       const pot = Skia.PathBuilder.Make();
-      pot.moveTo(x - 13, startY);
-      pot.lineTo(x + 13, startY);
-      pot.lineTo(x + 10, potBase);
-      pot.lineTo(x - 10, potBase);
+      pot.moveTo(x - 16, startY);
+      pot.lineTo(x + 16, startY);
+      pot.lineTo(x + 12, potBase);
+      pot.lineTo(x - 12, potBase);
       pot.close();
       cv.drawPath(pot.detach(), paint("#D9825B"));
       cv.drawRRect(
         Skia.RRectXY(
-          Skia.XYWHRect(x - 15, startY - 2, 30, 6),
+          Skia.XYWHRect(x - 18, startY - 2.5, 36, 6.5),
           2.5,
           2.5,
         ),
@@ -119,10 +120,10 @@ export const drawGarden = (
     }
 
     if (h > 4 || d.practiced) {
-      // Curved plant stem
+      // Curved plant stem (taller, lush)
       const stem = Skia.PathBuilder.Make();
       stem.moveTo(x, startY);
-      const bend = i % 2 ? 8 : -8;
+      const bend = i % 2 ? 9 : -9;
       stem.cubicTo(
         x + bend,
         startY - (startY - topY) * 0.35,
@@ -131,11 +132,11 @@ export const drawGarden = (
         x + sway,
         topY + 2,
       );
-      cv.drawPath(stem.detach(), paint("#5DAE5B", 1, 4.5));
+      cv.drawPath(stem.detach(), paint("#5DAE5B", 1, 5));
 
-      // Leaves
+      // Leaves (bigger, fuller)
       for (let k = 0; k < 2; k++) {
-        const factor = 0.35 + k * 0.25;
+        const factor = 0.35 + k * 0.28;
         const ly = startY - (startY - topY) * factor;
         const lx = x + sway * factor;
         const dir = k % 2 ? 1 : -1;
@@ -143,13 +144,13 @@ export const drawGarden = (
         cv.translate(lx, ly);
         cv.rotate(dir * -35 - sway, 0, 0);
         cv.drawOval(
-          Skia.XYWHRect(dir > 0 ? 0 : -14, -4, 14, 8),
+          Skia.XYWHRect(dir > 0 ? 0 : -17, -5, 17, 9),
           paint("#6CC46A"),
         );
         cv.restore();
       }
 
-      // Flower petals & center
+      // Flower petals & center (larger bloom)
       const fx = x + sway;
       const fy = topY + 2;
       if (d.hasVal || d.practiced) {
@@ -157,13 +158,26 @@ export const drawGarden = (
           const a =
             (k / 6) * Math.PI * 2 + o.t * (Math.PI / LOOP) * (reduced ? 0 : 1);
           cv.drawCircle(
-            fx + Math.cos(a) * 7.5,
-            fy - 5 + Math.sin(a) * 7.5,
-            5.5,
+            fx + Math.cos(a) * 9.2,
+            fy - 5 + Math.sin(a) * 9.2,
+            6.8,
             paint(COLORS[i]),
           );
         }
-        cv.drawCircle(fx, fy - 5, 4, paint("#FFE07A"));
+        cv.drawCircle(fx, fy - 5, 4.8, paint("#FFE07A"));
+      }
+
+      // Count numeral above flower
+      if (numFont && d.hasVal) {
+        const valStr = String(d.val);
+        const vw = numFont.measureText(valStr).width;
+        cv.drawText(
+          valStr,
+          x + sway - vw / 2,
+          topY - 24,
+          paint("#142414", sel > 0.5 || d.today ? 1 : 0.88),
+          numFont,
+        );
       }
     }
 
@@ -174,7 +188,7 @@ export const drawGarden = (
       cv.drawText(
         lab,
         x - w / 2,
-        g.base + 20,
+        g.base + 21,
         paint(sel > 0.5 || d.today ? "#142414" : "#767676"),
         font,
       );
