@@ -1,0 +1,105 @@
+# Today list stories. Table order is the recommended build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Home shows my plan for today"
+description = "Home's Today list shows the person's own tasks from the server, seeded at hatch, with each row done when the day's completions reach its times a day, and an empty state with an add button. The task table, the seed call and the done-on-read rule land here."
+verify = "On a preview build a hatched person sees the three seeded rows on Home; doing the matching exercise ticks exactly one row; two completions of one kind tick two rows and a third completion ticks none; a row with times a day of 3 reads \"2 of 3 today\" until the third; deleting every task shows the empty text and the add button; tapping a row opens its screen; VoiceOver names each row's done and progress state."
+covers = ["R1", "R2", "R6", "R8"]
+after = []
+hitl = true
+risk = "medium"
+unknown = "Doneness needs completions with a server day key (epic-companion-backend story 1) and the fixed rows from epic-companion-client story 4 come first. Do those land before this starts, and does this list replace story 4's rows?"
+references = [
+  "architecture — _bmad-output/initiative-happy-product-direction/architecture-happi-growth-and-economy/architecture-happi-growth-and-economy.md (AD-C18)",
+  "prd — _bmad-output/initiative-happy-product-direction/prd-happi-studio-wardrobe-and-home/prd-happi-studio-wardrobe-and-home.md, FR-41",
+  "hatch — _bmad-output/initiative-happy-product-direction/spec-hatch-onboarding/screens.md, H10",
+  "design — .agents/home.html",
+]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Add a task from a kind or a habit"
+description = "The add sheet lists the practice kinds and habit presets from a seeded catalog, one tap adds a task with defaults, and the editor changes its name, icon, repeat, times a day and kind."
+verify = "On a preview build the add sheet lists check in, journal, catch a thought, calm, exercise, lesson and the habit presets from the catalog; tapping Drink water adds it with 3 times a day; Make your own saves a named habit; the editor changes repeat to once, daily, weekdays or chosen weekdays and times a day from 1 to 5; every sheet works with VoiceOver and Reduce Motion; adding a task changes no balance."
+covers = ["R3", "R5", "R8", "R9"]
+after = [1]
+hitl = false
+risk = "medium"
+references = [
+  "architecture — _bmad-output/initiative-happy-product-direction/architecture-happi-growth-and-economy/architecture-happi-growth-and-economy.md (AD-C15, AD-C18)",
+  "design — .agents/home.html",
+  "app/tabs/screens/habits-modal/(add)/add.tsx",
+]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Pin a specific exercise, lesson or habit"
+description = "Exercise, Lesson and Habit in the add sheet lead to a picker that pins one choice to the task, with Any exercise and Next lesson as the defaults. A pinned task ticks only on its own completion and opens its target when tapped."
+verify = "On a preview build Exercise offers Any exercise, recent, categories and search over the 15 exercises, and pinning Box breathing makes that row tick only for Box breathing; Lesson offers Next lesson and a choice from the person's courses; Habit lists the person's own habits and the presets; an unpinned exercise row ticks for any exercise; tapping a pinned row opens that exercise, lesson or habit; the picker works with VoiceOver."
+covers = ["R4", "R8"]
+after = [2]
+hitl = true
+risk = "medium"
+unknown = "The picker's screens come from a ux-epic Sally has not written yet; the sketch in the epic's Notes stands in until it exists."
+references = [
+  "architecture — _bmad-output/initiative-happy-product-direction/architecture-happi-growth-and-economy/architecture-happi-growth-and-economy.md (AD-C18 link_ref)",
+  "src/data/exerciseRegistry.ts",
+  "src/data/exerciseCategoryMap.ts",
+  "src/domains/journey",
+  "app/tabs/screens/habits-modal",
+]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Skip, pause, reorder and delete without losing anything"
+description = "A row's menu skips today, pauses or deletes the task, and the edit list reorders tasks with buttons. None of it changes what was earned, and nothing shows as missed."
+verify = "On a preview build skipping a task hides its pay and shows \"Skipped today\" with no warning; pausing removes it from today until resumed; deleting needs a second tap and removes it; the up and down buttons reorder without dragging; the Bamboo balance and ledger are identical before and after each action; the copy says changing a task never takes back anything earned."
+covers = ["R5", "R8"]
+after = [2]
+hitl = false
+risk = "medium"
+references = [
+  "architecture — _bmad-output/initiative-happy-product-direction/architecture-happi-growth-and-economy/architecture-happi-growth-and-economy.md (AD-C12, AD-C18)",
+  "design — .agents/home.html",
+]
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "My plan survives offline and a second device"
+description = "Task edits made offline queue as unsynced operations, show as unsynced and merge per field when the connection returns. An edit on one device shows on another."
+verify = "On two preview devices an edit to a task's title on one shows on the other; two edits to different fields of one task made offline on both devices keep both when they sync; an offline edit shows as unsynced until it lands; a task deleted on one device is gone on the other."
+covers = ["R6"]
+after = [4]
+hitl = false
+risk = "medium"
+references = [
+  "architecture — _bmad-output/initiative-happy-product-direction/architecture-happi-growth-and-economy/architecture-happi-growth-and-economy.md (AD-C18)",
+]
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "A task reminds me at its time"
+description = "A task with a reminder notifies at that time through the shared scheduler, respects the reminder opt-in, and is cancelled when the task is paused or deleted."
+verify = "With reminders on, a task set to 09:00 leaves one pending notification at 09:00 that does not say Happi is waiting; pausing or deleting the task cancels it; with reminders off none is scheduled; the scheduler is the one place task notifications are scheduled from."
+covers = ["R7"]
+after = [2]
+hitl = false
+risk = "medium"
+unknown = "The shared notification scheduler is built in epic-companion-client story 6. Does this story wait for it?"
+references = [
+  "architecture — _bmad-output/initiative-happy-product-direction/architecture-happi-growth-and-economy/architecture-happi-growth-and-economy.md (AD-C14, AD-C18)",
+  "src/components/lib/notification-reminders.ts",
+]
+refine = true

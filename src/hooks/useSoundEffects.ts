@@ -46,6 +46,7 @@ export type JourneySoundKey =
   | "exerciseComplete"
   | "timerDone"
   | "celebrationChime"
+  | "collect"
   | "pageTurn";
 
 /**
@@ -68,6 +69,7 @@ const SOUND_SOURCES: Record<JourneySoundKey, number | null> = {
   exerciseComplete: null,
   timerDone: null,
   celebrationChime: require("../../assets/sounds/celebration-chime.wav"),
+  collect: require("../../assets/sounds/collect.wav"),
   pageTurn: require("../../assets/sounds/page-turn.wav"),
 };
 

@@ -38,7 +38,7 @@ import { router as expoRouter } from "expo-router";
 import { Alert, AppState, type AppStateStatus, StyleSheet, View, useColorScheme } from "react-native";
 import { initI18n, i18n, refreshDeviceLanguage } from "@/src/lib/i18n";
 import { StatusBar } from "expo-status-bar";
-import { Presets } from "react-native-pulsar";
+import { Presets } from "@/lib/haptics/pulsar";
 import * as Notifications from "expo-notifications";
 import { HapticManager } from "@/lib/haptics/HapticManager";
 import { APP_FONT_SOURCES } from "@/src/theme/typography";

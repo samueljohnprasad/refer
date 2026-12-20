@@ -5,9 +5,9 @@ import { useTranslation } from "react-i18next";
 import { Text } from "@/src/components/ui/Text";
 import { Button } from "@/src/components/ui/Button";
 import { HelpRowWithSheet } from "@/src/domains/home/ui/containers/HelpRowWithSheet";
-import { HappiStage } from "@/src/domains/onboarding/ui/presentation/components/HappiStage";
-import { useHappiGuideMotion } from "@/src/domains/onboarding/ui/containers/useHappiGuideMotion";
-import { ActingPose } from "@/src/domains/onboarding/ui/containers/happiPoses";
+import { HappiStage } from "@/src/components/ui/happy-scene/HappiStage";
+import { useHappiGuideMotion } from "@/src/components/ui/happy-scene/useHappiGuideMotion";
+import { ActingPose } from "@/src/components/ui/happy-scene/happiPoses";
 
 const GOAL = 3;
 const POT_X = [50, 140, 230];

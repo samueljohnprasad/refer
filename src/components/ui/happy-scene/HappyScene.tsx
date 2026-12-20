@@ -100,7 +100,8 @@ export function HappyScene({ live = true }: { live?: boolean }): React.JSX.Eleme
           earLProps={earLProps}
           earRProps={earRProps}
           faceProps={faceProps}
-          eyesProps={eyesProps}
+          eyesLProps={eyesProps}
+          eyesRProps={eyesProps}
           pupilsProps={pupilsProps}
         />
       </G>

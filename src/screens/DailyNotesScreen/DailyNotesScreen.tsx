@@ -9,7 +9,7 @@ import {
   type ReactElement,
 } from "react";
 import { ScrollView, View, Pressable } from "react-native";
-import { Stack, useFocusEffect } from "expo-router";
+import { router, Stack, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { Text } from "@/src/components/ui/Text";
 import {
   startOfWeek,
@@ -62,6 +62,14 @@ function DailyNotesScreenComponent(): ReactElement {
 
   // Tab filter state
   const [tabFilter, setTabFilter] = useState<TabFilter>("journal");
+
+  // ?tab=habits (Home's "Manage habits") opens the Habits segment; cleared so the next identical push fires again
+  const { tab } = useLocalSearchParams<{ tab?: string }>();
+  useEffect(() => {
+    if (tab !== "habits") return;
+    setTabFilter("habits");
+    router.setParams({ tab: undefined });
+  }, [tab]);
 
   // Fetch journal entries to get the count
   const { data: insightsResponse } = useMentalHealthData(selectedDate);

@@ -6,7 +6,7 @@ import { BaIntroStep } from "./baIntroStep";
 import { BaPickStep } from "./baPickStep";
 import { BaNowStep, BaPlanStep, BaSizeStep } from "./baPlanSteps";
 
-const INITIAL: BehavioralActivationResponse = {
+export const BEHAVIORAL_ACTIVATION_INITIAL: BehavioralActivationResponse = {
   mood: 4,
   activities: [],
   sizes: {},
@@ -32,7 +32,7 @@ export const behavioralActivationConfig: ExerciseConfig<BehavioralActivationResp
   xp: 10,
   backgroundColor: "#fff",
   schemaVersion: 1,
-  initialResponse: INITIAL,
+  initialResponse: BEHAVIORAL_ACTIVATION_INITIAL,
   steps: [
     { id: "intro", component: BaIntroStep, label: "Welcome", nextLabel: "Begin", validate: () => true, excludeFromProgress: true },
     { id: "mood", component: BaMoodBeforeStep, label: "Mood before", validate: () => true },

@@ -213,6 +213,8 @@
   <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden></section>
 </div>
 
+<script src="happi-closet.js"></script>
+
 <script src="happi.js"></script>
 <script src="exercise-art.js"></script>
 <script src="words.js"></script>
@@ -311,7 +313,7 @@ const SKY = (f, cls = '') => `<svg class="sky ${cls}" viewBox="0 0 200 130" aria
 // ---- crisis path (ONB phrase list; the sheet never blocks Continue and never discards text) ----
 let from = null;
 function openHelp(el = document.activeElement) {
-  crisis = true;
+  crisis = true; window.Closet && Closet.skip(); // help is open: Happi is home at once
   document.querySelectorAll('#main .happi').forEach(h => h.remove());
   document.querySelectorAll('#main .ask').forEach(a => a.classList.add('solo'));
   from = el;
@@ -499,7 +501,7 @@ function show() {
   if (!$('#main').contains(document.activeElement)) { const h = $('#main h1'); h.tabIndex = -1; h.focus({preventScroll:true}); }
 }
 $('#next').onclick = () => {
-  if (idx === steps.length - 1) { buzz(); toast('Saved. It’s yours.'); restart(); return; }
+  if (idx === steps.length - 1) { buzz(); toast('Saved. It’s yours.'); window.Closet && (crisis ? Closet.earn('practice') : Closet.reward('practice')); restart(); return; }
   const k = steps[idx].key; if (k && crisisCheck(R[k], $('#next'))) return;
   if (!steps[idx].valid()) return; idx++; show();
 };

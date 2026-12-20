@@ -81,6 +81,18 @@
   --color-happy-cloud-lo: #e4eee0;
   --color-happy-cloud-hi: #a9bfa0;
   --color-happy-danger: #B3402E;
+  --color-happy-danger-ink: #B3402E; /* danger as text on a swapping surface; lighter in dark appearance */
+
+  /* Home (home.html :root + page styles): Energy, Trail and Quests accents */
+  --color-energy: #f5b942;
+  --color-energy-2: #f2a33a;
+  --color-energy-tint: #fff4d8;
+  --color-energy-ink: #8a5a00;
+  --color-ink-rim: #29452a;
+  --color-leaf: #8fbf7a;
+  --color-trail-now: #f2a33a;
+  --color-trail-now-ring: #fde4ad;
+  --color-quest-dot: #e8553e;
 
   /* Surfaces & Inks */
   --color-brand-canvas: #ffffff;
@@ -152,6 +164,10 @@
 
 @utility font-nunito-bold {
   font-family: "NunitoBold";
+}
+
+@utility font-nunito-extrabold {
+  font-family: "NunitoExtraBold";
 }
 
 @utility font-nunito-semibold {
@@ -374,6 +390,7 @@
     --color-happy-label: #f0f5f0;
     --color-happy-label-2: #a0b0a0;
     --color-happy-label-3: #5a6a5a;
+    --color-happy-danger-ink: #E0705C; /* 5.65:1 on happy-bg, 4.78:1 on happy-surface */
     --color-brand-canvas: #0f1a0f;
     --color-brand-surface: #1a2a1a;
     --color-brand-surface-soft: #142414;

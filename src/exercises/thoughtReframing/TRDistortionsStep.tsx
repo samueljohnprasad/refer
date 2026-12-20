@@ -12,7 +12,7 @@ import { StepShell, StepTitle } from "./customStepShared";
 const MAX_DISTORTIONS = 2;
 const COLLAPSED = 4;
 
-export function TRDistortionsStep({ response, onUpdate, onNext, readOnly, setPrimaryOverride }: StepProps<ThoughtReframingResponse>) {
+export function TRDistortionsStep({ response, onUpdate, onNext, readOnly, setPrimaryOverride, flash }: StepProps<ThoughtReframingResponse> & { flash?: (message: string) => void }) {
   const [showAll, setShowAll] = useState(false);
   const picked = response.selectedDistortions;
   const atLimit = picked.length >= MAX_DISTORTIONS;
@@ -40,12 +40,12 @@ export function TRDistortionsStep({ response, onUpdate, onNext, readOnly, setPri
       {list.map((d) => {
         const on = picked.includes(d.key as CognitiveDistortionKey);
         return (
-          <DistortionCard key={d.key} distortion={d} isSelected={on} onToggle={() => !readOnly && toggle(d.key as CognitiveDistortionKey)} disabled={atLimit && !on} locked={readOnly} />
+          <DistortionCard key={d.key} distortion={d} isSelected={on} onToggle={() => !readOnly && toggle(d.key as CognitiveDistortionKey)} disabled={atLimit && !on} onBlocked={() => flash?.(`Up to ${MAX_DISTORTIONS}. Tap one to swap it out.`)} locked={readOnly} />
         );
       })}
       {(showAll || hidden > 0) && (
         <Pressable onPress={() => setShowAll((v) => !v)} accessibilityRole="button" className="min-h-11 w-full items-center justify-center">
-          <Text className="text-t-sub font-extrabold text-happy-accent">{showAll ? "Show fewer" : `Show ${hidden} more patterns`}</Text>
+          <Text className="text-t-sub font-nunito-extrabold leading-[21.75px] text-happy-accent">{showAll ? "Show fewer" : `Show ${hidden} more patterns`}</Text>
         </Pressable>
       )}
     </StepShell>

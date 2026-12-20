@@ -5,3 +5,4 @@ export * from './domain/goals';
 export * from './domain/traps';
 export * from './domain/scoring';
 export * from './ui';
+export * from './hatch';

@@ -1,7 +1,7 @@
 // ponytail: which Happi pose (and prop) each exercise uses, from .agents/happi.js's pose `use:` list.
 // Provided once by the flow screen so every step's Happi header picks it up without prop drilling.
 import { createContext, useContext } from "react";
-import { ActingPose } from "@/src/domains/onboarding/ui/containers/happiPoses";
+import { ActingPose } from "@/src/components/ui/happy-scene/happiPoses";
 import type { ExerciseType } from "@/src/types/exerciseFlow";
 
 const EXERCISE_POSE: Partial<Record<ExerciseType, ActingPose>> = {

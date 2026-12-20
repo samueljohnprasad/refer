@@ -3,37 +3,32 @@ import { words } from './words';
 import { withoutStarter } from './text';
 import type { ThoughtCatcherDraft } from './types';
 
-export type StepId = 'intro' | 'thought' | 'trap' | 'stepUp' | 'balanced' | 'rate2' | 'summary';
+export type StepId = 'intro' | 'situation' | 'thought' | 'intensity' | 'checkpoint' | 'isTrue' | 'balanced' | 'rate2' | 'summary';
 
-export const STEP_ORDER: readonly StepId[] = ['intro', 'thought', 'trap', 'stepUp', 'balanced', 'rate2', 'summary'];
-const STAGES: readonly (readonly StepId[])[] = [['thought'], ['trap'], ['balanced', 'rate2']];
+export const STEP_ORDER: readonly StepId[] = ['intro', 'situation', 'thought', 'intensity', 'checkpoint', 'isTrue', 'balanced', 'rate2', 'summary'];
+// the header's three segments, as the HTML draws them; intro and summary sit outside them
+const STAGES: readonly (readonly StepId[])[] = [['situation'], ['thought', 'intensity', 'checkpoint'], ['isTrue', 'balanced', 'rate2']];
 
-export const STAGE_NAMES = ['Thought', 'Trap', 'Fairer thought'] as const;
+export const STAGE_NAMES = ['Moment', 'Thought', 'Check'] as const;
 
-export type StepUpChoice = 'write' | 'stop' | null;
+export const nextStep = (step: StepId): StepId => STEP_ORDER[STEP_ORDER.indexOf(step) + 1];
 
-/** The step-up row is offered once; "None of these" and a decline both end at the summary. */
-export function nextStep(step: StepId, trap: ThoughtCatcherDraft['trap'], choice: StepUpChoice): StepId {
-  if (step === 'trap') return trap === 'none' || choice === 'stop' ? 'summary' : choice === 'write' ? 'balanced' : 'stepUp';
-  return STEP_ORDER[STEP_ORDER.indexOf(step) + 1];
-}
-
-/** The step-up row is not shown again: Back from the fair step lands on the trap; from the summary it returns to the trap (or nowhere once checked). */
+/** Back is one step, except from a caught-only summary, which returns to the checkpoint rather than into the checker. */
 export function prevStep(step: StepId, checked: boolean): StepId | null {
-  if (step === 'summary') return checked ? null : 'trap';
-  if (step === 'balanced') return 'trap';
+  if (step === 'summary' && !checked) return 'checkpoint';
   return STEP_ORDER[STEP_ORDER.indexOf(step) - 1] ?? null;
 }
 
-export type WritingKey = 'thought' | 'balanced';
+export type WritingKey = 'situation' | 'thought' | 'balanced';
 
 export const WRITING_RULES: Record<WritingKey, { need: number; hint: string; exempt: boolean }> = {
+  situation: { need: 2, hint: 'A few words is enough to start.', exempt: true },
   thought: { need: 1, hint: 'A few words is enough.', exempt: true },
   balanced: { need: 2, hint: 'A short sentence is enough.', exempt: false },
 };
 
 export function isWritingStep(step: StepId): step is WritingKey {
-  return step === 'thought' || step === 'balanced';
+  return step === 'situation' || step === 'thought' || step === 'balanced';
 }
 
 export function writingIsValid(key: WritingKey, text: string): boolean {
@@ -42,7 +37,6 @@ export function writingIsValid(key: WritingKey, text: string): boolean {
 }
 
 export function canContinue(step: StepId, draft: ThoughtCatcherDraft): boolean {
-  if (step === 'trap') return draft.trap !== null;
   return isWritingStep(step) ? writingIsValid(step, draft[step]) : true;
 }
 
@@ -55,7 +49,6 @@ export function stageIndexOf(step: StepId): number {
 /** Fill (0-100) of each stage segment. */
 export function stageProgress(step: StepId, checked = false): number[] {
   if (step === 'intro') return [0, 0, 0];
-  if (step === 'stepUp') return [100, 100, 0];
   if (step === 'summary') return [100, 100, checked ? 100 : 0];
   const current = STAGES.findIndex((s) => s.includes(step));
   return STAGES.map((steps, g) => {
@@ -65,8 +58,10 @@ export function stageProgress(step: StepId, checked = false): number[] {
   });
 }
 
-export function nextLabel(step: StepId): string {
+export function nextLabel(step: StepId, isTrue: ThoughtCatcherDraft['isTrue']): string {
   if (step === 'intro') return 'Begin';
-  if (step === 'summary') return 'Done';
+  if (step === 'checkpoint') return 'Check it';
+  if (step === 'isTrue') return isTrue ? 'Continue' : 'Skip';
+  if (step === 'summary') return 'Save and finish';
   return 'Continue';
 }

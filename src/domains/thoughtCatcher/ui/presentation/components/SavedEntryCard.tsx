@@ -6,6 +6,7 @@ import Svg, { Circle } from 'react-native-svg';
 import { Feather } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { WORD } from '../../../domain/scoring';
+import type { Tone } from '@/src/domains/exercises/data/prefs';
 
 export type SavedVariant = 'standard' | 'caught' | 'hard';
 
@@ -21,6 +22,7 @@ export interface SavedEntryCardProps {
   counts?: { lifetime: number; thisWeek: number };
   /** AD-26: queued entries show the unsynced line and no counts */
   sync?: 'synced' | 'queued';
+  tone: Tone;
 }
 
 const WEEK_GOAL = 3;
@@ -36,7 +38,7 @@ function Ring({ value }: { value: number }): React.JSX.Element {
   );
 }
 
-export function SavedEntryCard({ variant, thought, fairer, before, after, trapName, counts, sync = 'synced' }: SavedEntryCardProps): React.JSX.Element {
+export function SavedEntryCard({ variant, thought, fairer, before, after, trapName, counts, sync = 'synced', tone }: SavedEntryCardProps): React.JSX.Element {
   const { t } = useTranslation('exercises');
   const row = 'mt-3 border-t border-happy-sep pt-3';
   return (
@@ -71,7 +73,7 @@ export function SavedEntryCard({ variant, thought, fairer, before, after, trapNa
       {variant === 'standard' && !!trapName && <Text className="mt-2 text-t-foot text-happy-label-2">{trapName}</Text>}
       {sync === 'queued' && (
         <View className={row}>
-          <Text className="text-t-foot text-happy-label-2">{t('thoughtCatcher.saved.unsynced')}</Text>
+          <Text className="text-t-foot text-happy-label-2">{t('thoughtCatcher.saved.unsynced', { context: tone })}</Text>
         </View>
       )}
       {sync === 'synced' && counts && (

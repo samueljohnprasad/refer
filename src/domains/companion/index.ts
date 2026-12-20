@@ -1,0 +1,22 @@
+// The Companion domain's one public entry (AD-C1): nothing outside imports a deeper path.
+export { DenHero, type DenHeroProps } from './ui/DenHero';
+export { useCompanionSnapshot, type CompanionState } from './data/useCompanionSnapshot';
+export { initCompanion } from './data/initCompanion';
+export { useTimeSlot } from './ui/useTimeSlot';
+export type { TimeSlot } from './domain/timeSlot';
+export { REGION_NAME, type Region } from './data/catalog';
+export { REGIONS } from './data/regions';
+export { BambooIcon } from './ui/BambooChip';
+export { BambooEntry } from './ui/BambooEntry';
+export { heroHeight } from './ui/denLayout';
+export { TrailScene, type TrailSceneProps } from './ui/TrailScene';
+export { useTrailWalk, WALK_MS } from './ui/useTrailWalk';
+export { WardrobeScreen } from './ui/WardrobeScreen';
+export { useAdventureActions, type AdventureActions } from './data/useAdventureActions';
+export { EnergyAdventureCard, type EnergyAdventureCardProps } from './ui/EnergyAdventureCard';
+export { RewardChipHost } from './ui/RewardChipHost';
+export { WorldScene, type WorldSceneProps } from './ui/WorldScene';
+export { ReturnStoryOverlay, type ReturnStoryOverlayProps } from './ui/ReturnStoryOverlay';
+export { TrailMap } from './ui/TrailMap';
+export { RUNG, type EarnKind, type Phase } from './data/adventureJobs';
+export { SNAPSHOT_KEY } from './data/useCompanionSnapshot';

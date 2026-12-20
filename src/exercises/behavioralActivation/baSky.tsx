@@ -1,6 +1,7 @@
 // ponytail: the feeling as weather (.agents/behavioral-activation.html's SKY): `heat` 0..1 shrinks the sun,
 // darkens and grows the cloud, adds a brow, a frown and rain. Pure presentation; rain falls (FallingRain).
-import React from "react";
+import React, { useState } from "react";
+import { View } from "react-native";
 import Svg, { Circle, G, Line, Path, Rect } from "react-native-svg";
 import Animated, { Easing, useAnimatedProps, useReducedMotion, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
 import { FallingRain } from "@/src/components/exercise/FallingRain";
@@ -59,5 +60,19 @@ export function BaSky({ heat, width = 200 }: { heat: number; width?: number }): 
       <FallingRain opacity={Math.max(0, (f - 0.55) * 2.2)} color="#44633f" />
       </AnimatedG>
     </Svg>
+  );
+}
+
+/** `.mid`: the sky takes whatever room the page leaves (min 140) and scales down to fit it, never past `max-width: 240`. */
+export function BaSkyFit({ heat, label }: { heat: number; label?: string }): React.JSX.Element {
+  const [h, setH] = useState(0);
+  return (
+    <View
+      className="min-h-35 flex-1 items-center justify-center overflow-hidden"
+      accessibilityLabel={label}
+      onLayout={(e) => setH(e.nativeEvent.layout.height)}
+    >
+      {h > 0 && <BaSky heat={heat} width={Math.min(240, (h * 200) / 130)} />}
+    </View>
   );
 }

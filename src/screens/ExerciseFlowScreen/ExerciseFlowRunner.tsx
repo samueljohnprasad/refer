@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { useExerciseCopy } from "@/src/hooks/useExerciseCopy";
 import { useExerciseFlow } from "@/src/hooks/useExerciseFlow";
 import { useExerciseMutation } from "@/src/hooks/useExerciseMutation";
+import { toPracticeContext } from "@/src/domains/practice/model/practiceContext";
 import { useExerciseAI } from "@/src/hooks/useExerciseAI";
 import type {
   ExerciseConfig,
@@ -54,7 +55,11 @@ export const ExerciseFlowRunner: React.FC<ResolvedExerciseFlowScreenProps> = ({
   const isConfirmedExitRef = useRef(false);
   const [isConfirmedExit, setIsConfirmedExit] = React.useState(false);
   // ─── Flow state ───────────────────────────────────────────────────
-  const flow = useExerciseFlow(config as ExerciseConfig<any>, existingEntry, readOnly);
+  const practice = useMemo(
+    () => toPracticeContext({ practiceSessionId, pathId, pathVersion, practiceSource, practiceId }),
+    [practiceSessionId, pathId, pathVersion, practiceSource, practiceId],
+  );
+  const flow = useExerciseFlow(config as ExerciseConfig<any>, existingEntry, readOnly, practice);
 
   const [primaryOverrideState, setPrimaryOverrideState] = React.useState<{
     stepIndex: number;
@@ -127,11 +132,6 @@ export const ExerciseFlowRunner: React.FC<ResolvedExerciseFlowScreenProps> = ({
       exerciseStartedAtRef,
       setCelebration,
       exitScreen,
-      practiceSessionId,
-      pathId,
-      pathVersion,
-      practiceSource,
-      practiceId,
     });
 
   useExerciseNavigationGuard({

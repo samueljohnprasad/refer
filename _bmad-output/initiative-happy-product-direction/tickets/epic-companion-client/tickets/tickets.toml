@@ -1,0 +1,296 @@
+# Companion client stories. Table order is the recommended build order (Den, Wardrobe, Adventures).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Home opens on Happi's Den"
+description = "Home's hero becomes Happi's Den, lit for the time of day, with Boop and Pet, a Bamboo chip that opens the ledger sheet, no Happi on the help sheet, and the hatch gift, all read through a local snapshot fake behind a build constant. It first moves the shared Happi motion out of onboarding so Companion never imports it."
+verify = "On a development build with the fake on and no network, Home opens on the Den at 390×844 with a hero of at least 420 px, Happi at least 190 px and five Den slots visible; light and pose change across the four time slots; Boop and Pet react without earning Bamboo; the Bamboo chip opens the ledger sheet; the help sheet shows no Happi; no file under src/domains/companion imports src/domains/onboarding; a production build's Home is unchanged."
+covers = ["R1", "R2", "R3", "R4"]
+after = []
+hitl = true
+risk = "high"
+unknown = "Have the in-flight hatch and rig edits been committed? The AD-C23 move rewrites those files, so a person commits them before this starts."
+references = [
+  "prd — _bmad-output/initiative-happy-product-direction/prd-happi-studio-wardrobe-and-home/prd-happi-studio-wardrobe-and-home.md, FR-3, FR-4, FR-10, FR-11, FR-23, FR-25, FR-27, FR-28, FR-29, FR-31",
+  "architecture — _bmad-output/initiative-happy-product-direction/epic-companion-client/arch-epic-companion-client/arch-epic-companion-client.md (AD-C22, AD-C23, AD-C24; seams 1, 3, 4)",
+  "design — DESIGN.md, Components",
+  "design — .agents/happy-ui.css",
+  "design — .agents/home.html",
+  "design — .agents/happi.js",
+  "design — .agents/happi-den.js",
+  "design — .agents/happi-closet.js",
+  "src/domains/home/ui/containers/HomeContainer.tsx",
+  "src/components/ui/happy-scene/HappiRig.tsx",
+  "src/domains/onboarding/ui/containers/happiMotionEngine.ts",
+  "src/domains/home/data/homePrefs.ts",
+]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Dress Happi in the Wardrobe"
+description = "The Wardrobe opens from Home's hanger with Happi turning a continuous 360° by drag, buttons and an 8-angle strip, wearing six gear slots, with try-on, buy, sell, daily picks and the Bamboo chip. Worn Items show on every Happi, and Item tiles are static renders."
+verify = "With the fake on, a person drags Happi through a full turn, finds the free hatch Beanie already owned, tries an unowned hat on at no cost, buys it from the neutral sheet and sees the Wardrobe's Bamboo chip fall by its price, wears it and sees it on Home, keeps it worn across a time-of-day change, and sells another Item back at 50%; a double-tapped buy charges once; on an iPhone 11 in HappiPlayground a full spin with six gear worn holds 60 fps; the first-purchase, Wardrobe-open and Wardrobe-only-session events carry metadata only."
+covers = ["R4", "R5", "R6", "R7", "R15"]
+after = [1]
+hitl = true
+risk = "high"
+references = [
+  "prd — _bmad-output/initiative-happy-product-direction/prd-happi-studio-wardrobe-and-home/prd-happi-studio-wardrobe-and-home.md, FR-2, FR-6, FR-8, FR-9, FR-12 to FR-17, FR-19, FR-20, §10",
+  "architecture — _bmad-output/initiative-happy-product-direction/epic-companion-client/arch-epic-companion-client/arch-epic-companion-client.md (AD-C21; seams 1, 2, 6)",
+  "design — DESIGN.md",
+  "design — .agents/happy-ui.css",
+  "design — .agents/home.html",
+  "design — .agents/happi.js",
+  "design — .agents/happi-closet.js",
+  "src/components/ui/happy-scene/HappiRig.tsx",
+  "src/components/dev/HappiPlayground.tsx",
+]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Make Happi and the Den yours"
+description = "The Wardrobe gains six Looks with My Looks and Shuffle, free Heart colours and buyable Coats, and a Den segment to decorate the five Den slots."
+verify = "With the fake on, a person previews a Look without changing what is worn, wears it, saves three My Looks, shuffles across owned Items only, clears all Slots, picks a Heart colour, buys a Coat and decorates a Den slot, and all of it is still there after a restart; an unavailable Coat shows a silhouette and \"At Little panda\" with no padlock; every shipped Coat passes the PRD contrast ratios."
+covers = ["R8", "R9", "R10"]
+after = [2]
+hitl = false
+risk = "medium"
+references = [
+  "prd — _bmad-output/initiative-happy-product-direction/prd-happi-studio-wardrobe-and-home/prd-happi-studio-wardrobe-and-home.md, FR-18, FR-21, FR-22, FR-32, §6",
+  "architecture — _bmad-output/initiative-happy-product-direction/epic-companion-client/arch-epic-companion-client/arch-epic-companion-client.md (AD-C21; seams 1, 2, 4)",
+  "design — DESIGN.md",
+  "design — .agents/happy-ui.css",
+  "design — .agents/happi-closet.js",
+  "design — .agents/happi-den.js",
+]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Send Happi on an Adventure"
+description = "The Den shows Energy charging, Ready, Away and Back, and the Today list's pay pills follow the phase; a full Energy card starts a 30-minute Adventure with the trail and clock, and opening SOS brings Happi home."
+verify = "With the fake on, filling Energy shows Ready; \"Off you go\" starts a 30-minute trip that shows Away with the trail and clock, counted from the snapshot's server time; opening SOS brings Happi home; saves show a quiet count-up chip; an entry at the daily cap shows \"Logged.\" with 0 Bamboo; a save after a crisis phrase earns silently; the daily-cap and return-after-gap events carry metadata only."
+covers = ["R11", "R12", "R16", "R18"]
+after = [3]
+hitl = false
+risk = "medium"
+references = [
+  "prd — _bmad-output/initiative-happy-product-direction/prd-happi-studio-wardrobe-and-home/prd-happi-studio-wardrobe-and-home.md, FR-24, FR-26, FR-30, FR-37, FR-40, FR-41, §10",
+  "architecture — _bmad-output/initiative-happy-product-direction/tickets/epic-companion-client/arch-epic-companion-client/arch-epic-companion-client.md (AD-C22, AD-C24; seams 1, 5, 6)",
+  "architecture — _bmad-output/initiative-happy-product-direction/architecture-happi-growth-and-economy/architecture-happi-growth-and-economy.md (AD-C8)",
+  "design — DESIGN.md",
+  "design — .agents/happy-ui.css",
+  "design — .agents/home.html",
+  "src/domains/onboarding/domain/crisis.ts",
+  "src/domains/home/ui/containers/HomeContainer.tsx",
+  "src/domains/companion/data/{source,localSource}.ts",
+]
+refine = true
+notes = ["Needs epic-today-list's Today list rows to exist first (epic-today-list owns the list; this story only draws the pay pill into it) — confirmed 2026-12-03 during epic-today-list's replan."]
+
+[[entry]]
+id = 5
+type = "story"
+title = "Hear the story, find something"
+description = "When an Adventure returns, a skippable 12-second Return Story plays in the Region world and ends on a Find card with \"Wear it\" and \"Keep\"; Home's Trail map shows the Bamboo Trail's ten stops, with Sakura Summit as a locked preview."
+verify = "With the fake on, a returned Adventure plays the 12 s story and it can be skipped, reduced motion lands straight on the card, the Find card shows the Item and the Bamboo already paid and makes no claim call, the Trail map shows done, current and next stops with Finds on done stops, Sakura Summit stays locked until ten Adventures are done, and on an iPhone 11 the story holds 60 fps."
+covers = ["R13", "R14"]
+after = [4]
+hitl = true
+risk = "medium"
+references = [
+  "prd — _bmad-output/initiative-happy-product-direction/prd-happi-studio-wardrobe-and-home/prd-happi-studio-wardrobe-and-home.md, FR-33, FR-34, FR-35, FR-36, FR-38, FR-42",
+  "architecture — _bmad-output/initiative-happy-product-direction/epic-companion-client/arch-epic-companion-client/arch-epic-companion-client.md (AD-C21, AD-C25; seams 1, 4)",
+  "design — DESIGN.md",
+  "design — .agents/happy-ui.css",
+  "design — .agents/home.html",
+  "design — .agents/happi-worlds.js",
+]
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "Hear when Happi is back"
+description = "Sending Happi schedules one local notification for the trip's end through a shared scheduler, which is built first inside this story. It is cancelled on arrival, respects the reminder opt-in, and never says \"Happi is waiting\"."
+verify = "With reminders on, sending Happi leaves exactly one pending notification at the trip's end and its text never says \"Happi is waiting\"; arriving early cancels it; with reminders off none is scheduled; the scheduler is the one place the Adventure notification is scheduled from."
+covers = ["R17"]
+after = [4]
+hitl = false
+risk = "medium"
+references = [
+  "prd — _bmad-output/initiative-happy-product-direction/prd-happi-studio-wardrobe-and-home/prd-happi-studio-wardrobe-and-home.md, §6",
+  "architecture — _bmad-output/initiative-happy-product-direction/epic-companion-client/arch-epic-companion-client/arch-epic-companion-client.md (Spine impact and deferred)",
+  "architecture — _bmad-output/initiative-happy-product-direction/architecture-happi-growth-and-economy/architecture-happi-growth-and-economy.md (AD-C14)",
+  "src/components/lib/notification-reminders.ts",
+  "app/_layout.tsx",
+]
+refine = true
+
+[[entry]]
+id = 7
+type = "story"
+title = "Watch Happi grow up"
+description = "Happi's body shows her stage (Cub, Little panda, Young panda, Grown panda) on Home and on the Wardrobe turntable, and a short growth squash plays when her stage changes while Home is mounted; thumbnails stay Grown, as in the prototype. It draws the stage at the standing angle only; turned angles follow in 7.8."
+verify = "In a development build, seven dev-menu items in the dev settings section set the fake's Adventures-completed count to 0, 6, 7, 24, 25, 66 and 67 and put Happi in Ready; at 0, 7, 25 and 67 Home matches home.html at the same stage, time slot and pose at yaw 0 and the Wardrobe turntable shows the same stage, while Item tiles, Coat tiles and the Return Story end card stay Grown; from 6, 24 or 66, Off you go, the help sheet to skip the trip and Hear the story play one Adventure whose Return Story, once closed, is followed by one growth squash within 1 s, none while it is open and none after a restart; a cached stage shows from the first frame; with Reduce Motion the new size appears with no squash; the squash is body animation only, with no overlay, copy, sound or last_stage_seen read or write."
+covers = ["R19"]
+after = [5]
+hitl = true
+risk = "medium"
+references = [
+  "prd — _bmad-output/initiative-happy-product-direction/prd-happi-studio-wardrobe-and-home/prd-happi-studio-wardrobe-and-home.md, Stage term, §6",
+  "architecture — _bmad-output/initiative-happy-product-direction/tickets/epic-companion-client/arch-epic-companion-client/arch-epic-companion-client.md (AD-C21; seams 1, 2)",
+  "architecture — _bmad-output/initiative-happy-product-direction/architecture-happi-growth-and-economy/architecture-happi-growth-and-economy.md (AD-C8)",
+  "design — DESIGN.md",
+  "design — .agents/happy-ui.css",
+  "design — .agents/home.html",
+  "design — .agents/happi.js",
+  "design — .agents/happi-closet.js",
+  "src/components/ui/happy-scene/baby.ts",
+  "src/components/ui/happy-scene/HappiRig.tsx",
+  "src/components/ui/happy-scene/HappiStage.tsx",
+  "src/components/ui/happy-scene/useHappiGuideMotion.ts",
+  "src/domains/companion/ui/DenHero.tsx",
+  "src/domains/companion/ui/LiveHappi.tsx",
+  "src/domains/companion/ui/EnergyAdventureCard.tsx",
+  "src/domains/companion/ui/ReturnStoryOverlay.tsx",
+  "src/domains/companion/ui/WardrobeScreen.tsx",
+  "src/domains/companion/ui/wardrobe/WardrobeStage.tsx",
+  "src/domains/companion/ui/wardrobe/Tile.tsx",
+  "src/domains/companion/data/useCompanionSnapshot.ts",
+  "src/domains/companion/data/snapshotCache.ts",
+  "src/domains/companion/data/adventureJobs.ts",
+  "src/domains/companion/data/localSource.ts",
+  "src/domains/home/ui/containers/HomeContainer.tsx",
+  "src/screens/SettingsScreen/components/SettingsDevSection.tsx",
+]
+refine = true
+unknown = "Does a growth tween or the squash alone hide the one-step re-render of the cheek blush, second crown tuft and paw pad without a visible pop? Known only by seeing it on a device."
+notes = ["Growth at a turned angle waits for 7.8 (yaw-aware baby terms such as leg lean); until then the Wardrobe shows the stage's proportions with the existing turn."]
+
+[[entry]]
+id = 8
+type = "story"
+title = "Turn Happi a true 360° and watch her walk"
+description = "On the Wardrobe turntable Happi turns a real 360° in depth, with a visible side profile and a Back Item that faces away, and the rig plays a bipedal walk at any angle in HappiPlayground, with growth proportions correct at every angle; thumbnails keep their flat turn."
+verify = "In the Wardrobe a drag, the buttons and the 8-angle strip turn Happi through 360°, and each of the eight angles overlaid on wardrobe.html matches within 3% of Happi's height, with a profile and one eye at 90° and 270° and no face at 180°; the four stages at 0°, 90°, 180° and 270° match wardrobe.html; with six Items worn each stays attached through a full spin; trying on a Back Item turns Happi to 115° within 600 ms and trying on another Slot's Item brings a back-turned Happi to 22°; in HappiPlayground (which gains Walk, stage, angle buttons and a frame readout) Walk plays arm swing, leg step, bounce, head bob and tail sway at 0°, 90°, 180° and 270° at each stage, and with Reduce Motion she stands; on an iPhone 11 with six Items worn at Grown a full spin and a Walk at 90° each average at least 58 fps on the playground's UI-thread frame readout over 10 s; hatch, onboarding, Home, Item tiles, Coat tiles and the end card look unchanged; one animated Happi per screen, no new dependency, no file over 300 lines."
+covers = ["R6", "R20"]
+after = [7]
+hitl = true
+risk = "high"
+unknown = "Does per-frame depth projection with path morphs, gear that follows the body and layer re-ordering hold 60 fps in the Reanimated worklet engine on an iPhone 11 with six gear worn, and can animatedProps express the re-ordering? Known only by measuring in HappiPlayground."
+references = [
+  "prd — _bmad-output/initiative-happy-product-direction/prd-happi-studio-wardrobe-and-home/prd-happi-studio-wardrobe-and-home.md, FR-6, FR-8, FR-9",
+  "architecture — _bmad-output/initiative-happy-product-direction/tickets/epic-companion-client/arch-epic-companion-client/arch-epic-companion-client.md (AD-C21; seams 1, 2, 6)",
+  "design — DESIGN.md",
+  "design — .agents/happy-ui.css",
+  "design — .agents/home.html",
+  "design — .agents/wardrobe.html",
+  "design — .agents/happi.js",
+  "src/components/ui/happy-scene/happiMotionEngine.ts",
+  "src/components/ui/happy-scene/HappiRig.tsx",
+  "src/components/ui/happy-scene/happiPoses.ts",
+  "src/components/ui/happy-scene/baby.ts",
+  "src/components/ui/happy-scene/art.ts",
+  "src/components/ui/happy-scene/useHappiAnimatedProps.ts",
+  "src/components/ui/happy-scene/useHappiGuideMotion.ts",
+  "src/components/ui/happy-scene/useWardrobeTurn.ts",
+  "src/domains/companion/ui/WardrobeScreen.tsx",
+  "src/domains/companion/ui/wardrobe/WardrobeStage.tsx",
+  "src/components/dev/HappiPlayground.tsx",
+]
+refine = true
+notes = ["The port is from happi.js pose() (about 2,000 lines): it must split into modules under the 300-line cap (HappiRig.tsx is already at 300) and add no dependency (C7).", "R6 is shared with 7.2: 7.2 delivered the squash turn, this story rebuilds it in depth and R20 replaces it; the hatch and onboarding screens import happy-scene, so they must not change."]
+
+[[entry]]
+id = 9
+type = "story"
+title = "See Happi walking the trail while she is away"
+description = "While Happi is Away, Home's hero is the looping Bamboo Trail with Happi walking forward in profile, her trail bubble lines and no Boop, and the Return Story shows the same walking Happi, using 7.8's walk."
+verify = "With the fake on, \"Off you go\" turns the hero into the Bamboo Trail with Happi walking forward in profile, the scenery looping with no visible seam, a fade under the header, Boop gone and the bubble \"I'm out on the Bamboo Trail.\"; with an Adventures-completed count of 10 or more it reads \"I'm out wandering somewhere new.\" until 7.10 gives each Region its own line; at Back the Den returns with \"I have a story for you.\"; the Return Story shows the same walking Happi; with Reduce Motion the trail is still with Happi standing; opening SOS brings Happi home; Home in the Away state holds 60 fps on an iPhone 11."
+covers = ["R21"]
+after = [8]
+hitl = true
+risk = "medium"
+references = [
+  "prd — _bmad-output/initiative-happy-product-direction/prd-happi-studio-wardrobe-and-home/prd-happi-studio-wardrobe-and-home.md, FR-30, FR-33, FR-37",
+  "architecture — _bmad-output/initiative-happy-product-direction/tickets/epic-companion-client/arch-epic-companion-client/arch-epic-companion-client.md (AD-C21, AD-C25; seams 1, 4)",
+  "design — DESIGN.md",
+  "design — .agents/happy-ui.css",
+  "design — .agents/home.html",
+  "design — .agents/happi-den.js",
+  "src/domains/companion/ui/DenHero.tsx",
+  "src/domains/companion/ui/WorldScene.tsx",
+  "src/domains/companion/ui/ReturnStoryOverlay.tsx",
+  "src/domains/companion/ui/LiveHappi.tsx",
+  "src/components/ui/happy-scene/happiPoses.ts",
+  "src/components/dev/HappiPlayground.tsx",
+]
+refine = true
+notes = ["WorldScene's planes shift by progress without wrapping, so the loop must wrap each plane by its stalk spacing; the Return Story's 0 to 1 walk must look the same.", "Keep the phase line and the hero swap inside DenHero, which already receives the snapshot: HomeContainer is at 295 of 300 lines and epic-engagement-logging also edits it with no dependency path between the epics."]
+
+[[entry]]
+id = 10
+type = "story"
+title = "Explore every Region, from Sakura Summit to Cloud Harbor"
+description = "After the Bamboo Trail, Adventures visit Sakura Summit, Aurora Fjord, Cliff Coast, Starlight Dunes, Mushroom Glen and Cloud Harbor, each with its own world, light, Finds and stories, and past 70 Happi wanders. Every Region reuses 7.9's looping trail hero and walking Happi."
+verify = "With the fake on and the Adventures-completed count set anywhere from 0 to 91 in the dev menu, the card, Away hero (bubble naming the Region), Return Story and Trail map show the Bamboo Trail, Sakura Summit, Aurora Fjord, Cliff Coast, Starlight Dunes, Mushroom Glen and Cloud Harbor in turn, each ten Adventures, then Wander; each world loops in the prototype's light (morning as day for the five new worlds), matches the prototype within 5%, keeps the header at 4.5:1 and stays still under Reduce Motion; each of the 18 Finds lands at the prototype's step and each step 11 to 70 shows its caption pair; Wander pays Bamboo with no Find and revisits the Regions with its own captions; the Trail sheet's footer shows the next Region and when it comes; every caption passes the FR-35 word-list check; on an iPhone 11 each world holds 60 fps in HappiPlayground."
+covers = ["R14", "R22"]
+after = [9]
+hitl = true
+risk = "high"
+references = [
+  "prd — _bmad-output/initiative-happy-product-direction/prd-happi-studio-wardrobe-and-home/prd-happi-studio-wardrobe-and-home.md, FR-34, FR-35, FR-36, FR-38, FR-42, §9",
+  "architecture — _bmad-output/initiative-happy-product-direction/tickets/epic-companion-client/arch-epic-companion-client/arch-epic-companion-client.md (AD-C21, AD-C25; seams 1, 4)",
+  "architecture — _bmad-output/initiative-happy-product-direction/architecture-happi-growth-and-economy/architecture-happi-growth-and-economy.md (AD-C9)",
+  "design — DESIGN.md",
+  "design — .agents/happy-ui.css",
+  "design — .agents/home.html",
+  "design — .agents/happi-worlds.js",
+  "design — .agents/happi-den.js",
+  "design — .agents/happi-closet.js",
+  "src/domains/companion/ui/WorldScene.tsx",
+  "src/domains/companion/ui/TrailMap.tsx",
+  "src/domains/companion/data/trailJobs.ts",
+  "src/domains/companion/data/catalog.ts",
+  "src/domains/companion/data/adventureJobs.ts",
+  "src/domains/companion/data/devCount.ts",
+  "src/domains/companion/ui/TrailScene.tsx",
+  "src/domains/companion/ui/trailLight.ts",
+  "src/domains/companion/ui/EnergyAdventureCard.tsx",
+  "src/domains/companion/domain/phaseLine.ts",
+  "src/components/dev/HappiPlayground.tsx",
+]
+refine = true
+notes = ["R14 is shared with 7.5: 7.5 delivered the Sakura Summit preview and the Bamboo Trail map, this story delivers its opening after ten and moves the wandering line, the map footer and the Wander story to after step 70 (7.9 and 7.5 said so).", "One story, sliced in the plan: Sakura Summit end to end first, then the data for the other five, then one world per slice; measure Sakura Summit and Cliff Coast on an iPhone 11 early (Skia is already installed; AD-C21 allows it only on a miss).", "TrailMap.tsx carries another person's uncommitted blank-line edit; commit around it or knowingly with it."]
+
+[[entry]]
+id = 11
+type = "story"
+title = "Give the Bamboo Trail its real world art"
+description = "The Bamboo Trail's world (Home's Away hero and the Return Story, built in 7.9) is a placeholder: plain stalks, a flat ground fill and generic dot leaves. It is redrawn to match the prototype's bambooWorld() — bamboo joints, leaf clusters, a hanging lantern, fence posts, stone stepping-stones, fireflies and a top/bottom frond fringe — found by the user comparing the live app to home.html during 7.10's device review."
+verify = "With the fake on, Home's Away hero and the Return Story on the Bamboo Trail show bamboo stalks with joints and leaf clusters, a hanging lantern, fence posts, stone stepping-stones on the path, fireflies drifting, and a frond fringe top and bottom, lit in the prototype's own four per-slot palettes (not a mechanical day-colour transform), matching home.html's bambooWorld() within 5%; the loop still has no visible seam; Reduce Motion still freezes all drift, fireflies included; the Trail's stage thresholds, pay cycle and Find steps (1, 5, 10) are unchanged, and no other Region's art or data (7.10) is touched; on an iPhone 11 in HappiPlayground the Trail and Return Story each hold 60 fps."
+covers = ["R21"]
+after = [10]
+hitl = true
+risk = "medium"  # reason: redraws already-shipped 7.9 art/light with no automated visual-regression check beyond manual device review
+references = [
+  "prd — _bmad-output/initiative-happy-product-direction/prd-happi-studio-wardrobe-and-home/prd-happi-studio-wardrobe-and-home.md, FR-30, FR-33",
+  "architecture — _bmad-output/initiative-happy-product-direction/tickets/epic-companion-client/arch-epic-companion-client/arch-epic-companion-client.md (AD-C21; seams 1, 4)",
+  "design — DESIGN.md",
+  "design — .agents/happy-ui.css",
+  "design — .agents/home.html",
+  "design — .agents/happi-den.js",
+  "code — src/domains/companion/ui/WorldScene.tsx",
+  "code — src/domains/companion/ui/worlds/kit.tsx",
+  "code — src/domains/companion/ui/trailLight.ts",
+  "code — src/components/dev/HappiPlayground.tsx",
+]
+refine = true
+notes = ["Found during 7.10's device review (iPhone 11, HappiPlayground vs home.html), not a 7.10 dependency — 7.10's own rules forbid touching Bamboo art, so this is its own story.", "Whether to move the Bamboo Trail onto worlds/kit.tsx's shared ProtoWorld engine (7.10's approach for Sakura Summit/Cliff Coast) or enrich the existing bespoke BambooWorldScene in place is a build-time call: take whichever is the smaller, cleaner diff and record the reason in the plan's Implementation Notes."]

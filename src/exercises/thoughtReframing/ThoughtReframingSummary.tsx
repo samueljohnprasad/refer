@@ -75,7 +75,7 @@ function getShiftCopy(pre: number, post: number): {
 }
 
 // honest copy: only call it lighter if the number actually went down (.agents/thought-reframing.html)
-function getVerdict(pre: number, post: number, hadEvidence: boolean): { title: string; line: string } {
+export function getVerdict(pre: number, post: number, hadEvidence: boolean): { title: string; line: string } {
   const diff = pre - post;
   if (diff > 0) return { title: "It weighs less than it did.", line: `From ${pre} to ${post} out of 10${hadEvidence ? ", once the facts were on the table" : ""}.` };
   if (diff === 0) return { title: "It feels about the same, and that’s okay.", line: "Some thoughts take more than one look. You still tested it instead of taking it on trust." };

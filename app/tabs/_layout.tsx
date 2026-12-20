@@ -46,6 +46,21 @@ export default function AppLayout() {
         }}
       />
       <Stack.Screen
+        name="screens/trail-map"
+        options={{
+          presentation: "modal",
+          headerShown: true,
+          title: "Trail map",
+          headerTransparent: GLASS,
+          headerLargeTitleShadowVisible: false,
+          headerBackButtonDisplayMode: GLASS ? "minimal" : "default",
+          headerTintColor: appForeground,
+          headerShadowVisible: IS_ANDROID ? false : undefined,
+          headerStyle: IS_ANDROID ? { backgroundColor: appBackground } : undefined,
+          contentStyle: { backgroundColor: appBackground },
+        }}
+      />
+      <Stack.Screen
         name="screens/(settings)"
         options={{ headerShown: false }}
       />
@@ -58,6 +73,7 @@ export default function AppLayout() {
         name="screens/(exercises)"
         options={{ headerShown: false, animation: "fade", gestureEnabled: false }}
       />
+      <Stack.Screen name="screens/(wardrobe)" options={{ headerShown: false }} />
       <Stack.Screen
         name="screens/(gamification)"
         options={{ headerShown: false }}

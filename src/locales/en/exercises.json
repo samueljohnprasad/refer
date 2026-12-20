@@ -646,9 +646,15 @@
       "trap": "Does one of these fit?",
       "trap_plain": "Which of these fits?",
       "fair": "What's a fairer way to say it?",
-      "fair_plain": "Write a fairer version."
+      "fair_plain": "Write a fairer version.",
+      "situation": "What happened?",
+      "isTrue": "Is this thought actually true?"
     },
     "example": {
+      "situation": {
+        "1": "My manager asked for a “quick chat” tomorrow without saying why",
+        "2": "I texted a friend this morning and she still hasn’t replied"
+      },
       "thought": {
         "1": "I forgot the milk, so I'm hopeless at this.",
         "2": "My friend hasn't texted back. She must be annoyed.",
@@ -691,13 +697,6 @@
       "emotional_reasoning": "Treating a feeling as proof that something is true.",
       "labeling": "Calling yourself or someone else a name instead of describing what happened."
     },
-    "stepUp": {
-      "body": "Want to go one step further? About 1 min.",
-      "body_plain": "One more step is available. About 1 min.",
-      "write": "Write a fairer version · 1 min",
-      "stop": "That's enough for today",
-      "stop_plain": "Stop here"
-    },
     "stem": {
       "1": "Another way to see it is…",
       "2": "What I'd tell a friend is…",
@@ -715,6 +714,8 @@
       "sheetBody": "You wrote this the last time you picked {{trap}}.",
       "sheetBody_plain": "You wrote this when you last picked {{trap}}.",
       "sheetCaption": "{{date}} · {{trap}}",
+      "open": "Open entry",
+      "close": "Close",
       "forget": "Forget this"
     },
     "saved": {

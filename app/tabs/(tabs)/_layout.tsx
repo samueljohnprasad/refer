@@ -77,7 +77,7 @@ export default function TabLayout() {
           }}
         />
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="timeline">
+      <NativeTabs.Trigger name="timeline" hidden>
         <Label>{tCommon("navigation.timeline")}</Label>
         <Icon
           sf={{
@@ -86,7 +86,7 @@ export default function TabLayout() {
           }}
         />
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="journeys">
+      <NativeTabs.Trigger name="journeys" hidden>
         <Label>{tCommon("navigation.journeys")}</Label>
         <Icon
           sf={{

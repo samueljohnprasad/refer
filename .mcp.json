@@ -14,6 +14,13 @@
     "higgsfield": {
       "serverUrl": "https://mcp.higgsfield.ai/mcp",
       "url": "https://mcp.higgsfield.ai/mcp"
+    },
+    "agent-device": {
+      "type": "stdio",
+      "command": "agent-device",
+      "args": [
+        "mcp"
+      ]
     }
   }
 }

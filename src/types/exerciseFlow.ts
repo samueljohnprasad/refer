@@ -300,6 +300,15 @@ export interface ExerciseEntry {
 
 // ─── Save Payload — what useExerciseFlow.getSavePayload() returns ───────────
 
+/** Starter-path launch context; the database copies it onto the completion it records. */
+export interface PracticeContext {
+  sessionId: string;
+  pathId: string;
+  pathVersion: number;
+  source: string;
+  id?: string;
+}
+
 export interface ExerciseSavePayload {
   exercise_type: ExerciseType;
   schema_version: number;
@@ -310,6 +319,7 @@ export interface ExerciseSavePayload {
   response: Record<string, any>;
   step_timings: Record<string, number>;
   selected_date: string;
+  practice?: PracticeContext;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

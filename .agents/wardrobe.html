@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wardrobe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap">
+<style>
+  /* Wardrobe: spend Bamboo on Items, Den decor and Colour; try everything on Happi first. PRD: prd-happi-studio-wardrobe-and-home FR-8..22, FR-32.
+     Tokens are the same set as home.html. Not a tab: reached from the hanger on Home, Back returns there. */
+  :root{
+    --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;
+    --r-s:12px;--r-m:16px;--r-l:20px;--r-pill:999px;--tap:44px;
+    --t-cap:12px;--t-foot:13px;--t-sub:15px;--t-body:17px;--t-lead:20px;--t-h:24px;--t-title:28px;
+    --dur:.28s;--ease:cubic-bezier(.32,.72,0,1);--spring:cubic-bezier(.34,1.56,.64,1);
+    --font:"Nunito",ui-rounded,-apple-system,system-ui,sans-serif;--display:var(--font);
+    --bg:#fff;--surface:#fff;--surface-2:#f7f7f7;--tint:#f2f8ef;--cloud-lo:#e4eee0;
+    --label:#142414;--label-2:#4b4b4b;--label-3:#767676;--sep:#e5e5e5;--rim:#cfcfcf;
+    --accent:#44633f;--on-accent:#fff;--ink:#5f7f58;--on-ink:#fff;--ink-rim:#29452a;
+    --stage:#e6eee2;--bamboo:#6fa05f;
+    --bw:2px;--rimw:4px;color-scheme:light;
+  }
+  @media (prefers-contrast:more){:root{--sep:currentColor;--label-3:var(--label-2)}}
+  *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  html{font-size:17px}
+  body{font-family:var(--font);background:var(--bg);color:var(--label);min-height:100dvh;display:flex;justify-content:center;-webkit-font-smoothing:antialiased;line-height:1.35}
+  #app{width:100%;max-width:430px;height:100dvh;display:flex;flex-direction:column;position:relative;background:var(--bg);overflow:hidden}
+  @media (min-width:600px){body{align-items:center;background:#d9d8d3}#app{width:390px;height:min(844px,calc(100dvh - 48px));border-radius:48px;box-shadow:0 0 0 10px #142414}}
+  button,a{font:inherit;color:inherit;cursor:pointer}
+  a{text-decoration:none}
+  button{border:0;background:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ===== bar: back, title, Bamboo balance (always visible, opens the ledger) ===== */
+  .bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:calc(var(--sp-2) + env(safe-area-inset-top)) var(--sp-3) var(--sp-2);background:var(--stage)}
+  .bar h1{flex:1;font-size:var(--t-lead);font-weight:800;letter-spacing:-.01em}
+  .ib{width:var(--tap);height:var(--tap);display:grid;place-items:center;border-radius:50%;color:var(--accent)}
+  .ib:active{background:rgba(255,255,255,.6)}
+  .bal{display:inline-flex;align-items:center;gap:6px;height:36px;position:relative;padding:0 var(--sp-3) 0 10px;border-radius:var(--r-pill);background:var(--surface);box-shadow:0 0 0 1px var(--sep);font-size:var(--t-sub);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .bal::after{content:"";position:absolute;inset:-4px -2px} /* 44 px tap target around the 36 px chip */
+  .bal svg,.pr svg{flex:none;width:16px;height:16px}
+  .bal.pop{animation:pop .4s var(--spring)}
+  @keyframes pop{from{transform:scale(1.18)}}
+
+  /* ===== stage: Happi large, turnable. Den segment swaps in the live Den ===== */
+  .stage{position:relative;flex:none;height:52%;min-height:300px;background:var(--stage);overflow:hidden;--happi-halo:var(--stage)}
+  .turn{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+  .turn:active{cursor:grabbing}
+  .turn .happi{position:absolute;left:50%;top:0;bottom:36px;aspect-ratio:228/270;transform:translateX(-50%);pointer-events:none}
+  .floor{position:absolute;left:50%;bottom:48px;width:150px;height:20px;border-radius:50%;background:rgba(68,99,63,.16);transform:translateX(-50%)}
+  .tag{position:absolute;left:var(--sp-3);top:var(--sp-2);z-index:2;padding:4px 12px;border-radius:var(--r-pill);background:var(--label);color:#fff;font-size:var(--t-foot);font-weight:700}
+  .angle{position:absolute;right:var(--sp-3);top:var(--sp-3);z-index:2;font-size:var(--t-foot);font-weight:700;color:var(--label-2)}
+  .rot{position:absolute;top:calc(50% - 44px);z-index:2;width:var(--tap);height:var(--tap);border-radius:50%;background:rgba(255,255,255,.85);color:var(--accent);display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .rot.l{left:var(--sp-2)}.rot.r{right:var(--sp-2)}
+  .snaps{position:absolute;left:var(--sp-4);right:var(--sp-4);bottom:0;z-index:2;display:flex}
+  .snaps button{flex:1;height:var(--tap);display:grid;place-items:center}
+  .snaps button::before{content:"";width:9px;height:9px;border-radius:50%;background:rgba(20,36,20,.2);transition:transform .2s var(--spring),background .2s}
+  .snaps button[aria-pressed=true]::before{background:var(--accent);transform:scale(1.5)}
+  .denhost{position:absolute;inset:0}
+
+  /* ===== panel ===== */
+  .panel{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:var(--sp-3) var(--sp-4) 112px;background:var(--bg);box-shadow:0 -1px 0 var(--sep)}
+  .panel::-webkit-scrollbar{display:none}
+  .seg{display:flex;padding:4px;border-radius:var(--r-pill);background:var(--surface-2)}
+  .seg button{flex:1;min-height:44px;border-radius:var(--r-pill);font-size:var(--t-sub);font-weight:700;color:var(--label-2)}
+  .seg button[aria-selected=true]{background:var(--surface);color:var(--label);box-shadow:0 0 0 2px var(--sep),0 2px 0 var(--sep)}
+  .sec{display:flex;align-items:baseline;justify-content:space-between;margin:var(--sp-5) 0 var(--sp-2);font-size:var(--t-lead);font-weight:800;letter-spacing:-.01em}
+  .sec small{font-size:var(--t-foot);font-weight:600;color:var(--label-3)}
+  .tabs{display:flex;gap:var(--sp-2);margin:var(--sp-4) calc(-1*var(--sp-4)) 0;padding:0 var(--sp-4);overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;min-height:var(--tap);padding:0 var(--sp-4);border-radius:var(--r-pill);background:var(--surface-2);font-size:var(--t-sub);font-weight:700;color:var(--label-2)}
+  .tabs button[aria-selected=true]{background:var(--tint);color:var(--label);box-shadow:inset 0 0 0 2px var(--ink)}
+  .tabs i{display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:var(--ink);vertical-align:middle}
+  .row{display:flex;gap:var(--sp-2);margin:0 calc(-1*var(--sp-4));padding:0 var(--sp-4);overflow-x:auto;scrollbar-width:none}
+  .row::-webkit-scrollbar{display:none}
+  .chip{flex:none;min-height:var(--tap);padding:0 var(--sp-4);border-radius:var(--r-pill);background:var(--surface-2);box-shadow:inset 0 0 0 var(--bw) var(--sep);font-size:var(--t-sub);font-weight:700}
+  .chip[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 2px var(--ink)}
+  .tools{display:flex;gap:var(--sp-2);margin-top:var(--sp-2)}
+  .ghost{flex:1;min-height:var(--tap);border-radius:var(--r-pill);border:var(--bw) solid var(--sep);font-size:var(--t-sub);font-weight:700;color:var(--accent)}
+  .ghost:active{background:var(--tint)}
+  .ghost:disabled{color:var(--label-3);background:none}
+  .lookcard{margin-top:var(--sp-3);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-m);background:var(--tint)}
+  .lookcard b{font-size:var(--t-sub)}
+  .lookcard p{font-size:var(--t-foot);font-weight:600;color:var(--label-2)}
+  .miss{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+  .miss button{min-height:var(--tap);padding:0 var(--sp-3);border-radius:var(--r-pill);background:var(--surface);box-shadow:0 0 0 1px var(--sep);font-size:var(--t-foot);font-weight:700}
+  .miss button.dim{color:var(--label-3);box-shadow:0 0 0 1px var(--sep)}
+
+  /* ===== tiles ===== */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:var(--sp-3)}
+  .picks{display:flex;gap:10px;margin:0 calc(-1*var(--sp-4));padding:0 var(--sp-4) 4px;overflow-x:auto;scrollbar-width:none}
+  .picks::-webkit-scrollbar{display:none}
+  .picks .tile{flex:none;width:112px}
+  .tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px 10px;border:2px solid var(--sep);border-bottom-width:4px;border-radius:18px;background:var(--surface);text-align:center;
+    transition:transform .12s var(--spring),border-bottom-width .12s var(--spring)}
+  .tile:active{transform:translateY(2px);border-bottom-width:2px}
+  .tile[aria-pressed=true]{border-color:var(--ink);background:var(--tint)}
+  .tile[aria-pressed=mixed]{border-style:dashed;border-color:var(--ink)}
+  .tile[aria-disabled=true]{cursor:default}
+  .tile[aria-disabled=true]:active{transform:none;border-bottom-width:4px}
+  .th{position:relative;width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden}
+  .th .happi,.th>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .find .th{filter:brightness(0);opacity:.13}
+  .nm{font-size:var(--t-foot);font-weight:700;line-height:1.2}
+  .st{min-height:18px;font-size:var(--t-cap);font-weight:700;color:var(--label-2);line-height:1.2}
+  .pr{display:inline-flex;align-items:center;gap:3px;font-size:var(--t-foot);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .pr s{font-weight:600;color:var(--label-3)}
+  .off{position:absolute;right:6px;top:6px;z-index:1;padding:1px 7px;border-radius:var(--r-pill);background:var(--label);color:#fff;font-size:11px;font-weight:800}
+  .sw{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;width:72px;min-height:var(--tap);padding:6px 0}
+  .sw i{display:block;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(20,36,20,.12)}
+  .sw[aria-pressed=true] i{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+  .sw span{font-size:var(--t-cap);font-weight:700;color:var(--label-2)}
+  .note{margin-top:var(--sp-2);font-size:var(--t-foot);font-weight:600;color:var(--label-3)}
+
+  /* ===== action bar: context for the selected thing ===== */
+  .act{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--sep)}
+  .act .inf{flex:1;min-width:0}
+  .act .inf small{display:block;font-size:var(--t-cap);font-weight:700;color:var(--label-3)}
+  .act .inf b{display:block;font-size:var(--t-sub);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .act .inf em{display:block;font-style:normal;font-size:var(--t-foot);font-weight:600;color:var(--label-2)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:6px;flex:none;min-height:52px;padding:0 var(--sp-5);border-bottom:var(--rimw) solid var(--ink-rim);border-radius:var(--r-pill);
+    font-size:var(--t-body);font-weight:700;background:var(--ink);color:var(--on-ink);transition:transform .12s var(--spring),border-bottom-width .12s var(--spring)}
+  .btn:active{transform:translateY(2px);border-bottom-width:2px}
+  .btn:disabled{background:var(--surface-2);color:var(--label-3);border-bottom-color:var(--sep);transform:none}
+  .btn.wide{width:100%;margin-top:var(--sp-3)}
+  .btn.sub{background:var(--surface);color:var(--accent);border:var(--bw) solid var(--sep);border-bottom-width:var(--rimw)}
+  .btn svg{width:18px;height:18px}
+  .toast{position:absolute;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:8;max-width:calc(100% - 32px);padding:10px 16px;border-radius:var(--r-pill);background:var(--label);color:#fff;font-size:var(--t-sub);font-weight:700;transform:translateX(-50%);animation:rise .25s var(--ease)}
+  @keyframes rise{from{opacity:0;transform:translate(-50%,8px)}}
+
+  /* ===== sheets ===== */
+  .scrim{position:absolute;inset:0;z-index:9;background:rgba(0,0,0,.4);animation:fade .2s}
+  @keyframes fade{from{opacity:0}}
+  .sheet{position:absolute;left:0;right:0;bottom:0;z-index:10;max-height:82%;overflow-y:auto;padding:var(--sp-5) var(--sp-4) calc(var(--sp-5) + env(safe-area-inset-bottom));background:var(--bg);border-radius:24px 24px 0 0;animation:sheet .3s var(--ease)}
+  @keyframes sheet{from{transform:translateY(100%)}}
+  .sheet h3{font-size:var(--t-h);font-weight:800;line-height:1.15;letter-spacing:-.01em;padding-right:var(--tap)}
+  .sheet .x{position:absolute;top:var(--sp-3);right:var(--sp-3);width:var(--tap);height:var(--tap);display:grid;place-items:center;border-radius:50%;background:var(--surface-2);color:var(--label-2)}
+  .lede{margin:var(--sp-2) 0 var(--sp-3);color:var(--label-2);font-weight:500}
+  .later{display:block;width:100%;min-height:var(--tap);margin-top:var(--sp-2);font-size:var(--t-sub);font-weight:600;color:var(--label-2);text-align:center}
+  .big{display:flex;align-items:center;gap:10px;margin:var(--sp-3) 0 var(--sp-4);font-size:var(--t-title);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .big svg{width:28px;height:28px}
+  .ledger{list-style:none;padding:0;border-bottom:1px solid var(--sep)}
+  .ledger li{display:flex;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-3) 0;border-top:1px solid var(--sep);font-size:var(--t-sub);font-weight:600}
+  .ledger small{display:block;font-size:var(--t-cap);font-weight:600;color:var(--label-3)}
+  .ledger b{flex:none;font-variant-numeric:tabular-nums}
+  .ledger .plus{color:var(--accent)}
+  .how{margin-top:var(--sp-4);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-m);background:var(--tint);font-size:var(--t-sub);font-weight:600;color:var(--label-2)}
+
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="happy-ui.css">
+<script src="happi-closet.js" defer></script>
+<script src="happi.js" defer></script>
+<script src="happi-den.js" defer></script>
+<script src="happi-worlds.js" defer></script>
+</head>
+<body>
+<div id="app">
+  <header class="bar">
+    <a class="ib" href="home.html" aria-label="Back to Home"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1>Wardrobe</h1>
+    <button class="bal" id="bal" aria-haspopup="dialog"></button>
+  </header>
+  <section class="stage" id="stage" aria-label="Happi">
+    <div class="turn" id="turn" tabindex="0" role="group" aria-roledescription="turntable">
+      <div class="happi" id="hp" data-pose="content" data-yaw="22"></div>
+      <span class="floor"></span>
+      <span class="tag" id="tag" hidden>Trying on</span>
+      <span class="angle" id="angle" aria-hidden="true">Front</span><span class="vh" id="angle-live" role="status"></span>
+      <button class="rot l" id="rotl" aria-label="Turn Happi left"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="rot r" id="rotr" aria-label="Turn Happi right"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="snaps" id="snaps" role="group" aria-label="Viewing angle"></div>
+    <div class="denhost" id="denhost" hidden></div>
+  </section>
+  <main class="panel" id="panel">
+    <div class="seg" id="seg" role="tablist" aria-label="Shop"></div>
+    <div id="view" role="tabpanel"></div>
+  </main>
+  <footer class="act" id="act" hidden></footer>
+  <div class="scrim" id="scrim" hidden></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden></section>
+</div>
+<script>
+// Wardrobe: nothing here writes Bamboo except Closet.buy/sell; previews never touch storage.
+document.addEventListener('DOMContentLoaded',()=>{
+const C=Closet,H=Happi,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const buzz=()=>navigator.vibrate&&navigator.vibrate(8);
+C.hatchGift(); // the prototype opens Wardrobe straight after hatch; the real app can't reach it earlier
+const BAMBOO='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="1.5" width="7" height="21" rx="3.5" fill="#8fbf7a"/><path d="M8.5 8h7M8.5 15h7" stroke="#44633f" stroke-width="1.7" stroke-linecap="round"/></svg>';
+const X='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bam=n=>`<span class="pr">${BAMBOO}${n}</span>`;
+const S={seg:'wardrobe',slot:'hat',dslot:'wall',sel:null,prev:{},prevCoat:null,prevDen:null,look:null,yaw:22};
+let den=null,hp=$('#hp');
+
+// ---- what the stage shows: equipped set plus whatever is being tried on ----
+const closet=()=>C.get().closet;
+const gear=()=>({...closet().equipped,...S.prev});
+const palette=()=>S.prevCoat?C.palette({coat:S.prevCoat,accent:closet().colour.accent}):C.palette();
+const trying=()=>Object.keys(S.prev).length>0||!!S.prevCoat;
+const dress=()=>{C.applyTo(hp,{gear:gear(),palette:palette()});
+  $('#tag').hidden=!trying()||S.seg==='den';
+  $('#turn').setAttribute('aria-label',`${C.describe(gear(),S.prevCoat?{coat:S.prevCoat,accent:closet().colour.accent}:closet().colour)}${trying()?' Trying on, not bought.':''}`)};
+
+// ---- spin: drag with inertia, arrow buttons, 8 snap angles, arrow keys ----
+const NAMES=['Front','¾ Front right','Profile right','¾ Back right','Back','¾ Back left','Profile left','¾ Front left'];
+const angleName=d=>NAMES[Math.round(((d%360)+360)%360/45)%8];
+const markSnap=deg=>$$('#snaps button').forEach(b=>b.setAttribute('aria-pressed',String(Math.round(((deg%360)+360)%360/45)%8===+b.dataset.i)));
+const spinTo=(deg,ms=380)=>{S.yaw=deg;H.spin(hp,deg,RM()?0:ms);$('#angle').textContent=$('#angle-live').textContent=angleName(deg);markSnap(deg)};
+$('#snaps').innerHTML=NAMES.map((n,i)=>`<button data-i="${i}" aria-label="${n}" aria-pressed="false"></button>`).join('');
+$('#snaps').onclick=e=>{const b=e.target.closest('button');if(b){vel=0;spinTo(+b.dataset.i*45)}};
+$('#rotl').onclick=()=>{vel=0;spinTo(S.yaw-45)};
+$('#rotr').onclick=()=>{vel=0;spinTo(S.yaw+45)};
+let dragging=false,lastX=0,vel=0;
+const turn=$('#turn');
+turn.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;dragging=true;lastX=e.clientX;vel=0;turn.setPointerCapture(e.pointerId)});
+turn.addEventListener('pointermove',e=>{if(!dragging)return;const d=(e.clientX-lastX)*.65;lastX=e.clientX;vel=d;S.yaw+=d;H.spin(hp,S.yaw,0);$('#angle').textContent=angleName(S.yaw)});
+const drop=()=>{if(dragging){$('#angle-live').textContent=angleName(S.yaw);markSnap(S.yaw)} // one announcement per drag, not per frame
+  dragging=false;if(RM())vel=0};
+turn.addEventListener('pointerup',drop);turn.addEventListener('pointercancel',drop);
+turn.addEventListener('keydown',e=>{const d={ArrowLeft:-15,ArrowRight:15}[e.key];if(d){e.preventDefault();vel=0;spinTo(S.yaw+d,160)}});
+window._onHappiFrame=dt=>{if(dragging||Math.abs(vel)<.05)return;S.yaw+=vel;vel*=Math.pow(.94,dt/16);H.spin(hp,S.yaw,0);$('#angle').textContent=angleName(S.yaw)};
+// a Back Item turns Happi to show it; any other Item brings a back-turned Happi to ¾ front
+const apart=(a,b)=>Math.abs((((a-b)%360)+540)%360-180);
+const faceFor=slot=>{if(slot==='back'){if(apart(S.yaw,115)>30)spinTo(115,520)}else if(apart(S.yaw,0)>90)spinTo(22,400)};
+
+// ---- thumbnails: one static Happi per tile, wearing only that Item ----
+const coatHost=id=>`<div class="happi" data-closet="off" data-pose="content" data-yaw="24" data-coat="${id}" data-crop="22 -18 216 262"></div>`;
+const paintThumbs=()=>$$('#view .happi[data-closet=off]').forEach(el=>{
+  if(!el.dataset.coat)return C.paintThumb(el);
+  C.applyTo(el,{gear:{},palette:C.palette({coat:el.dataset.coat,accent:closet().colour.accent})});
+  H.at(el,'content',4000,+el.dataset.yaw);el.querySelector('svg').setAttribute('viewBox',el.dataset.crop)});
+
+// ---- segments ----
+const SEGS=[['wardrobe','Wardrobe'],['den','Den'],['colour','Colour']];
+const drawSeg=()=>{$('#seg').innerHTML=SEGS.map(([k,l])=>`<button role="tab" aria-selected="${S.seg===k}" data-seg="${k}">${l}</button>`).join('')};
+function setSeg(k){
+  S.seg=k;S.sel=null;S.prev={};S.prevCoat=null;S.prevDen=null;S.look=null;
+  const isDen=k==='den';
+  $('#turn').hidden=$('#snaps').hidden=isDen;$('#denhost').hidden=!isDen;
+  if(isDen&&!den)den=Den.mount($('#denhost'),{den:closet().den,slot:Den.slotFor(),pose:'content'});
+  if(!isDen&&den){den.destroy();den=null;$('#denhost').innerHTML=''}
+  render();
+}
+
+// ---- Wardrobe segment ----
+const slotTabs=(list,cur,key,mark)=>`<div class="tabs" role="tablist">${list.map(s=>`<button role="tab" aria-selected="${cur===s.slot||cur===s.id}" data-${key}="${s.slot||s.id}">${s.label}${mark(s)?'<i aria-hidden="true"></i>':''}</button>`).join('')}</div>`;
+function itemTile(it,pick){
+  const own=C.owns(it.id),worn=closet().equipped[it.slot]===it.id,tr=S.prev[it.slot]===it.id,find=it.find&&!own,price=C.priceOf(it.id);
+  const label=worn?'Wearing':own?'Owned':tr?'Trying on':find?`Found on the ${C.REGIONS[it.find].name}`:'';
+  const money=!own&&!find?(price<it.price?`<span class="pr"><s>${it.price}</s>${BAMBOO}${price}</span>`:bam(price)):'';
+  const a11y=`${it.name}, ${worn?'wearing':own?'owned':find?'found on the '+C.REGIONS[it.find].name:price+' Bamboo'}${tr?', trying on':''}`;
+  return `<button class="tile${find?' find':''}" data-item="${it.id}" aria-pressed="${worn?'true':tr?'mixed':'false'}" ${find?'aria-disabled="true"':''} aria-label="${esc(a11y)}">
+    ${pick&&!own?'<span class="off">−20%</span>':''}<div class="th">${C.thumbHost(it)}</div><span class="nm">${esc(it.name)}</span><span class="st">${money||esc(label)}</span></button>`;
+}
+const lookPieces=set=>Object.entries(set).map(([slot,id])=>C.item(id));
+function lookCard(){
+  const L=S.look;if(!L)return '';
+  const pieces=lookPieces(L.set),own=pieces.filter(i=>C.owns(i.id)),miss=pieces.filter(i=>!C.owns(i.id));
+  return `<div class="lookcard"><b>${esc(L.name)}</b><p>You have ${own.length} of ${pieces.length}.${miss.length?' The rest are shown on Happi, not bought yet.':''}</p>
+    ${miss.length?`<div class="miss">${miss.map(i=>i.find?`<button class="dim" disabled>${esc(i.name)} · Found on the ${C.REGIONS[i.find].name}</button>`:`<button data-item="${i.id}">${esc(i.name)} · ${C.priceOf(i.id)}</button>`).join('')}</div>`:''}
+    ${own.length?'<button class="btn wide" style="margin-top:12px" data-wearlook>Wear this Look</button>':''}
+    ${L.my!=null?`<button class="ghost" style="margin-top:8px;width:100%;flex:none" data-dellook="${L.my}">Delete this look</button>`:''}</div>`;
+}
+function wardrobeView(){
+  const c=closet(),picks=C.picks().map(C.item),items=C.ITEMS.filter(i=>i.slot===S.slot);
+  return `<div class="sec">Looks</div>
+    <div class="row">${C.LOOKS.map(l=>`<button class="chip" data-look="p:${l.id}" aria-pressed="${S.look?.name===l.name}">${l.name}</button>`).join('')}${c.looks.map((l,i)=>`<button class="chip" data-look="m:${i}" aria-pressed="${S.look?.my===i}">${esc(l.name)}</button>`).join('')}</div>
+    <div class="tools"><button class="ghost" data-act="shuffle">Shuffle</button><button class="ghost" data-act="clear">Clear</button><button class="ghost" data-act="save" ${c.looks.length>=3||!Object.keys(c.equipped).length?'disabled':''}>${c.looks.length>=3?'3 looks saved':'Save look'}</button></div>
+    ${lookCard()}
+    <div class="sec">Today’s picks <small>20% off</small></div>
+    <div class="picks">${picks.map(i=>itemTile(i,true)).join('')}</div>
+    ${slotTabs(C.SLOTS,S.slot,'slot',s=>c.equipped[s.id])}
+    <div class="grid">${items.map(i=>itemTile(i)).join('')}</div>`;
+}
+
+// ---- Den segment ----
+function denTile(slot,o){
+  const own=C.denOwns(slot,o.id),used=closet().den[slot]===o.id,tr=S.prevDen&&S.prevDen.slot===slot&&S.prevDen.id===o.id;
+  const label=used?'In the Den':own?(o.price?'Owned':'Starter'):tr?'Trying on':'';
+  const a11y=`${o.name}, ${used?'in the Den':own?'owned':o.price+' Bamboo'}${tr?', trying on':''}`;
+  return `<button class="tile" data-den="${slot}:${o.id}" aria-pressed="${used?'true':tr?'mixed':'false'}" aria-label="${esc(a11y)}">
+    <div class="th">${Den.optionThumb(slot,o.id,Den.slotFor())}</div><span class="nm">${esc(o.name)}</span><span class="st">${own||tr?esc(label):bam(o.price)}</span></button>`;
+}
+const denView=()=>{const d=C.denSlot(S.dslot);
+  return `${slotTabs(C.DEN.map(x=>({id:x.slot,label:x.label})),S.dslot,'dslot',()=>false)}
+    <div class="grid">${d.options.map(o=>denTile(d.slot,o)).join('')}</div>
+    <p class="note">Starter pieces are free and stay. Trying a piece shows it in the room above.</p>`};
+
+// ---- Colour segment ----
+function coatTile(c){
+  const own=closet().coats.includes(c.id),used=closet().colour.coat===c.id,tr=S.prevCoat===c.id,locked=!C.coatUnlocked(c);
+  const label=used?'Wearing':own?'Owned':tr?'Trying on':locked?'At Little panda':'';
+  const a11y=`${c.name} coat, ${used?'wearing':own?'owned':locked?'comes at Little panda':c.price+' Bamboo'}${tr?', trying on':''}`;
+  return `<button class="tile${locked?' find':''}" data-coat="${c.id}" aria-pressed="${used?'true':tr?'mixed':'false'}" ${locked?'aria-disabled="true"':''} aria-label="${esc(a11y)}">
+    <div class="th">${coatHost(c.id)}</div><span class="nm">${esc(c.name)}</span><span class="st">${own||tr||locked?esc(label):bam(c.price)}</span></button>`;
+}
+const colourView=()=>{const c=closet().colour;
+  return `<div class="sec">Heart <small>free</small></div>
+    <div class="row">${C.ACCENTS.map(a=>`<button class="sw" data-accent="${a.id}" aria-pressed="${c.coat==='classic'&&c.accent===a.id}" aria-label="${a.name} heart"><i style="background:${a.hex}"></i><span>${a.name}</span></button>`).join('')}</div>
+    <div class="sec">Coats</div>
+    <div class="grid">${C.COATS.map(coatTile).join('')}</div>
+    <p class="note">A coat recolours all of Happi. Your Items keep their own colours.</p>`};
+
+// ---- action bar ----
+function barItem(it){
+  const own=C.owns(it.id),worn=closet().equipped[it.slot]===it.id,price=C.priceOf(it.id),bal=C.balance(),sp=C.sellPrice(it.id);
+  if(!own)return bal>=price
+    ?`<div class="inf"><small>Trying on</small><b>${esc(it.name)}</b></div><button class="btn" data-buy>Buy ${BAMBOO} ${price}</button>`
+    :`<div class="inf"><small>Trying on</small><b>${esc(it.name)}</b><em>${price} · you have ${bal}</em></div><button class="btn" disabled>Buy</button>`;
+  return `<div class="inf"><small>${worn?'Wearing':'Owned'}</small><b>${esc(it.name)}</b>${sp&&worn?'<em>Take it off to sell back</em>':''}</div>
+    ${sp&&!worn?`<button class="btn sub" data-sell>Sell ${sp}</button>`:''}<button class="btn" data-toggle>${worn?'Take off':'Wear'}</button>`;
+}
+function barDen(slot,o){
+  const own=C.denOwns(slot,o.id),used=closet().den[slot]===o.id,bal=C.balance(),sp=C.denSellPrice(slot,o.id);
+  if(!own)return bal>=o.price
+    ?`<div class="inf"><small>Trying on</small><b>${esc(o.name)}</b></div><button class="btn" data-buy>Buy ${BAMBOO} ${o.price}</button>`
+    :`<div class="inf"><small>Trying on</small><b>${esc(o.name)}</b><em>${o.price} · you have ${bal}</em></div><button class="btn" disabled>Buy</button>`;
+  return `<div class="inf"><small>${used?'In the Den':'Owned'}</small><b>${esc(o.name)}</b>${sp&&used?'<em>Swap it out to sell back</em>':''}</div>
+    ${sp&&!used?`<button class="btn sub" data-sell>Sell ${sp}</button>`:''}${used?'':`<button class="btn" data-use>Use</button>`}`;
+}
+function barCoat(c){
+  const own=closet().coats.includes(c.id),used=closet().colour.coat===c.id,bal=C.balance();
+  if(!own)return bal>=c.price
+    ?`<div class="inf"><small>Trying on</small><b>${esc(c.name)} coat</b></div><button class="btn" data-buy>Buy ${BAMBOO} ${c.price}</button>`
+    :`<div class="inf"><small>Trying on</small><b>${esc(c.name)} coat</b><em>${c.price} · you have ${bal}</em></div><button class="btn" disabled>Buy</button>`;
+  return `<div class="inf"><small>${used?'Wearing':'Owned'}</small><b>${esc(c.name)} coat</b></div>${used?'':'<button class="btn" data-use>Wear</button>'}`;
+}
+function drawBar(){
+  const s=S.sel,bar=$('#act');
+  if(!s){bar.hidden=true;return}
+  bar.innerHTML=s.k==='item'?barItem(C.item(s.id)):s.k==='den'?barDen(s.slot,C.denOption(s.slot,s.id)):barCoat(C.coat(s.id));
+  bar.hidden=false;
+}
+
+// ---- render ----
+const KEYS=['item','den','coat','slot','dslot','seg','look','accent','act','buy','sell','toggle','use','wearlook'];
+const keyOf=f=>{const k=f&&f.dataset&&KEYS.find(x=>f.dataset[x]!==undefined);return k&&`${f.closest('.picks')?'.picks ':''}[data-${k}="${f.dataset[k]}"]`};
+function render(){
+  const scrolls=$$('#view .row,#view .tabs,#view .picks').map(e=>e.scrollLeft);
+  const focus=keyOf(document.activeElement);
+  $('#bal').innerHTML=`${BAMBOO}${C.balance()}`;
+  $('#bal').setAttribute('aria-label',`Bamboo balance ${C.balance()}. Open history`);
+  drawSeg();
+  $('#view').innerHTML=S.seg==='wardrobe'?wardrobeView():S.seg==='den'?denView():colourView();
+  $$('#seg button').forEach(b=>b.setAttribute('aria-controls','view'));
+  if(S.seg!=='den')paintThumbs();
+  drawBar();dress();
+  if(den)den.update({den:S.prevDen?{...closet().den,[S.prevDen.slot]:S.prevDen.id}:closet().den});
+  $$('#view .row,#view .tabs,#view .picks').forEach((e,i)=>{e.scrollLeft=scrolls[i]||0});
+  if(focus){const n=$(`#app ${focus}`);if(n&&n!==document.activeElement)n.focus({preventScroll:true})}
+}
+C.subscribe(()=>{$('#bal').classList.remove('pop');void $('#bal').offsetWidth;if(!RM())$('#bal').classList.add('pop');render()});
+
+// ---- toast and sheets ----
+let toastT=0;
+const toast=t=>{$('.toast')?.remove();const n=Object.assign(document.createElement('div'),{className:'toast',textContent:t});n.setAttribute('role','status');$('#app').append(n);clearTimeout(toastT);toastT=setTimeout(()=>n.remove(),2200)};
+let from=null,fromKey=null;
+const openSheet=html=>{from=document.activeElement;fromKey=keyOf(from);$('#sheet').innerHTML=`<button class="x" data-close aria-label="Close">${X}</button>${html}`;$('#scrim').hidden=$('#sheet').hidden=false;$$('#panel,.bar,#act').forEach(e=>e.inert=true);$('#sheet .x').focus()};
+const closeSheet=()=>{$('#scrim').hidden=$('#sheet').hidden=true;$$('#panel,.bar,#act').forEach(e=>e.inert=false);
+  // the opener is often redrawn by the purchase it started: find its successor, else the next sensible control
+  (fromKey&&$(`#app ${fromKey}`)||(from&&from!==document.body&&from.isConnected&&from)||(!$('#act').hidden&&$('#act button:not(:disabled)'))||$('#view .tile')||$('#bal')).focus()};
+const when=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const ledgerSheet=()=>openSheet(`<h3 id="sh-t">Your Bamboo</h3><div class="big">${BAMBOO}${C.balance()}</div>
+  <ul class="ledger">${C.ledger().map(e=>`<li><span>${esc(e.ev)}<small>${when(e.t)}</small></span><b class="${e.amt>0?'plus':''}">${e.amt>0?'+':'−'}${Math.abs(e.amt)}</b></li>`).join('')||'<li><span>Nothing yet</span></li>'}</ul>
+  <p class="how">Practice fills Happi’s Energy. When Happi comes back from an Adventure, practice earns Bamboo. It never runs out or goes away.</p>`);
+
+const target=()=>{const s=S.sel;return s.k==='item'?{name:C.item(s.id).name,price:C.priceOf(s.id),buy:()=>C.buy(s.id)}
+  :s.k==='den'?{name:C.denOption(s.slot,s.id).name,price:C.denOption(s.slot,s.id).price,buy:()=>C.buyDen(s.slot,s.id)}
+  :{name:`${C.coat(s.id).name} coat`,price:C.coat(s.id).price,buy:()=>C.buyCoat(s.id)}};
+const buySheet=()=>{const t=target(),left=C.balance()-t.price;
+  openSheet(`<h3 id="sh-t">Buy ${esc(t.name)}?</h3><p class="lede">${t.price} Bamboo. You’ll have ${left} left.</p>
+    <button class="btn wide" data-confirm>Buy ${BAMBOO} ${t.price}</button><button class="later" data-close>Not now</button>`)};
+const sellSheet=()=>{const s=S.sel,n=s.k==='item'?C.item(s.id).name:C.denOption(s.slot,s.id).name,amt=s.k==='item'?C.sellPrice(s.id):C.denSellPrice(s.slot,s.id);
+  openSheet(`<h3 id="sh-t">Sell ${esc(n)}?</h3><p class="lede">You get ${amt} Bamboo back. You can buy it again any time.</p>
+    <button class="btn wide" data-sellok>Sell for ${amt}</button><button class="later" data-close>Keep it</button>`)};
+const cheer=()=>{if(RM())return;H.set(hp,'proud');setTimeout(()=>{if(hp.dataset.pose==='proud')H.set(hp,'content')},2000)};
+
+// ---- one delegated click handler ----
+function tapItem(id,keep){
+  const it=C.item(id);
+  if(it.find&&!C.owns(id))return toast(`Found on the ${C.REGIONS[it.find].name}`);
+  S.sel={k:'item',id};
+  if(C.owns(id)){delete S.prev[it.slot];if(S.look)S.prev={};S.look=null;C.toggle(id);if(closet().equipped[it.slot]===id)faceFor(it.slot);C.announce(C.describe())}
+  else{S.prev=keep?{...S.prev,[it.slot]:id}:{[it.slot]:id};if(!keep)S.look=null;faceFor(it.slot);render()}
+}
+function tapLook(key){
+  const [kind,ref]=key.split(':'),L=kind==='p'?C.LOOKS.find(l=>l.id===ref):{...closet().looks[+ref],my:+ref};
+  if(!L)return;
+  S.sel=null; // browsing a Look only previews it on Happi (slots it leaves empty show bare); nothing is worn or saved until "Wear this Look"
+  S.prev=Object.fromEntries(C.SLOTS.map(sl=>{const id=L.set[sl.id];return [sl.id,id&&(C.owns(id)||!C.item(id).find)?id:'']}));
+  S.look={name:L.name,set:L.set,my:L.my,key};
+  C.announce(`${L.name} look, preview. ${C.describe(gear())}`);render();
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest.bind(e.target),el=sel=>t(sel);
+  if(el('[data-close]'))return closeSheet();
+  if(el('#bal'))return ledgerSheet();
+  let b;
+  if((b=el('[data-seg]')))return b.dataset.seg===S.seg?0:setSeg(b.dataset.seg);
+  if((b=el('[data-slot]'))){S.slot=b.dataset.slot;S.sel=null;S.prev={};S.look=null;return render()}
+  if((b=el('[data-dslot]'))){S.dslot=b.dataset.dslot;S.sel=null;S.prevDen=null;return render()}
+  if((b=el('[data-item]')))return tapItem(b.dataset.item,!!b.closest('.lookcard'));
+  if((b=el('[data-look]')))return tapLook(b.dataset.look);
+  if((b=el('[data-act]'))){S.sel=null;S.prev={};S.look=null;const a=b.dataset.act;
+    if(a==='shuffle'){C.shuffle()}else if(a==='clear'){C.clear()}else if(Object.keys(closet().equipped).length){C.saveLook();toast('Look saved')}
+    return a==='save'?0:C.announce(C.describe())}
+  if(el('[data-wearlook]')){const L=S.look;S.prev={};S.look=null;S.sel=null;C.wearLook(L.set);C.announce(`${L.name} look on. ${C.describe()}`);$(`[data-look="${L.key}"]`)?.focus();return}
+  if((b=el('[data-dellook]'))){S.look=null;S.prev={};return C.deleteLook(+b.dataset.dellook)}
+  if((b=el('[data-den]'))){const [slot,id]=b.dataset.den.split(':');S.sel={k:'den',slot,id}; // a Den piece is shown in the room first; Use, Buy or Sell is the next tap
+    S.prevDen=closet().den[slot]===id?null:{slot,id};return render()}
+  if((b=el('[data-accent]'))){S.prevCoat=null;C.useAccent(b.dataset.accent);return C.announce(C.describe())}
+  if((b=el('[data-coat]'))){const c=C.coat(b.dataset.coat);if(!C.coatUnlocked(c))return toast(`Comes at ${C.STAGES[c.minStage][1]}`);
+    S.sel={k:'coat',id:c.id};
+    if(closet().coats.includes(c.id)){S.prevCoat=null;return C.useCoat(c.id)}
+    S.prevCoat=c.id;return render()}
+  if(el('[data-buy]'))return buySheet();
+  if(el('[data-sell]'))return sellSheet();
+  if(el('[data-toggle]')){const it=C.item(S.sel.id);C.toggle(it.id);return C.announce(C.describe())}
+  if(el('[data-use]')){const s=S.sel;S.prevDen=null;return s.k==='den'?C.useDen(s.slot,s.id):C.useCoat(s.id)}
+  if((b=el('[data-confirm]'))){b.disabled=true;buzz();const t=target(),r=t.buy(); // disabled first: a double tap can't charge twice, and the store refuses an owned Item anyway
+    if(r.ok||r.reason==='owned'){S.prev={};S.prevCoat=null;S.prevDen=null;S.look=null;render();if(r.ok){cheer();C.announce(`Bought ${t.name}. ${C.describe()}`)}}
+    else toast(r.reason==='poor'?`${t.price} · you have ${C.balance()}`:'That did not go through. Try again.');
+    closeSheet();
+    return}
+  if((b=el('[data-sellok]'))){b.disabled=true;const s=S.sel,r=s.k==='item'?C.sell(s.id):C.sellDen(s.slot,s.id);S.sel=null;S.prevDen=null;if(r.ok)toast(`Sold for ${r.amt??''}`.trim());render();return closeSheet()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
+$('#sheet').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=$$('#sheet button:not(:disabled)'),i=f.indexOf(document.activeElement);
+  if(e.shiftKey&&i<=0){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}});
+
+spinTo(22,0);
+render();
+});
+</script>
+</body>
+</html>

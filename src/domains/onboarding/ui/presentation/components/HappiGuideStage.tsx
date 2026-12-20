@@ -176,10 +176,6 @@ export function HappiGuideStage({
           <Circle cx={159.5} cy={97} r={3} fill="#FFF" />
           <Circle cx={155.5} cy={103} r={2} fill="#FFF" />
 
-          {/* Cheeks */}
-          <Ellipse cx={99} cy={129} rx={24} ry={12} fill="#F9DEE1" opacity={0.6} />
-          <Ellipse cx={165.5} cy={133} rx={24} ry={12} fill="#F9DEE1" opacity={0.6} />
-
           {/* Nose & Mouth */}
           <Ellipse cx={131.75} cy={113.75} rx={7} ry={4.6} fill={INK} />
           <Path

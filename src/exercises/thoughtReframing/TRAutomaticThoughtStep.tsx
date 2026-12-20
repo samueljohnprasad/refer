@@ -12,7 +12,7 @@ export function TRAutomaticThoughtStep({ response, onUpdate, readOnly }: StepPro
   const { thoughts } = sceneFor(response.situation);
   return (
     <StepShell>
-      <StepTitle title="What went through your mind?" subtitle="Write it the way it showed up, even if it sounds harsh." />
+      <StepTitle title="What went through your mind?" subtitle="Write it the way it showed up, even if it sounds harsh." first />
       <TRSnapshot text={response.situation} />
       <TRThoughtBubble>
         <TRInput

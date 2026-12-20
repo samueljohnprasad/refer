@@ -3,7 +3,8 @@
 // quick-reply chips and the fact row. Presentation only; steps own the state.
 import React from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
-import { Feather } from "@expo/vector-icons";
+import { Chip, type ChipKind } from "@/src/domains/thoughtCatcher/ui/presentation/components/Chip";
+import { LineIcon } from "@/src/domains/thoughtCatcher/ui/presentation/components/LineIcon";
 import { APP_FONT_FAMILIES } from "@/src/theme/typography";
 
 const INK = "#5f7f58";
@@ -33,11 +34,12 @@ export function TRInput({ value, onChangeText, placeholder, label, maxLength, ed
       multiline
       textAlignVertical="top"
       style={{
-        minHeight: xl ? 144 : 96,
+        minHeight: xl ? 153 : 102, // 9rem and 6rem at the prototype's 17px root
         padding: 0,
-        fontFamily: APP_FONT_FAMILIES.bold,
+        // an empty field shows its placeholder in this style: `::placeholder` is 600, typed text 700
+        fontFamily: value ? APP_FONT_FAMILIES.bold : APP_FONT_FAMILIES.semiBold,
         fontSize: xl ? 24 : 20,
-        lineHeight: xl ? 31 : 28,
+        lineHeight: xl ? 31.2 : 28, // 24 / 1.3 and 20 / 1.4
         color: "#142414",
       }}
     />
@@ -55,38 +57,28 @@ export function TRViewfinder(props: React.ComponentProps<typeof TRInput>) {
 
 export function TRNote({ text, ok }: { text: string; ok?: boolean }) {
   return (
-    <Text accessibilityLiveRegion="polite" className={`mt-2 min-h-[18px] text-t-foot font-semibold ${ok ? "text-happy-accent" : "text-happy-label-3"}`}>
+    <Text accessibilityLiveRegion="polite" className={`mt-2 min-h-[17.55px] text-t-foot font-nunito-semibold leading-[18.85px] ${ok ? "text-happy-accent" : "text-happy-label-3"}`}>
       {text}
     </Text>
   );
 }
 
-export function TRQuickReplies({ label, items, onPick, selected }: {
+/** `.qr`: a suggestion that fills a field is flat; a starter ("Start with") is an answer-style tactile chip (happy-ui.css) */
+export function TRQuickReplies({ label, items, onPick, selected, kind = "suggestion" }: {
   label: string;
   items: readonly string[];
   onPick: (text: string) => void;
   selected?: string;
+  kind?: ChipKind;
 }) {
   if (items.length === 0) return null;
   return (
     <View>
-      <Text className="mt-6 text-t-foot font-bold text-happy-label-2">{label}</Text>
+      <Text className="mt-6 text-t-foot font-nunito-bold leading-[18.85px] text-happy-label-2">{label}</Text>
       <View className="mt-2 flex-row flex-wrap gap-2">
-        {items.map((t) => {
-          const on = selected === t;
-          return (
-            <Pressable
-              key={t}
-              onPress={() => onPick(t)}
-              accessibilityRole="button"
-              accessibilityState={{ selected: on }}
-              className="min-h-11 max-w-full justify-center rounded-full px-4 py-2 active:scale-[0.97]"
-              style={{ backgroundColor: on ? "#eef3ea" : "#f7f7f7", borderWidth: 2, borderColor: on ? INK : "transparent" }}
-            >
-              <Text className="text-t-sub font-semibold leading-[20px] text-happy-label">{t}</Text>
-            </Pressable>
-          );
-        })}
+        {items.map((t) => (
+          <Chip key={t} kind={kind} label={t.trim()} on={selected !== undefined && selected.trim() === t.trim()} onPress={() => onPick(t)} />
+        ))}
       </View>
     </View>
   );
@@ -125,9 +117,15 @@ export function TRFactRow({ marker, value, onChangeText, onAdd, canAdd, placehol
         accessibilityRole="button"
         accessibilityLabel="Put this fact on the scale"
         className="h-12 w-12 items-center justify-center rounded-full"
-        style={{ backgroundColor: canAdd ? INK : "#e5e5e5", borderBottomWidth: 4, borderBottomColor: canAdd ? INK_RIM : "#cfcfcf" }}
+        // happy-ui.css: disabled is transparent with a quiet plus; pressed sinks 2 into its 4px rim
+        style={({ pressed }) => ({
+          backgroundColor: canAdd ? INK : "transparent",
+          borderBottomWidth: canAdd && pressed ? 2 : 4,
+          borderBottomColor: canAdd ? INK_RIM : "transparent",
+          transform: [{ translateY: canAdd && pressed ? 2 : 0 }],
+        })}
       >
-        <Feather name="plus" size={22} color={canAdd ? "#fff" : "#4b4b4b"} />
+        <LineIcon name="plus" size={22} color={canAdd ? "#fff" : "#767676"} />
       </Pressable>
     </View>
   );

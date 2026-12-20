@@ -31,6 +31,7 @@ import { DailyGoalPicker } from "./components/DailyGoalPicker";
 import { SettingsItem } from "./components/SettingsItem";
 import { SettingsDialogs } from "./components/SettingsDialogs";
 import { SettingsDevSection } from "./components/SettingsDevSection";
+import { ToneSettingsRow } from "./components/ToneSettingsRow";
 
 import { useSettingsModals } from "./hooks/useSettingsModals";
 import { useSettingsBulkImport } from "./hooks/useSettingsBulkImport";
@@ -179,6 +180,7 @@ export default function SettingsScreen() {
             onPress={handleCopyUserId}
             showArrow={false}
           />
+          <ToneSettingsRow />
         </SettingsSection>
 
         <SettingsSection title={t("sections.communitySupport")}>

@@ -2,8 +2,9 @@
 // the app's existing MoodIcon set, ported verbatim (circle head + 2 eye dots + a mouth path per mood).
 import React from 'react';
 import Svg, { Circle, Path } from 'react-native-svg';
+import type { MoodKey } from '../../../domain/moods';
 
-export type MoodKey = 'terrible' | 'bad' | 'okay' | 'good' | 'great';
+export type { MoodKey };
 
 const MOUTHS: Record<MoodKey, string> = {
   terrible: 'M8 16.5q4-3.5 8 0',

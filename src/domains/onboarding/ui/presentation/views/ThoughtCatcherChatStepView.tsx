@@ -7,11 +7,11 @@ import Animated, { LinearTransition, Easing, withTiming } from 'react-native-rea
 import { Button } from '@/src/components/ui/Button';
 import { GoalId } from '../../../domain/enums';
 import type { ChatMessage } from '../../../domain/types';
-import type { HappiGuideMotion } from '../../containers/useHappiGuideMotion';
+import type { HappiGuideMotion } from '@/src/components/ui/happy-scene/useHappiGuideMotion';
 import { ChatMessageBubble } from '../components/ChatMessageBubble';
 import { TypingIndicator } from '../components/TypingIndicator';
 import { SceneArtSvg } from '../components/SceneArtSvg';
-import { HappiStage } from '../components/HappiStage';
+import { HappiStage } from '@/src/components/ui/happy-scene/HappiStage';
 import { sayIn } from '../animations';
 
 export interface ThoughtCatcherChatStepViewProps {

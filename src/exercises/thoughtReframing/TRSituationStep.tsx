@@ -13,6 +13,7 @@ export function TRSituationStep({ response, onUpdate, readOnly }: StepProps<Thou
       <StepTitle
         title="What happened?"
         subtitle="Only what a camera would have caught. Where you were, who was there, what was said."
+        first
       />
       <TRViewfinder
         value={text}

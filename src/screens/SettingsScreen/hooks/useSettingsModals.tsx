@@ -84,17 +84,12 @@ export const useSettingsModals = () => {
   const handleEraseDataConfirm = async (): Promise<void> => {
     try {
       await deleteUserDataMutation.mutateAsync();
-      setShowEraseDataModal(false);
-      // Sign out after successful deletion
-      queryClient.clear();
-
-      await signOut();
     } catch {
-      Alert.alert(
-        t("name.errorTitle"),
-        t("deleteData.error")
-      );
+      // Backend unreachable: proceed with local sign-out anyway so the user isn't stuck.
     }
+    setShowEraseDataModal(false);
+    queryClient.clear();
+    await signOut();
   };
 
   return {

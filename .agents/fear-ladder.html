@@ -478,7 +478,7 @@ function show(){
   s.bind&&s.bind();
 }
 $('#next').onclick=()=>{ if(steps[idx].go&&steps[idx].go())return;
-  if(idx===steps.length-1){toast('Saved to your exercise history');restart();return} idx++;show()};
+  if(idx===steps.length-1){toast('Saved to your exercise history');window.Closet&&Closet.reward('practice');restart();return} idx++;show()};
 $('#back').onclick=()=>{if(idx>0){idx--;show()}};
 $('#secondary').onclick=()=>{idx=1;show()};
 $('#close').onclick=()=>{if(confirm('Exit exercise? Your progress will be lost.'))restart()};
@@ -486,5 +486,6 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 function restart(){R=fresh();idx=0;show()}
 show();
 </script>
+<script src="happi-closet.js" defer></script>
 </body>
 </html>

@@ -67,6 +67,14 @@ export default function GamificationGroupLayout() {
           animation: "slide_from_bottom",
         }}
       />
+      <Stack.Screen
+        name="quests"
+        options={{
+          headerShown: false,
+          freezeOnBlur: true,
+          animation: "slide_from_right",
+        }}
+      />
     </Stack>
   );
 }

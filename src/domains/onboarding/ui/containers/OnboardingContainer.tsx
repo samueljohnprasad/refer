@@ -18,10 +18,10 @@ import { useChatMessages } from './hooks/useChatMessages';
 import { useReflectionDraft } from './hooks/useReflectionDraft';
 import { useReminderSelection } from './hooks/useReminderSelection';
 import { useComposerState } from './hooks/useComposerState';
-import { useHappiGuideMotion, ActingPose } from './useHappiGuideMotion';
+import { useHappiGuideMotion, ActingPose } from '@/src/components/ui/happy-scene/useHappiGuideMotion';
 
 import { OnboardingHeader } from '../presentation/components/OnboardingHeader';
-import { HappiStage } from '../presentation/components/HappiStage';
+import { HappiStage } from '@/src/components/ui/happy-scene/HappiStage';
 import { HelloStepView } from '../presentation/views/HelloStepView';
 import { GoalPickStepView } from '../presentation/views/GoalPickStepView';
 import { ThoughtCatcherChatStepView } from '../presentation/views/ThoughtCatcherChatStepView';

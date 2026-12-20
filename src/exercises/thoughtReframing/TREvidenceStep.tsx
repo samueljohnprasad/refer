@@ -2,11 +2,11 @@
 // Socratic question, then one fact at a time into a row, the facts as stones, starter facts underneath.
 import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { Feather } from "@expo/vector-icons";
+import { LineIcon } from "@/src/domains/thoughtCatcher/ui/presentation/components/LineIcon";
 import type { ThoughtReframingResponse, StepProps } from "@/src/types/exerciseFlow";
 import { StepShell, StepTitle } from "./customStepShared";
 import { TRBalanceCard } from "./TRBalanceCard";
-import { TRFactList, type TRFactKind } from "./TRFactList";
+import { TRFactList, TRStone, type TRFactKind } from "./TRFactList";
 import { TRFactRow, TRQuickReplies } from "./TRFields";
 import { TRSaidBubble } from "./TRSaidBubble";
 import { SOCRATIC, hasWords, sceneFor } from "./trWriting";
@@ -16,19 +16,12 @@ const COPY: Record<TRFactKind, { title: string; subtitle: string }> = {
   against: { title: "And what goes against it?", subtitle: "Anything that makes the thought less certain." },
 };
 
-const Stone = ({ kind }: { kind: TRFactKind }) =>
-  kind === "for" ? (
-    <View style={{ width: 14, height: 12, borderRadius: 3, backgroundColor: "#5f7f58", borderBottomWidth: 3, borderBottomColor: "#44633f" }} />
-  ) : (
-    <View style={{ width: 14, height: 13, borderRadius: 7, backgroundColor: "#f5b942", borderBottomWidth: 3, borderBottomColor: "#e09a24" }} />
-  );
-
 function SocraticAsk() {
   const [i, setI] = useState(0);
   return (
     <View className="mb-4 flex-row items-center gap-2">
       <View className="flex-1 rounded-2xl bg-happy-tint px-4 py-3">
-        <Text className="text-t-body font-bold leading-[23px] text-happy-label">{SOCRATIC[i]}</Text>
+        <Text className="text-t-body font-nunito-bold leading-[22.95px] text-happy-label">{SOCRATIC[i]}</Text>
       </View>
       <Pressable
         onPress={() => setI((n) => (n + 1) % SOCRATIC.length)}
@@ -36,7 +29,7 @@ function SocraticAsk() {
         accessibilityLabel="Ask a different question"
         className="h-11 w-11 items-center justify-center"
       >
-        <Feather name="refresh-cw" size={22} color="#44633f" />
+        <LineIcon name="again" size={22} color="#44633f" />
       </Pressable>
     </View>
   );
@@ -71,7 +64,7 @@ export function TREvidenceStep({ kind, response, onUpdate, onNext, readOnly, set
       {kind === "against" && !readOnly && <SocraticAsk />}
       {!readOnly && (
         <TRFactRow
-          marker={<Stone kind={kind} />}
+          marker={<TRStone kind={kind} />}
           value={draft}
           onChangeText={setDraft}
           onAdd={() => add(draft) && setDraft("")}

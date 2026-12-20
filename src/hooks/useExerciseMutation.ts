@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/src/network/auth/supabase";
 import { useAuth } from "@/src/context/AuthContext";
+import { markDoneToday } from "@/src/lib/doneTodayBus";
 import type {
   ExerciseEntry,
   ExerciseSavePayload,
@@ -47,6 +48,17 @@ export const useExerciseMutation = (): UseExerciseMutationReturn => {
         selected_date: payload.selected_date,
       };
 
+      if (payload.practice) {
+        const { sessionId, pathId, pathVersion, source, id: practiceId } = payload.practice;
+        Object.assign(row, {
+          practice_session_id: sessionId,
+          path_id: pathId,
+          path_version: pathVersion,
+          practice_source: source,
+          practice_id: practiceId ?? null,
+        });
+      }
+
       // Include id for updates (upsert)
       if (id) {
         row.id = id;
@@ -69,7 +81,8 @@ export const useExerciseMutation = (): UseExerciseMutationReturn => {
 
       return data as any as ExerciseEntry;
     },
-    onSuccess: (_data, { id }): void => {
+    onSuccess: (_data, { id, payload }): void => {
+      if (payload.status === "completed") markDoneToday(payload.exercise_type);
       queryClient.invalidateQueries({ queryKey: ["exercises"] });
       queryClient.invalidateQueries({ queryKey: ["cbt_history"] });
       queryClient.invalidateQueries({ queryKey: ["completed_exercises_count"] });

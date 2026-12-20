@@ -5,6 +5,7 @@ import type {
   ExerciseStepDef,
   ExerciseSavePayload,
   ExerciseStatus,
+  PracticeContext,
 } from "@/src/types/exerciseFlow";
 import { formateDate_y_m_d } from "@/src/utils/date";
 
@@ -36,6 +37,7 @@ export function useExerciseFlow<T extends Record<string, any>>(
   config: ExerciseConfig<T>,
   existingEntry?: ExerciseEntry | null,
   readOnly: boolean = false,
+  practice?: PracticeContext,
 ): UseExerciseFlowReturn<T> {
   const { steps, initialResponse, schemaVersion, type: exerciseType } = config;
 
@@ -207,8 +209,10 @@ export function useExerciseFlow<T extends Record<string, any>>(
       response: response as Record<string, any>,
       step_timings: stepTimings,
       selected_date: formateDate_y_m_d(new Date()),
+      practice,
     }),
     [
+      practice,
       exerciseType,
       schemaVersion,
       currentStepDef,

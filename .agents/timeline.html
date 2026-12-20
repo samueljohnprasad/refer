@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Timeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+  /* ===== tokens (same as home.html; happy-ui.css wins on shared ones) ===== */
+  :root{
+    --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;
+    --r-s:12px;--r-m:16px;--r-card:24px;--r-pill:999px;--tap:44px;
+    --dur:.28s;--ease:cubic-bezier(.32,.72,0,1);--spring:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.23,1,.32,1);
+    --font:"Nunito",ui-rounded,-apple-system,system-ui,sans-serif;
+    --bg:#fff;--surface:#fff;--surface-2:#f7f7f7;--tint:#f2f8ef;--cloud-lo:#e4eee0;
+    --label:#142414;--label-2:#4b4b4b;--label-3:#767676;--sep:#e5e5e5;--rim:#cfcfcf;
+    --accent:#44633f;--on-accent:#fff;--ink:#5f7f58;--on-ink:#fff;--ink-rim:#29452a;
+    --rimw:4px;color-scheme:light;
+  }
+  @media (prefers-contrast:more){:root{--sep:currentColor;--label-3:var(--label-2)}}
+  *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  html{font-size:17px}
+  body{font-family:var(--font);background:var(--bg);color:var(--label);min-height:100dvh;display:flex;justify-content:center;-webkit-font-smoothing:antialiased}
+  #app{width:100%;max-width:430px;height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--surface-2)}
+  @media (min-width:600px){body{align-items:center;background:#d9d8d3}#app{width:390px;height:min(844px,calc(100dvh - 48px));border-radius:48px;box-shadow:0 0 0 10px #142414}}
+  button,a{font:inherit;color:inherit;cursor:pointer}
+  a{text-decoration:none}
+  button{border:0;background:none;padding:0}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* ===== screen: BitePal Statistics (soft ground, white 24px cards, label + hero numeral + chart) ===== */
+  main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+    padding:calc(var(--sp-3) + env(safe-area-inset-top)) var(--gutter) 0;
+    background:linear-gradient(var(--tint),var(--surface-2) 260px) no-repeat}
+  main::-webkit-scrollbar{display:none}
+  .top{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-4) var(--sp-1) var(--sp-4)}
+  .top p{margin-top:2px;font-size:var(--t-sub);font-weight:600;color:var(--label-3)}
+  .pager{display:flex;gap:var(--sp-1)}
+  .pager button{width:var(--tap);height:var(--tap);display:grid;place-items:center;border-radius:50%;background:var(--surface);color:var(--accent);box-shadow:0 0 0 1px var(--sep)}
+  .pager button:disabled{color:var(--rim);box-shadow:none;background:transparent}
+  .pager button:active:not(:disabled){transform:scale(.92)}
+  main .card{padding:var(--pad-card) var(--pad-card) 20px;border-radius:var(--r-card);background:var(--surface);margin-bottom:var(--gap-card)}
+  .lbl{font-size:var(--t-foot);font-weight:600;color:var(--label-2)}
+  .rise{animation:rise .5s var(--out) both;animation-delay:calc(var(--i,0)*70ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}}
+
+  /* ===== Happi noticed: swipeable insight cards (Fitbit coach card, ABY "noticed", Tolan insights).
+     Each card: one plain-language finding, the evidence drawn small, what it's based on, and a way to say if it helped. ===== */
+  .ai{margin:0 calc(-1*var(--gutter)) var(--gap-card)}
+  .ai-h{display:flex;align-items:center;gap:var(--sp-2);padding:0 calc(var(--gutter) + var(--sp-1)) var(--sp-3)}
+  .ai-h .face{width:36px;height:36px;border-radius:50%;overflow:hidden;background:var(--surface);box-shadow:0 0 0 2px var(--surface),0 2px 6px rgba(20,36,20,.12);flex:none}
+  .ai-h .face svg{width:100%;height:100%}
+  .ai-h b{font-size:var(--t-sub);font-weight:800}
+  .ai-h span{margin-left:auto;font-size:var(--t-cap);font-weight:700;color:var(--label-3)}
+  .spark{width:14px;height:14px;color:var(--accent);margin-left:-2px}
+  .rail{display:flex;gap:var(--sp-3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--gutter) var(--sp-2);scroll-padding:0 var(--gutter)}
+  .rail::-webkit-scrollbar{display:none}
+  .ins{flex:0 0 calc(100% - 24px);scroll-snap-align:start;display:flex;flex-direction:column;padding:20px var(--pad-card) var(--pad-card);border-radius:var(--r-card);
+    background:var(--wash,var(--hue-catch));position:relative;overflow:hidden}
+  .ins::before{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.45)}
+  .ins .eb{position:relative;display:inline-flex;align-self:flex-start;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-pill);background:rgba(255,255,255,.7);font-size:var(--t-cap);font-weight:800;color:var(--accent);letter-spacing:.02em}
+  .ins h2{position:relative;margin-top:var(--sp-3);font-family:var(--display);font-weight:var(--w-display);font-size:var(--t-h);line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+  .ins>p{position:relative;margin-top:var(--sp-2);font-size:var(--t-sub);color:var(--label-2);text-wrap:pretty}
+  .viz{position:relative;margin-top:var(--sp-4);padding:var(--sp-3);border-radius:var(--r-m);background:rgba(255,255,255,.75)}
+  .cmp{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px var(--sp-3);font-size:var(--t-foot);font-weight:700}
+  .cmp small{display:block;font-size:var(--t-cap);font-weight:600;color:var(--label-3)}
+  .bar{height:28px;border-radius:var(--r-pill);background:var(--cloud-lo);overflow:hidden}
+  .bar i{display:flex;align-items:center;justify-content:flex-end;height:100%;width:var(--w);padding-right:4px;border-radius:inherit;background:var(--ink);
+    transform-origin:0 50%;animation:grow .8s var(--out) .2s both}
+  .bar.soft i{background:#b9cdb2}
+  .bar svg{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--accent)}
+  @keyframes grow{from{transform:scaleX(.08)}}
+  .wk{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:var(--t-cap);font-weight:700;color:var(--label-3)}
+  .wk i{display:block;width:12px;height:12px;margin:0 auto 6px;border-radius:50%;background:var(--cloud-lo)}
+  .wk .on{color:var(--label)} .wk .on i{background:#e8a83a;box-shadow:0 0 0 4px rgba(232,168,58,.2)}
+  .clock{display:flex;align-items:center;gap:var(--sp-3)}
+  .clock b{font-family:var(--display);font-weight:var(--w-display);font-size:var(--t-num);line-height:1}
+  .clock small{font-size:var(--t-foot);font-weight:600;color:var(--label-2)}
+  .ins .act{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);margin-top:auto;padding-top:var(--sp-3)}
+  .basis{font-size:var(--t-cap);font-weight:600;color:var(--label-3)}
+  .fb{display:flex;gap:2px}
+  .fb button{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:var(--label-3);transition:transform .2s var(--spring),background .2s,color .2s}
+  .fb button[aria-pressed=true]{background:#fff;color:var(--accent);transform:scale(1.08)}
+  .fb button:active{transform:scale(.88)}
+  .go{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-top:var(--sp-3);padding:0 var(--sp-4);border-radius:var(--r-pill);
+    background:var(--ink);color:var(--on-ink);border-bottom:3px solid var(--ink-rim);font-size:var(--t-foot);font-weight:800;align-self:flex-start;transition:transform .12s var(--spring)}
+  .go:active{transform:translateY(2px);border-bottom-width:1px}
+  .go.done{background:#fff;color:var(--accent);border-bottom-color:var(--sep)}
+  .dots{display:flex;justify-content:center;gap:6px;padding-top:var(--sp-1)}
+  .dots i{width:6px;height:6px;border-radius:var(--r-pill);background:var(--rim);transition:width .3s var(--out),background .3s}
+  .dots i.on{width:18px;background:var(--accent)}
+
+  /* ===== mood chart: BitePal score card. Faces on a smooth line, a dotted average, today marked below ===== */
+  .stats{display:flex;align-items:flex-end;gap:var(--sp-5);margin-top:var(--sp-3)}
+  .stat b{display:flex;align-items:center;gap:6px;font-family:var(--display);font-weight:var(--w-display);font-size:var(--t-title);line-height:1}
+  .stat b svg{width:26px;height:26px;color:var(--accent)}
+  .stat small{display:block;margin-top:4px;font-size:var(--t-cap);font-weight:600;color:var(--label-3)}
+  .chart{display:block;width:100%;margin-top:var(--sp-4);overflow:visible}
+  .chart .ln{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s var(--out) .2s forwards}
+  .chart .area{fill:url(#fade);opacity:0;animation:fadein .8s .7s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes fadein{to{opacity:1}}
+  .chart .pt{opacity:0;transform-box:fill-box;transform-origin:center;animation:popin .45s var(--spring) forwards}
+  @keyframes popin{from{opacity:0;transform:scale(.4)}to{opacity:1}}
+  .days{display:grid;grid-template-columns:repeat(7,1fr);margin:2px -4px 0}
+  .days button{min-height:var(--tap);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:var(--r-s);font-size:var(--t-cap);font-weight:700;color:var(--label-3)}
+  .days button:active{background:var(--surface-2)}
+  .days .today{color:var(--label)}
+  .days .today::after{content:"";border:4px solid transparent;border-bottom:5px solid var(--label);border-top:0}
+
+  /* ===== traps and what helps: ranked rows with soft bars ===== */
+  .rows{list-style:none;padding:0;margin-top:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-3)}
+  .rows li{display:grid;grid-template-columns:1fr auto;gap:6px var(--sp-3);align-items:center}
+  .rows b{font-size:var(--t-sub);font-weight:700}
+  .rows span{font-size:var(--t-foot);font-weight:700;color:var(--label-3)}
+  .rows .bar{grid-column:1/-1;height:10px}
+  .lift{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:var(--r-pill);background:var(--tint);color:var(--accent);font-size:var(--t-cap);font-weight:800}
+  .lift.flat{background:var(--surface-2);color:var(--label-3)}
+  .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--wash);flex:none}
+  .help li{grid-template-columns:auto 1fr auto}
+  .help small{display:block;font-size:var(--t-cap);font-weight:600;color:var(--label-3)}
+  .note{display:flex;gap:var(--sp-2);margin-top:var(--sp-4);padding:var(--sp-3);border-radius:var(--r-m);background:var(--tint);font-size:var(--t-foot);font-weight:600;color:var(--accent);line-height:1.4}
+  .note svg{flex:none;margin-top:1px}
+
+  /* ===== the timeline itself: day nodes on a rail (Liven, Life Reset), entries hang off each day ===== */
+  .feed-h{display:flex;align-items:baseline;justify-content:space-between;margin:var(--gap-section) var(--sp-1) var(--sp-3)}
+  .feed-h h2{font-size:var(--t-lead);font-weight:800;letter-spacing:-.01em}
+  .feed-h span{font-size:var(--t-foot);font-weight:600;color:var(--label-3)}
+  .feed{list-style:none;padding:0;position:relative}
+  .day{position:relative;padding:0 0 var(--sp-5) 52px;scroll-margin-top:var(--sp-4)}
+  .day::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:repeating-linear-gradient(var(--rim) 0 4px,transparent 4px 9px)}
+  .day:last-child::before{display:none}
+  .node{position:absolute;left:0;top:0;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--surface);color:var(--accent);box-shadow:0 0 0 2px var(--surface-2),0 0 0 4px var(--cloud-lo)}
+  .node svg{width:28px;height:28px}
+  .node.none{color:var(--rim);box-shadow:0 0 0 2px var(--surface-2)}
+  .day.flash .node{animation:ping .9s var(--out)}
+  @keyframes ping{40%{box-shadow:0 0 0 2px var(--surface-2),0 0 0 10px var(--tint)}}
+  .dh{display:flex;align-items:baseline;gap:var(--sp-2);min-height:40px;padding-top:9px}
+  .dh b{font-size:var(--t-body);font-weight:800}
+  .dh span{font-size:var(--t-foot);font-weight:600;color:var(--label-3)}
+  .ent{margin-top:var(--sp-2);padding:var(--sp-3) var(--sp-4);border-radius:20px;background:var(--surface)}
+  .ent.row{display:flex;align-items:center;gap:var(--sp-3);font-size:var(--t-sub);font-weight:700}
+  .ent.row small{margin-left:auto;font-size:var(--t-cap);font-weight:600;color:var(--label-3)}
+  .ent.row .ico{width:32px;height:32px;border-radius:10px}
+  .trap{display:inline-block;padding:3px 10px;border-radius:var(--r-pill);background:var(--tint);color:var(--accent);font-size:var(--t-cap);font-weight:700}
+  .refl .tm{float:right;font-size:var(--t-cap);font-weight:600;color:var(--label-3);margin-top:3px}
+  .was{margin-top:var(--sp-2);font-size:var(--t-sub);color:var(--label-3);quotes:"\201C" "\201D";text-decoration:line-through;text-decoration-color:rgba(118,118,118,.4)}
+  .was::before{content:open-quote}.was::after{content:close-quote}
+  .turn{display:block;width:24px;height:24px;padding:5px 7px;margin:6px 0;border-radius:50%;background:var(--tint);color:var(--accent)}
+  .now{font-family:var(--display);font-weight:var(--w-display);font-size:var(--t-lead);line-height:1.25;letter-spacing:-.01em;text-wrap:pretty}
+  .seen{display:flex;align-items:flex-start;gap:var(--sp-2);margin-top:var(--sp-2);padding:10px var(--sp-3);border-radius:var(--r-m);border:1.5px dashed #c5d8bd;
+    font-size:var(--t-foot);font-weight:700;color:var(--accent);line-height:1.35}
+  .seen svg{flex:none;width:16px;height:16px;margin-top:1px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .skip{margin-top:var(--sp-2);font-size:var(--t-foot);font-weight:600;color:var(--label-3)}
+
+  /* ===== locked: insights unlock after 3 reflections (Ahead's "processing your insights") ===== */
+  .lock{text-align:center;padding:var(--sp-5) var(--sp-4)}
+  .lock .happi{width:120px;height:120px;margin:0 auto}
+  .lock h2{margin-top:var(--sp-2);font-family:var(--display);font-weight:var(--w-display);font-size:var(--t-h);line-height:1.15}
+  .lock p{margin:var(--sp-2) auto 0;max-width:280px;font-size:var(--t-sub);color:var(--label-2)}
+  .steps{display:flex;justify-content:center;gap:var(--sp-3);margin-top:var(--sp-4)}
+  .steps i{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:2px dashed var(--rim);color:var(--on-ink);font-style:normal;font-weight:800}
+  .steps i.on{border:0;background:var(--ink);box-shadow:0 3px 0 var(--ink-rim);animation:popin .45s var(--spring) both}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:var(--sp-5);border-radius:var(--r-pill);border-bottom:var(--rimw) solid var(--ink-rim);
+    font-size:var(--t-body);font-weight:700;background:var(--ink);color:var(--on-ink);transition:transform .12s var(--spring)}
+  .btn:active{transform:translateY(2px);border-bottom-width:2px}
+  .ghost-chart{opacity:.35;filter:grayscale(1)}
+
+  /* ===== Ask Happi: floating pill (Fitbit "Ask Coach") opening a sheet of starter questions ===== */
+  .ask{position:sticky;bottom:var(--sp-3);z-index:2;display:flex;justify-content:center;margin-top:var(--sp-2);padding-bottom:var(--sp-3);pointer-events:none}
+  .ask button{pointer-events:auto;display:flex;align-items:center;gap:var(--sp-2);min-height:52px;padding:0 20px 0 8px;border-radius:var(--r-pill);background:var(--label);color:#fff;
+    font-size:var(--t-sub);font-weight:800;box-shadow:0 8px 24px rgba(20,36,20,.28);transition:transform .15s var(--spring)}
+  .ask button:active{transform:scale(.96)}
+  .ask .face{width:38px;height:38px;border-radius:50%;overflow:hidden;background:#fff}
+  .ask .face svg{width:100%;height:100%}
+  nav.tabs{display:flex;padding:var(--sp-2) var(--sp-1) calc(var(--sp-2) + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 82%,transparent);border-top:1px solid var(--sep);
+    -webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4)}
+  nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:var(--tap);padding:var(--sp-1) 0;font-size:var(--t-cap);font-weight:600;color:var(--label-3)}
+  nav.tabs a[aria-current]{color:var(--accent)}
+  nav.tabs svg{width:26px;height:26px}
+  .scrim{position:absolute;inset:0;z-index:5;background:rgba(0,0,0,.4);animation:fadein .2s forwards;opacity:0}
+  .sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;max-height:88%;display:flex;flex-direction:column;padding:var(--sp-5) var(--sp-4) calc(var(--sp-4) + env(safe-area-inset-bottom));
+    background:var(--bg);border-radius:28px 28px 0 0;animation:up .35s var(--ease)}
+  @keyframes up{from{transform:translateY(100%)}}
+  .sheet h3{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--t-lead);font-weight:800;padding-right:var(--tap)}
+  .sheet h3 .face{width:32px;height:32px;border-radius:50%;overflow:hidden;background:var(--tint)}
+  .sheet .x{position:absolute;top:var(--sp-3);right:var(--sp-3);width:var(--tap);height:var(--tap);display:grid;place-items:center;border-radius:50%;background:var(--surface-2);color:var(--label-2)}
+  .chat{flex:1;min-height:120px;overflow-y:auto;display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-4) 0;scrollbar-width:none}
+  .msg{max-width:86%;padding:10px 14px;border-radius:20px;font-size:var(--t-sub);font-weight:600;line-height:1.4;animation:popin .35s var(--spring) both;transform-origin:0 100%}
+  .msg.me{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:6px;transform-origin:100% 100%}
+  .msg.her{align-self:flex-start;background:var(--surface-2);border-bottom-left-radius:6px}
+  .msg.her a{display:inline-block;margin-top:var(--sp-2);color:var(--accent);font-weight:800}
+  .typing{display:flex;gap:4px;padding:14px 16px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:var(--label-3);animation:bob 1s infinite ease-in-out}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes bob{50%{transform:translateY(-4px);opacity:.4}}
+  .qrs{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+  .qr{min-height:var(--tap);padding:0 var(--sp-4);font-size:var(--t-foot)}
+  .qr:disabled{opacity:.45}
+  .fine{margin-top:var(--sp-3);font-size:var(--t-cap);font-weight:600;color:var(--label-3);text-align:center}
+  .fine a{color:var(--accent);font-weight:800}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.chart .ln{stroke-dashoffset:0}.chart .pt,.chart .area,.scrim{opacity:1}}
+</style>
+<link rel="stylesheet" href="happy-ui.css">
+<script src="happi-closet.js" defer></script>
+<script src="happi.js" defer></script>
+</head>
+<body>
+<div id="app">
+  <main id="main">
+    <div class="top">
+      <div><h1>Timeline</h1><p id="range"></p></div>
+      <div class="pager"><button id="prev" aria-label="Previous week"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Next week"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+    <div id="view"></div>
+  </main>
+  <nav class="tabs" aria-label="Tabs">
+    <a href="home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+    <a href="journal.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Journal</a>
+    <a href="timeline.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Timeline</a>
+    <a href="journeys.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2Z"/><path d="M9 4v14M15 6v14"/></svg>Journeys</a>
+    <a href="exercises.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14Z"/><path d="M5 19c3-5 6-8 10-10" fill="none"/></svg>Exercises</a>
+  </nav>
+  <div class="scrim" id="scrim" hidden></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden></section>
+</div>
+<script>
+// Timeline tab: the week as a mood line, what Happi noticed, and every day's entries on a rail.
+// Sample data. ?empty = fewer than 3 reflections, insights still locked. In production insights come from the server, never computed on device.
+const Q=new URLSearchParams(location.search),EMPTY=Q.has('empty');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const buzz=()=>navigator.vibrate&&navigator.vibrate(8);
+const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// the same five-step scale and faces as Home's check-in
+const MOOD=[null,['Terrible','M8 16.5q4-3.5 8 0'],['Bad','M8.5 16q3.5-2 7 0'],['Okay','M8.5 15h7'],['Good','M8.5 14q3.5 2.5 7 0'],['Great','M8 13.5q4 5 8 0Z']];
+const faceInner=m=>`<circle cx="12" cy="12" r="10"/><circle cx="8.8" cy="10" r=".6" fill="currentColor"/><circle cx="15.2" cy="10" r=".6" fill="currentColor"/><path d="${MOOD[m][1]}"${m===5?' fill="currentColor"':''}/>`;
+const face=m=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">${faceInner(m)}</svg>`;
+const SPARK='<svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>';
+const THUMB=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${d?' style="transform:scaleY(-1)"':''}><path d="M7 11v9H4v-9zM7 11l4-8c1.6 0 2.6 1.2 2.3 2.8L12.6 9H18a2 2 0 0 1 2 2.3l-1.2 6.6A2.5 2.5 0 0 1 16.3 20H7"/></svg>`;
+const ART={ // exercise marks: the hue is the exercise's wash, the stroke is ink
+  catch:['--hue-catch','<path d="M5 12h14M12 5l7 7-7 7"/>'],
+  act:['--hue-act','<path d="M6 20l4-8 3 3 5-10"/><circle cx="18" cy="5" r="1.5"/>'],
+  ladder:['--hue-ladder','<path d="M8 3v18M16 3v18M8 8h8M8 13h8M8 18h8"/>'],
+  reframe:['--hue-reframe','<path d="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2.5-2.5A5 5 0 0 0 7 12"/><path d="M20 12a8 8 0 0 1-14 5l-2 2v-6h6l-2.5 2.5A5 5 0 0 0 17 12"/>']};
+const art=k=>`<span class="ico" style="--wash:var(${ART[k][0]})"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ART[k][1]}</svg></span>`;
+
+const WEEKS=[
+  {range:'Nov 9 – 15',name:'Last week',moods:[2,3,3,null,3,4,3],
+   insights:[{wash:'--hue-reframe',eb:'Your week',title:'A steady week, with Monday the hardest',body:'Most days settled at okay. Thursday had no check-in, and that’s fine.',viz:'none',basis:'6 check-ins'}],
+   traps:[['Catastrophizing',1]],helps:[['catch','Thought Catcher',1,'+1 step']],
+   days:{6:[['check',3,'9:12 PM']],5:[['check',4,'8:40 PM'],['ex','catch','Thought Catcher','7:55 PM']],4:[['check',3,'8:05 PM']],2:[['check',3,'9:30 PM']],1:[['check',3,'8:50 PM']],0:[['check',2,'10:02 PM']]}},
+  {range:'Nov 16 – 22',name:'This week',moods:[3,2,4,4,null,5,4],
+   insights:[
+    {wash:'--hue-catch',eb:'Pattern',title:'Evenings land lighter after you catch a thought',body:'On the 3 days you caught one, your evening check-in sat a full step higher.',viz:'cmp',basis:'6 check-ins · 3 reflections'},
+    {wash:'--hue-reframe',eb:'Thought trap',title:'Mind reading shows up on workdays',body:'Both times it came up were mornings at work. Naming it is half the work.',viz:'wk',basis:'3 reflections'},
+    {wash:'--hue-abc',eb:'Your rhythm',title:'You check in most around 8 PM',body:'A nudge at your natural time keeps it easy, not a chore.',viz:'clock',basis:'Last 14 days',act:true}],
+   traps:[['Mind reading',2],['Catastrophizing',1]],
+   helps:[['catch','Thought Catcher',3,'+1 step'],['act','Behavioral Activation',1,'+1 step'],['ladder','Fear Ladder',1,'steady']],
+   days:{
+    6:[['check',4,'8:10 PM'],['refl','Catastrophizing','I’ll never get through this list','I’ve cleared bigger lists. One thing first.','7:45 PM']],
+    5:[['check',5,'6:30 PM'],['ex','act','Planned a walk with Sam','11:20 AM']],
+    3:[['check',4,'8:22 PM'],['refl','Mind reading','He didn’t reply, so he’s annoyed with me','He’s probably just busy. I can ask.','10:05 AM']],
+    2:[['check',4,'8:48 PM'],['ex','ladder','Fear Ladder · step 2','6:15 PM']],
+    1:[['seen','From bad this morning to okay by evening, after you caught the thought.'],['check',2,'9:02 AM'],['refl','Mind reading','She thinks my work is sloppy','I don’t actually know that yet.','9:20 AM']],
+    0:[['check',3,'8:35 PM']]}}];
+const DAYN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],DAYL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+let wi=WEEKS.length-1;
+
+// smooth line through the check-ins (Catmull-Rom), broken where a day was skipped
+const W=320,H=150,X=i=>18+i*(W-36)/6,Y=m=>H-16-(m-1)*((H-40)/4);
+const curve=pts=>pts.map((p,i)=>{if(!i)return`M${p[0]} ${p[1]}`;const a=pts[i-2]||pts[i-1],b=pts[i-1],d=pts[i+1]||p;
+  return`C${b[0]+(p[0]-a[0])/6} ${b[1]+(p[1]-a[1])/6} ${p[0]-(d[0]-b[0])/6} ${p[1]-(d[1]-b[1])/6} ${p[0]} ${p[1]}`}).join('');
+const chart=(moods,today)=>{const runs=[[]];moods.forEach((m,i)=>m?runs.at(-1).push([X(i),Y(m)]):runs.push([]));
+  const set=moods.filter(Boolean),avg=set.reduce((a,b)=>a+b,0)/set.length;
+  return`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mood by day: ${moods.map((m,i)=>`${DAYL[i]} ${m?MOOD[m][0]:'no check-in'}`).join(', ')}">
+    <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f7f58" stop-opacity=".18"/><stop offset="1" stop-color="#5f7f58" stop-opacity="0"/></linearGradient></defs>
+    ${[1,2,3,4,5].map(m=>`<line x1="0" x2="${W}" y1="${Y(m)}" y2="${Y(m)}" stroke="#eee" stroke-width="1"/>`).join('')}
+    ${moods.map((_,i)=>`<line x1="${X(i)}" x2="${X(i)}" y1="8" y2="${H-4}" stroke="${i===today?'#dfe9da':'#f3f3f3'}" stroke-width="${i===today?18:1}" stroke-linecap="round"/>`).join('')}
+    <line x1="0" x2="${W}" y1="${Y(avg)}" y2="${Y(avg)}" stroke="var(--label-3)" stroke-width="1.5" stroke-dasharray="2 4"/>
+    <text x="${W}" y="${Y(avg)-6}" text-anchor="end" font-size="10" font-weight="700" fill="var(--label-3)">avg</text>
+    ${runs.filter(r=>r.length>1).map(r=>`<path class="area" d="${curve(r)}L${r.at(-1)[0]} ${H}L${r[0][0]} ${H}Z"/><path class="ln" pathLength="1" d="${curve(r)}"/>`).join('')}
+    ${moods.map((m,i)=>m?`<g class="pt" style="animation-delay:${.35+i*.08}s"><circle cx="${X(i)}" cy="${Y(m)}" r="13" fill="#fff" stroke="${i===today?'var(--accent)':'#cfdcc9'}" stroke-width="2"/>
+      <g transform="translate(${X(i)-9} ${Y(m)-9}) scale(.75)" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" color="var(--accent)">${faceInner(m)}</g></g>`
+      :`<circle cx="${X(i)}" cy="${Y(3)}" r="4" fill="none" stroke="var(--rim)" stroke-width="2" stroke-dasharray="2 2"/>`).join('')}
+  </svg>`};
+
+const viz=(ins)=>({
+  cmp:`<div class="viz cmp"><span>Caught a thought<small>3 days</small></span><div class="bar"><i style="--w:80%">${face(4)}</i></div>
+       <span>Other days<small>3 days</small></span><div class="bar soft"><i style="--w:58%">${face(3)}</i></div></div>`,
+  wk:`<div class="viz"><div class="wk">${DAYN.map((d,i)=>`<span class="${i===1||i===3?'on':''}"><i></i>${d[0]}</span>`).join('')}</div></div>`,
+  clock:`<div class="viz clock"><b>8 PM</b><small>9 of your last 12 check-ins<br>were between 7 and 9 PM</small></div>`,
+  none:''})[ins.viz];
+const insCard=(x,i)=>{const rem=get('happy.reminder');
+  return`<article class="ins rise" style="--wash:var(${x.wash});--i:${i}" aria-roledescription="insight" aria-label="${i+1} of ${WEEKS[wi].insights.length}">
+    <span class="eb">${SPARK}${esc(x.eb)}</span><h2>${esc(x.title)}</h2><p>${esc(x.body)}</p>${viz(x)}
+    ${x.act?`<button class="go${rem?' done':''}" data-nudge>${rem?`Nudge set for ${esc(rem)} ✓`:'Remind me at 8 PM'}</button>`:''}
+    <div class="act"><span class="basis">Based on ${esc(x.basis)}</span><div class="fb" role="group" aria-label="Was this helpful?">
+      <button aria-pressed="false" data-fb aria-label="Helpful">${THUMB()}</button><button aria-pressed="false" data-fb aria-label="Not helpful">${THUMB(1)}</button></div></div></article>`};
+
+const entry=e=>({
+  check:()=>`<div class="ent row"><span class="ico" style="--wash:var(--tint);color:var(--accent)">${face(e[1])}</span>Felt ${MOOD[e[1]][0].toLowerCase()}<small>${e[2]}</small></div>`,
+  ex:()=>`<div class="ent row">${art(e[1])}${esc(e[2])}<small>${e[3]}</small></div>`,
+  refl:()=>`<article class="ent refl"><span class="trap">${esc(e[1])}</span><span class="tm">${e[4]}</span><p class="was">${esc(e[2])}</p>
+    <svg class="turn" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="became"><path d="M7 1v14M2 10l5 5 5-5"/></svg><p class="now">${esc(e[3])}</p></article>`,
+  seen:()=>`<p class="seen">${SPARK.replace('class="spark"','')}<span><span class="sr">Happi noticed: </span>${esc(e[1])}</span></p>`})[e[0]]();
+
+const view=()=>{const w=WEEKS[wi],today=wi===WEEKS.length-1?6:-1,set=w.moods.filter(Boolean);
+  const avg=Math.round(set.reduce((a,b)=>a+b,0)/set.length),up=set.filter(m=>m>=4).length;
+  $('#range').textContent=`${w.name} · ${w.range}`;$('#prev').disabled=wi===0;$('#next').disabled=wi===WEEKS.length-1;
+  const maxT=Math.max(...w.traps.map(t=>t[1])),maxH=Math.max(...w.helps.map(t=>t[2]));
+  if(EMPTY)return $('#view').innerHTML=`
+    <section class="card lock rise"><div class="happi" data-pose="content" aria-hidden="true"></div>
+      <h2>Happi is getting to know you</h2><p>Your first insight shows up after 3 reflections. Patterns need a few days to show.</p>
+      <div class="steps" role="img" aria-label="1 of 3 reflections done"><i class="on">✓</i><i></i><i></i></div>
+      <a class="btn" href="thought-catcher.html">Catch a thought · 2 min</a></section>
+    <section class="card rise" style="--i:1" aria-hidden="true"><p class="lbl">Mood this week</p><div class="ghost-chart">${chart([3,null,null,null,null,null,null],6)}</div></section>
+    <div class="ask"></div>`;
+  $('#view').innerHTML=`
+    <section class="ai" aria-labelledby="ai-h"><div class="ai-h"><div class="face" data-pose="content" aria-hidden="true"></div><b id="ai-h">Happi noticed</b>${SPARK}<span>${w.insights.length>1?'Swipe for more':''}</span></div>
+      <div class="rail" id="rail">${w.insights.map(insCard).join('')}</div>
+      ${w.insights.length>1?`<div class="dots" aria-hidden="true">${w.insights.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</section>
+    <section class="card rise" style="--i:1" aria-labelledby="mood-l"><p class="lbl" id="mood-l">Mood this week</p>
+      <div class="stats"><div class="stat"><b>${face(avg)}${MOOD[avg][0]}</b><small>Average</small></div>
+        <div class="stat"><b>${up}<span style="font-size:var(--t-lead);color:var(--label-3)">/${set.length}</span></b><small>Good or great days</small></div>
+        <div class="stat"><b>${set.length}</b><small>Check-ins</small></div></div>
+      ${chart(w.moods,today)}
+      <div class="days">${DAYN.map((d,i)=>`<button class="${i===today?'today':''}" data-day="${i}" aria-label="Go to ${DAYL[i]}">${d}</button>`).join('')}</div></section>
+    <section class="card rise" style="--i:2" aria-labelledby="trap-l"><p class="lbl" id="trap-l">Thought traps you caught</p>
+      <ul class="rows">${w.traps.map(([n,c])=>`<li><b>${n}</b><span>${c}×</span><div class="bar soft"><i style="--w:${c/maxT*100}%"></i></div></li>`).join('')}</ul>
+      ${wi===WEEKS.length-1?`<p class="note">${SPARK}<span>Mind reading is the one to watch. The Evidence Check in Thought Reframing is built for it.</span></p>`:''}</section>
+    <section class="card rise" style="--i:3" aria-labelledby="help-l"><p class="lbl" id="help-l">What lifts you</p>
+      <ul class="rows help">${w.helps.map(([k,n,c,l])=>`<li>${art(k)}<span style="color:var(--label)"><b>${n}</b><small>${c}× this week</small></span><span class="lift${l==='steady'?' flat':''}">${l==='steady'?'Steady':`▲ ${l}`}</span></li>`).join('')}</ul></section>
+    <div class="feed-h"><h2>Day by day</h2><span>${Object.values(w.days).flat().filter(e=>e[0]!=='seen').length} entries</span></div>
+    <ol class="feed">${[6,5,4,3,2,1,0].map(i=>{const m=w.moods[i],es=w.days[i];
+      return`<li class="day" id="d${i}"><span class="node${m?'':' none'}" aria-hidden="true">${m?face(m):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3"><circle cx="12" cy="12" r="10"/></svg>'}</span>
+        <div class="dh"><b>${i===today?'Today':i===today-1?'Yesterday':DAYL[i]}</b><span>${m?MOOD[m][0]:'No check-in'}</span></div>
+        ${es?es.map(entry).join(''):`<p class="skip">A quiet day. Rest counts too.</p>`}</li>`}).join('')}</ol>
+    <div class="ask"><button id="ask"><span class="face" data-pose="content" aria-hidden="true"></span>Ask Happi about your week</button></div>`;
+  mountFaces();
+  const rail=$('#rail');rail&&rail.addEventListener('scroll',()=>{const i=Math.round(rail.scrollLeft/(rail.firstElementChild.offsetWidth+12));$$('.dots i').forEach((d,j)=>d.classList.toggle('on',i===j))},{passive:true});
+};
+// Happi head crop, same rig and viewBox as the Account hero on Home
+const doMount=()=>$$('[data-pose]').forEach(el=>{el.firstChild||Happi.mount(el);el.matches('.face')&&el.querySelector('svg')?.setAttribute('viewBox','40 10 180 166')});
+const mountFaces=()=>window.Happi?doMount():addEventListener('DOMContentLoaded',doMount,{once:true}); // happi.js is deferred
+
+// Ask Happi: starter questions only, answers grounded in what was logged; never advice beyond the app
+const ASK=[['Why was Tuesday hard?','Tuesday started at bad. You caught “She thinks my work is sloppy”, a mind-reading trap, and turned it into “I don’t actually know that yet.” By evening you were at okay.'],
+  ['What helps me most?','Thought Catcher. On the 3 days you used it, your evening check-in sat a full step higher than the days you didn’t.'],
+  ['What should I try next?','Mind reading came up twice this week. The Evidence Check weighs what you know against what you guess. About 3 minutes.','thought-reframing.html','Open Evidence Check']];
+let from=null;
+const openAsk=()=>{from=document.activeElement;
+  $('#sheet').innerHTML=`<button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h3 id="sh-t"><span class="face" data-pose="content" aria-hidden="true"></span>Ask Happi</h3>
+    <div class="chat" id="chat" aria-live="polite"><p class="msg her">Hi! I’ve read your week. What would you like to know?</p></div>
+    <div class="qrs">${ASK.map((q,i)=>`<button class="qr" data-q="${i}">${q[0]}</button>`).join('')}</div>
+    <p class="fine">Happi spots patterns in what you log. It isn’t a diagnosis. <a href="tel:988">Need to talk to someone?</a></p>`;
+  $('#scrim').hidden=$('#sheet').hidden=false;$$('#main,nav.tabs').forEach(e=>e.inert=true);mountFaces();$('#sheet .x').focus()};
+const closeAsk=()=>{$('#scrim').hidden=$('#sheet').hidden=true;$$('#main,nav.tabs').forEach(e=>e.inert=false);from&&from.focus()};
+const ask=i=>{const [q,a,href,cta]=ASK[i],chat=$('#chat');$$('[data-q]').forEach(b=>b.disabled=true);
+  chat.insertAdjacentHTML('beforeend',`<p class="msg me">${q}</p><p class="msg her typing" role="img" aria-label="Happi is typing"><i></i><i></i><i></i></p>`);chat.scrollTop=chat.scrollHeight;
+  setTimeout(()=>{chat.querySelector('.typing').outerHTML=`<p class="msg her">${a}${href?`<br><a href="${href}">${cta} →</a>`:''}</p>`;chat.scrollTop=chat.scrollHeight;
+    $$('[data-q]').forEach(b=>b.disabled=false);$(`[data-q="${i}"]`).remove()},900)};
+
+$('#prev').onclick=()=>{wi--;view();$('#main').scrollTop=0};
+$('#next').onclick=()=>{wi++;view();$('#main').scrollTop=0};
+$('#scrim').onclick=closeAsk;
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('#sheet').hidden)closeAsk()});
+document.addEventListener('click',ev=>{const t=ev.target;
+  const fb=t.closest('[data-fb]');if(fb){const on=fb.getAttribute('aria-pressed')!=='true';fb.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));fb.setAttribute('aria-pressed',on);on&&buzz();return}
+  if(t.closest('[data-nudge]')){put('happy.reminder','8:00 PM');buzz();const b=t.closest('[data-nudge]');b.classList.add('done');b.textContent='Nudge set for 8:00 PM ✓';return}
+  const d=t.closest('[data-day]');if(d){const el=$('#d'+d.dataset.day);el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});el.classList.remove('flash');el.offsetWidth;el.classList.add('flash');return}
+  if(t.closest('#ask'))return openAsk();
+  if(t.closest('[data-close]'))return closeAsk();
+  const q=t.closest('[data-q]');if(q)return ask(+q.dataset.q);
+});
+view();
+</script>
+</body>
+</html>

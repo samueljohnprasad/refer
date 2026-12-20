@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Timeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+  /* ===== tokens (same as home.html; happy-ui.css wins on shared ones) ===== */
+  :root{
+    --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;
+    --r-s:12px;--r-m:16px;--r-card:24px;--r-pill:999px;--tap:44px;
+    --dur:.28s;--ease:cubic-bezier(.32,.72,0,1);--spring:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.23,1,.32,1);
+    --font:"Nunito",ui-rounded,-apple-system,system-ui,sans-serif;
+    --bg:#fff;--surface:#fff;--surface-2:#f7f7f7;--tint:#f2f8ef;--cloud-lo:#e4eee0;
+    --label:#142414;--label-2:#4b4b4b;--label-3:#767676;--sep:#e5e5e5;--rim:#cfcfcf;
+    --accent:#44633f;--on-accent:#fff;--ink:#5f7f58;--on-ink:#fff;--ink-rim:#29452a;
+    --rimw:4px;color-scheme:light;
+  }
+  :root:root{--label-3:#6b6b6b} /* 4.5:1 on the grey and tint grounds; :root:root beats happy-ui.css, which loads later */
+  @media (prefers-contrast:more){:root:root{--sep:currentColor;--label-3:var(--label-2)}}
+  *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  html{font-size:17px}
+  body{font-family:var(--font);background:var(--bg);color:var(--label);min-height:100dvh;display:flex;justify-content:center;-webkit-font-smoothing:antialiased}
+  #app{width:100%;max-width:430px;height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--surface-2)}
+  @media (min-width:600px){body{align-items:center;background:#d9d8d3}#app{width:390px;height:min(844px,calc(100dvh - 48px));border-radius:48px;box-shadow:0 0 0 10px #142414}}
+  button,a{font:inherit;color:inherit;cursor:pointer}
+  a{text-decoration:none}
+  button{border:0;background:none;padding:0;text-align:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+  /* ===== screen: soft ground, white 24px cards (BitePal). Title + a chunky three-way switch (Expo: Days / Weeks / Months). ===== */
+  main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+    padding:calc(var(--sp-3) + env(safe-area-inset-top)) var(--gutter) var(--sp-5);
+    background:linear-gradient(var(--tint),var(--surface-2) 280px) no-repeat}
+  main::-webkit-scrollbar{display:none}
+  .top{padding:var(--sp-4) var(--sp-1) var(--sp-2)}
+  .top p{margin-top:2px;font-size:var(--t-sub);font-weight:600;color:var(--label-3)}
+  .segw{position:sticky;top:0;z-index:3;margin:0 calc(-1*var(--gutter)) var(--sp-3);padding:var(--sp-2) var(--gutter);
+    background:color-mix(in srgb,var(--tint) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:4px;border-radius:var(--r-pill);background:var(--cloud-lo)}
+  .seg button{min-height:var(--tap);border-radius:var(--r-pill);text-align:center;font-size:var(--t-sub);font-weight:800;color:var(--accent);
+    transition:background .2s,color .2s,box-shadow .2s,transform .12s var(--spring)}
+  .seg button[aria-selected=true]{background:var(--surface);color:var(--label);box-shadow:0 3px 0 var(--rim)}
+  .seg button:active{transform:scale(.97)}
+  .hint{margin:var(--sp-1) var(--sp-1) var(--sp-3);font-size:var(--t-foot);font-weight:600;color:var(--label-3)}
+  .rise{animation:rise .5s var(--out) both;animation-delay:calc(var(--i,0)*70ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}}
+  @keyframes fadein{to{opacity:1}}
+  @keyframes popin{from{opacity:0;transform:scale(.4)}to{opacity:1}}
+  @keyframes grow{from{transform:scaleX(.08)}}
+
+  /* ===== the reflection card: Happi's own words first (Oura Meals, Dot Chronicles), evidence underneath ===== */
+  .feed{list-style:none;padding:0}
+  .cd{position:relative;padding:var(--pad-card);border-radius:var(--r-card);background:var(--surface);cursor:pointer;transition:transform .15s var(--out)}
+  .cd:active{transform:scale(.985)}
+  .hr{padding:20px var(--pad-card) var(--pad-card);background:linear-gradient(165deg,var(--hue-catch),var(--surface) 72%)}
+  .eh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-1) var(--sp-2)}
+  .eb{font-size:var(--t-cap);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--label-3)}
+  .by{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--t-foot);font-weight:800;color:var(--accent)}
+  .face{width:28px;height:28px;border-radius:50%;overflow:hidden;background:var(--surface);box-shadow:0 0 0 2px var(--surface),0 2px 6px rgba(20,36,20,.12);flex:none}
+  .face svg{width:100%;height:100%}
+  .spark{width:14px;height:14px;flex:none}
+  .hl{margin-top:var(--sp-3);font-size:var(--t-h);font-weight:800;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+  .sum{margin-top:var(--sp-2);font-size:var(--t-body);font-weight:600;line-height:1.4;color:var(--label);text-wrap:pretty}
+  .sum.clamp{margin-top:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .eh+.sum.clamp{margin-top:var(--sp-2)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--sp-3)}
+  .tg{padding:4px 10px;border-radius:var(--r-pill);background:var(--tint);color:var(--accent);font-size:var(--t-cap);font-weight:700}
+  .tg.n{background:var(--surface-2);color:var(--label-2)}
+  .from{display:flex;align-items:center;gap:6px;margin-top:var(--sp-3);font-size:var(--t-cap);font-weight:600;color:var(--label-3)}
+  .ics{display:inline-flex;gap:3px;color:var(--ink)}
+  .ics svg{width:14px;height:14px}
+  .more{display:inline-flex;align-items:center;gap:2px;min-height:var(--tap);margin-top:var(--sp-1);margin-bottom:calc(-1*var(--sp-3));font-size:var(--t-foot);font-weight:800;color:var(--accent)}
+  .skip{padding:var(--sp-3) 0;font-size:var(--t-sub);font-weight:600;color:var(--label-3)}
+  .fresh{animation:glow 1.6s var(--out)}
+  .fresh .w{animation:wd .55s var(--out) both;animation-delay:calc(var(--k)*45ms)}
+  @keyframes glow{0%{box-shadow:0 0 0 0 rgba(95,127,88,.45)}100%{box-shadow:0 0 0 16px rgba(95,127,88,0)}}
+  @keyframes wd{from{opacity:0;filter:blur(3px);transform:translateY(3px)}}
+
+  /* ===== days: date block + dashed rail (Pillowtalk, Bloom). Node = reflected / waiting / quiet ===== */
+  .it.day{display:grid;grid-template-columns:44px 1fr;column-gap:var(--sp-3);padding-bottom:var(--sp-3);scroll-margin-top:72px}
+  .dt{display:flex;flex-direction:column;align-items:center;padding-top:var(--sp-3)}
+  .dt small{font-size:var(--t-cap);font-weight:800;letter-spacing:.06em;color:var(--label-3)}
+  .dt b{font-size:var(--t-lead);font-weight:800;line-height:1.1}
+  .dt .nd{display:block;width:10px;height:10px;margin:var(--sp-2) 0;border-radius:50%;background:var(--ink)}
+  .dt .nd.gen{background:transparent;border:2px dashed var(--ink)}
+  .dt .nd.none{background:var(--rim)}
+  .dt .ln{display:block;flex:1;width:2px;min-height:12px;background:repeating-linear-gradient(var(--rim) 0 4px,transparent 4px 9px)}
+  .it.day:last-child .ln{display:none}
+  .bd{min-width:0}
+  .it.wide{padding-bottom:var(--sp-3)}
+
+  /* waiting for a reflection: dashed, calm (Expo "Generate"), then Happi reading (GoFundMe, Public) */
+  .gc{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-3);border:2px dashed #c5d8bd;border-radius:var(--r-card)}
+  .gc .sp{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--tint);color:var(--accent);flex:none}
+  .gc .sp .spark{width:18px;height:18px}
+  .gc b{display:block;font-size:var(--t-sub);font-weight:800;line-height:1.25}
+  .gc small{font-size:var(--t-foot);font-weight:600;color:var(--label-3)}
+  .go{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);margin-left:auto;padding:0 var(--sp-4);border-radius:var(--r-pill);flex:none;text-align:center;
+    background:var(--ink);color:var(--on-ink);border-bottom:3px solid var(--ink-rim);font-size:var(--t-foot);font-weight:800;transition:transform .12s var(--spring)}
+  .go:active{transform:translateY(2px);border-bottom-width:1px}
+  .go.lg{width:100%;min-height:56px;margin:var(--sp-4) 0 0;border-bottom-width:var(--rimw);font-size:var(--t-body);font-weight:700}
+  .go.lg:active{border-bottom-width:2px}
+  .gn{padding:var(--pad-card);border-radius:var(--r-card);background:var(--surface);overflow:hidden}
+  .gn .by{color:var(--label-2)}
+  .gn .face{animation:pulse 1.4s ease-in-out infinite}
+  .rot{min-width:0}
+  .sk{height:12px;margin-top:10px;border-radius:6px;background:linear-gradient(90deg,var(--cloud-lo) 25%,#f1f6ee 50%,var(--cloud-lo) 75%);background-size:300% 100%;animation:shim 1.4s linear infinite}
+  .gn small{display:block;margin-top:var(--sp-3);font-size:var(--t-cap);font-weight:600;color:var(--label-3)}
+  @keyframes shim{to{background-position:-300% 0}}
+  @keyframes pulse{50%{transform:scale(1.1);box-shadow:0 0 0 6px var(--tint)}}
+
+  /* ===== weeks: how it moved, and the one pattern Happi has evidence for ===== */
+  .arc{list-style:none;padding:0;display:flex;margin-top:var(--sp-4)}
+  .arc li{flex:1;position:relative;padding-top:20px;text-align:center;font-size:var(--t-foot);font-weight:700;color:var(--label-2);line-height:1.25}
+  .arc li::before{content:"";position:absolute;top:0;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 3px var(--ink);z-index:1}
+  .arc li+li::after{content:"";position:absolute;top:5px;left:-50%;width:100%;height:2px;background:var(--cloud-lo)}
+  .sig{margin-top:var(--sp-4);padding:var(--sp-4);border-radius:var(--r-m);background:var(--surface-2)}
+  .sig .by{font-size:var(--t-cap);letter-spacing:.06em;text-transform:uppercase}
+  .pair{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin-top:var(--sp-3)}
+  .pair>svg{color:var(--accent);flex:none}
+  .pc{padding:6px 12px;border-radius:var(--r-pill);background:var(--surface);box-shadow:0 0 0 1px var(--sep);font-size:var(--t-sub);font-weight:800}
+  .pc::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--ink)}
+  .pc.b::before{background:#e8a83a}
+  .tog{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:var(--sp-3);text-align:center;font-size:var(--t-cap);font-weight:700;color:var(--label-3)}
+  .tog span{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 0;border-radius:var(--r-pill)}
+  .tog .both{background:var(--surface);box-shadow:0 0 0 1px var(--sep)}
+  .tog i{display:block;width:12px;height:12px;border-radius:50%;background:var(--cloud-lo)}
+  .tog i.a.on{background:var(--ink)}.tog i.b.on{background:#e8a83a}
+  .basis{margin-top:var(--sp-3);font-size:var(--t-foot);font-weight:600;color:var(--label-2);line-height:1.4}
+  .basis small{display:block;margin-top:2px;font-size:var(--t-cap);color:var(--label-3)}
+
+  /* ===== months: the month's themes as bubbles, its chapters, what changed since last month ===== */
+  .bub{display:block;width:100%;height:auto;margin-top:var(--sp-3);overflow:visible}
+  .bb{transform-box:fill-box;transform-origin:center;animation:popin .5s var(--spring) both;animation-delay:calc(var(--i)*80ms)}
+  .chap{list-style:none;padding:0;margin-top:var(--sp-3)}
+  .chap li{display:flex;gap:var(--sp-3);padding:var(--sp-3) 0;border-top:1px solid var(--sep)}
+  .chap li:first-child{border-top:0}
+  .chap small{flex:0 0 70px;padding-top:3px;white-space:nowrap;font-size:var(--t-cap);font-weight:800;color:var(--label-3)}
+  .chap b{display:block;font-size:var(--t-sub);font-weight:800}
+  .chap p{font-size:var(--t-foot);font-weight:600;color:var(--label-2);line-height:1.35}
+  .sh{margin-top:var(--sp-4)}
+  .cr{display:grid;grid-template-columns:1fr auto;gap:6px var(--sp-3);align-items:center;margin-top:var(--sp-3);font-size:var(--t-sub);font-weight:700}
+  .cr b{font-size:var(--t-foot);font-weight:700;color:var(--label-3)}
+  .pb{grid-column:1/-1;display:grid;gap:4px}
+  .pb i{display:block;height:8px;width:var(--w);border-radius:var(--r-pill);background:var(--ink);transform-origin:0 50%;animation:grow .8s var(--out) .2s both}
+  .pb i.o{background:#c9d8c3}
+
+  /* ===== locked: reflections begin after 3 entries (5 Minute Journal "requires 2 more entries", Ahead) ===== */
+  .lock{padding:var(--sp-5) var(--sp-4);border-radius:var(--r-card);background:var(--surface);text-align:center}
+  .lock .happi{width:120px;height:120px;margin:0 auto}
+  .lock h2{margin-top:var(--sp-2);font-size:var(--t-h);font-weight:800;line-height:1.15}
+  .lock p{margin:var(--sp-2) auto 0;max-width:280px;font-size:var(--t-sub);color:var(--label-2)}
+  .steps{display:flex;justify-content:center;gap:var(--sp-3);margin-top:var(--sp-4)}
+  .steps i{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:2px dashed var(--rim);color:var(--on-ink);font-style:normal;font-weight:800}
+  .steps i.on{border:0;background:var(--ink);box-shadow:0 3px 0 var(--ink-rim);animation:popin .45s var(--spring) both}
+  .ghost{margin-top:var(--sp-3);padding:var(--pad-card);border-radius:var(--r-card);background:var(--surface);opacity:.55}
+  .ghost .sk{background:var(--cloud-lo);animation:none}
+
+  .fine{margin:var(--sp-5) var(--sp-4) 0;font-size:var(--t-cap);font-weight:600;color:var(--label-3);text-align:center;line-height:1.45}
+  .fine a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--accent);font-weight:800}
+
+  nav.tabs{display:flex;padding:var(--sp-2) var(--sp-1) calc(var(--sp-2) + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 82%,transparent);border-top:1px solid var(--sep);
+    -webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4)}
+  nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:var(--tap);padding:var(--sp-1) 0;font-size:var(--t-cap);font-weight:600;color:var(--label-3)}
+  nav.tabs a[aria-current]{color:var(--accent)}
+  nav.tabs svg{width:26px;height:26px}
+
+  /* ===== the full reflection: a sheet, like Expo's "View insight" (How We Feel, Liven, ABY "Noticed…") ===== */
+  .scrim{position:absolute;inset:0;z-index:5;background:rgba(0,0,0,.4);animation:fadein .2s forwards;opacity:0}
+  .sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;height:88%;display:flex;flex-direction:column;background:var(--bg);border-radius:24px 24px 0 0;animation:up .35s var(--ease)}
+  @keyframes up{from{transform:translateY(100%)}}
+  .sh-h{padding:var(--sp-4) calc(var(--tap) + var(--sp-4)) var(--sp-2) var(--sp-4);flex:none}
+  .sh-h h3{margin-top:2px;font-size:var(--t-lead);font-weight:800;line-height:1.2}
+  .sheet .x{position:absolute;top:var(--sp-3);right:var(--sp-3);width:var(--tap);height:var(--tap);display:grid;place-items:center;border-radius:50%;background:var(--surface-2);color:var(--label-2)}
+  .sh-b{flex:1;min-height:0;overflow-y:auto;padding:var(--sp-2) var(--sp-4) var(--sp-4);scrollbar-width:none}
+  .sh-b::-webkit-scrollbar{display:none}
+  .sh-b:focus{outline:none}
+  .pbig{font-size:var(--t-body);font-weight:600;line-height:1.5;text-wrap:pretty}
+  .sh-b h4{margin:var(--sp-5) 0 0;font-size:var(--t-foot);font-weight:800;color:var(--label-2)}
+  .sh-b .tags{margin-top:var(--sp-2)}
+  .sh-b .arc{margin-top:var(--sp-3)}
+  .nt,.nx{display:flex;gap:var(--sp-3);margin-top:var(--sp-5);padding:var(--sp-4);border-radius:var(--r-m);background:var(--tint)}
+  .nt .spark{width:18px;height:18px;margin-top:2px;color:var(--accent)}
+  .nt b,.nx b{display:block;font-size:var(--t-foot);font-weight:800;color:var(--accent)}
+  .nt p,.nx p{margin-top:2px;font-size:var(--t-sub);font-weight:600;line-height:1.4}
+  .nt small{display:block;margin-top:var(--sp-2);font-size:var(--t-cap);font-weight:600;color:var(--label-3)}
+  .nx{flex-direction:column;gap:0;background:var(--surface-2)}
+  .nx b{color:var(--label-2)}
+  .nx .go{align-self:flex-start;margin:var(--sp-3) 0 0}
+  .ev{list-style:none;padding:0;margin-top:var(--sp-2)}
+  .ev li{display:flex;align-items:flex-start;gap:var(--sp-3);padding:10px 0;border-top:1px solid var(--sep);font-size:var(--t-sub);font-weight:600;line-height:1.35}
+  .ev li:first-child{border-top:0}
+  .ev .ic{width:32px;height:32px;display:grid;place-items:center;border-radius:var(--r-s);background:var(--tint);color:var(--accent);flex:none}
+  .ev .ic svg{width:18px;height:18px}
+  .ev small{margin-left:auto;padding-left:var(--sp-2);font-size:var(--t-cap);font-weight:600;color:var(--label-3);white-space:nowrap;padding-top:3px}
+  .ev q{color:var(--label-2);quotes:none}
+  .sh-f{flex:none;padding:var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom));border-top:1px solid var(--sep)}
+  .fb{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);font-size:var(--t-foot);font-weight:700;color:var(--label-2)}
+  .fb [role=group]{display:flex;gap:2px;flex:none}
+  .fb button{width:var(--tap);height:var(--tap);flex:none;display:grid;place-items:center;border-radius:50%;color:var(--label-3);transition:transform .2s var(--spring),background .2s,color .2s}
+  .fb button[aria-pressed=true]{background:var(--tint);color:var(--accent);transform:scale(1.08)}
+  .fb button:active{transform:scale(.88)}
+  .fb .ask{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);padding:0 var(--sp-4) 0 6px;border-radius:var(--r-pill);background:var(--label);color:#fff;font-size:var(--t-foot);font-weight:800}
+  .fb .ask .face{width:30px;height:30px;box-shadow:none}
+  .fb .ask:active{transform:scale(.96)}
+  .ty{margin-top:var(--sp-1);font-size:var(--t-cap);font-weight:600;color:var(--label-3);min-height:1.2em}
+  .chat{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-4)}
+  .msg{max-width:88%;padding:10px 14px;border-radius:20px;font-size:var(--t-sub);font-weight:600;line-height:1.4;animation:popin .35s var(--spring) both;transform-origin:0 100%}
+  .msg.me{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:6px;transform-origin:100% 100%}
+  .msg.her{align-self:flex-start;background:var(--surface-2);border-bottom-left-radius:6px}
+  .msg.her a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--accent);font-weight:800}
+  .typing{display:flex;gap:4px;padding:14px 16px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:var(--label-3);animation:bob 1s infinite ease-in-out}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes bob{50%{transform:translateY(-4px);opacity:.4}}
+  .qrs{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-3)}
+  .qr{min-height:var(--tap);padding:0 var(--sp-4);font-size:var(--t-foot)}
+  .qr:disabled{opacity:.45}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.scrim{opacity:1}}
+</style>
+<link rel="stylesheet" href="happy-ui.css">
+<script src="happi-closet.js" defer></script>
+<script src="happi.js" defer></script>
+</head>
+<body>
+<div id="app">
+  <main id="main">
+    <div class="top"><h1>Your story</h1><p>Happi’s reflections on what you log</p></div>
+    <div class="segw"><div class="seg" id="seg" role="tablist" aria-label="Timeline range">
+      <button role="tab" id="t-days" data-tab="days" aria-controls="view">Days</button>
+      <button role="tab" id="t-weeks" data-tab="weeks" aria-controls="view">Weeks</button>
+      <button role="tab" id="t-months" data-tab="months" aria-controls="view">Months</button></div></div>
+    <div id="view" role="tabpanel"></div>
+  </main>
+  <nav class="tabs" aria-label="Tabs">
+    <a href="home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+    <a href="journal.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Journal</a>
+    <a href="timeline-ai.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Timeline</a>
+    <a href="journeys.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2Z"/><path d="M9 4v14M15 6v14"/></svg>Journeys</a>
+    <a href="exercises.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14Z"/><path d="M5 19c3-5 6-8 10-10" fill="none"/></svg>Exercises</a>
+  </nav>
+  <p class="sr" id="live" role="status"></p>
+  <div class="scrim" id="scrim" hidden></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden></section>
+</div>
+<script>
+// Timeline tab, mirroring the Expo screen: Days / Weeks / Months, one AI-written reflection per period,
+// a "Reflect" step when none exists yet, and a sheet with the full reflection and what it's based on.
+// Principles (src/domains/timeline/docs/ai-timeline.yaml): observe, don't judge; no scores; every claim shows its evidence.
+// Sample data. Reflections are generated once on the server and stored; ?empty = fewer than 3 entries; ?tab=weeks|months; ?open=day:2
+const Q=new URLSearchParams(location.search),EMPTY=Q.has('empty');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const buzz=()=>navigator.vibrate&&navigator.vibrate(8);
+const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const svg=(d,n=18,sw=2)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const SPARK='<svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>';
+const CHEV=svg('<path d="M9 5l7 7-7 7"/>',14,2.6),CHECK=svg('<path d="M5 12.5l4.5 4.5L19 7"/>',16,3);
+const THUMB=d=>svg(`<path d="M7 11v9H4v-9zM7 11l4-8c1.6 0 2.6 1.2 2.3 2.8L12.6 9H18a2 2 0 0 1 2 2.3l-1.2 6.6A2.5 2.5 0 0 1 16.3 20H7"/>`,18,2.2).replace('<svg ',d?'<svg style="transform:scaleY(-1)" ':'<svg ');
+const IC={journal:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',ex:'<path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14Z"/><path d="M5 19c3-5 6-8 10-10"/>',
+  meal:'<path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v6M7 8h4M17 3c-2 2-3 5-3 8h3v10"/>',habit:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'};
+const ic=k=>svg(IC[k],18,2),LBL={journal:'Journal',ex:'Exercise',meal:'Meal',habit:'Habit'};
+const DOW=['SUN','MON','TUE','WED','THU','FRI','SAT'],DOWL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const TODAY=new Date(2026,10,22); // Sunday
+const dayDate=o=>{const d=new Date(TODAY);d.setDate(d.getDate()-o);return d};
+const dayLong=o=>{const d=dayDate(o);return`${DOWL[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}`};
+
+// one record per period, shaped like Expo's AiInsight: s = timelineSummary, f = summary, themes/felt/arc from structured_memory.
+// gen:0 = no reflection yet (shows "Reflect"). basis = what it was built from. n = entries read. Colours never encode good or bad.
+const DAYS=[
+ {k:0,n:3,gen:1,s:'Compared with the slower pace of recent days, today held more focused work. You spent long stretches on new projects.',
+  f:'Compared with the slower pace of recent days, today held more focused work. You spent long stretches on new projects, and your journal mentions satisfaction and confidence with complex tasks.',
+  themes:['Deep work','Projects'],felt:['Focused','Satisfied'],arc:['Steady focus','Satisfaction'],notice:'Focused mornings have appeared on 3 of the last 5 days.',
+  basis:[['habit','Morning walk','7:30 AM'],['journal','“Got deep into the new project and lost track of time.”','9:12 AM'],['ex','Thought Catcher','2:40 PM']],
+  next:'What did your morning look like before the focus came?',try:['Thought Catcher','thought-catcher.html']},
+ {k:1,n:2,gen:0,s:'A slower day. Mornings stayed unhurried, and the evening went to a long dinner at home.',
+  f:'A slower day. Mornings stayed unhurried, and the evening went to a long dinner at home. Fewer tasks were logged, and your journal mentions feeling settled by the end of the day.',
+  themes:['Rest','Home','Dinner'],felt:['Settled','Rested'],arc:['Unhurried','Settled'],notice:'Slower days have followed your busiest ones 3 times this month.',
+  basis:[['meal','Dinner at home','7:15 PM'],['journal','“Nothing urgent today, and that was nice.”','8:40 PM']],
+  next:'What was the pace of today like for you?'},
+ {k:2,n:3,gen:1,s:'After a demanding day yesterday, today included time with friends and some rest.',
+  f:'After a demanding day yesterday, today included time with friends and some evening reading. Your journal describes feeling relaxed.',
+  themes:['Friendship','Relaxation','Reading'],felt:['Peaceful','Happy','Relaxed'],arc:['Connected','Peaceful'],notice:'Evening reading has followed time with friends twice this month.',
+  basis:[['meal','Dinner out','7:00 PM'],['journal','“Dinner with Sam and Priya. I laughed a lot.”','8:15 PM'],['habit','Evening read','9:30 PM']],
+  next:'Who do you feel most like yourself around?'},
+ {k:3,n:3,gen:1,s:'Many tasks competed for your attention today.',
+  f:'Many tasks competed for your attention today. You wrote about feeling overwhelmed, then picked three priorities and worked through them one at a time. By evening you mentioned feeling relieved.',
+  themes:['Workload','Stress','Prioritising'],felt:['Overwhelmed','Relieved'],arc:['Overwhelmed','Relief'],notice:'Thursdays have held your busiest entries for the last 3 weeks.',
+  basis:[['journal','“So many things at once. I picked three and started.”','9:05 AM'],['meal','Lunch at my desk','1:00 PM'],['ex','Thought Catcher','1:30 PM']],
+  next:'What is one thing you could take off Thursday?',try:['Thought Catcher','thought-catcher.html']},
+ {k:4,n:0},
+ {k:5,n:3,gen:1,s:'You started a new movement routine and logged nourishing meals.',
+  f:'You started a new movement routine and logged nourishing meals. Your journal that evening mentions feeling strong and wanting to keep going.',
+  themes:['Movement','Nourishing meals','Motivation'],felt:['Energetic','Motivated'],arc:['Energised','Motivated'],notice:'Movement and lighter reflections appeared together on 2 of the 3 days you logged it.',
+  basis:[['habit','First workout','7:10 AM'],['meal','Breakfast bowl','8:00 AM'],['journal','“Felt strong. Want to keep this going.”','8:30 PM']],
+  next:'What would make tomorrow’s movement easy to start?'},
+ {k:6,n:2,gen:1,s:'Today was quiet, with time for reflection and planning.',
+  f:'Today was quiet. You set goals for the week and organized your schedule, and your journal also mentions feeling a little restless in the evening.',
+  themes:['Planning','Reflection'],felt:['Reflective','Restless'],arc:['Quiet','A little restless'],notice:'Monday planning has come before each of your last 3 weeks.',
+  basis:[['journal','“Wrote down three goals for the week. Can’t quite switch off.”','6:20 PM'],['habit','Weekly plan','6:45 PM']],
+  next:'Which of this week’s goals feels most like yours?'}];
+const WEEKS=[
+ {k:0,n:16,gen:1,full:1,range:'Nov 16–22',name:'This week',
+  s:'This week brought a new chapter at work. Morning walks and CBT practice appeared alongside entries about growing confidence.',
+  f:'This week brought a new chapter at work. Encouraging feedback, morning walks and CBT practice appeared alongside entries about growing confidence. Time with family also came up.',
+  themes:['New job','Morning walks','CBT practice','Family time'],felt:['Uncertain','Hopeful','Confident'],arc:['Learning the ropes','Finding a rhythm','Still adjusting'],
+  sig:{a:'Morning walks',b:'Calmer evenings',A:[1,1,0,1,1,0,1],B:[1,1,0,1,0,0,1]},
+  basis:[['journal','“My manager said the first demo went well.”','Tue'],['habit','Morning walks on Mon, Tue, Thu, Fri and Sun'],['ex','Thought Catcher, 3 times'],['journal','“Long call with Mum. Felt close.”','Sun']],
+  next:'What would help Monday feel a little lighter?',try:['Thought Reframing','thought-reframing.html']},
+ {k:1,n:12,gen:0,range:'Nov 9–15',name:'Last week',
+  s:'This week focused on preparation and wrapping up commitments. Regular meals and movement appeared alongside entries about stress, and the weekend held unstructured rest.',
+  f:'This week focused on preparation and wrapping up commitments. Regular meals and movement appeared alongside entries about stress, and the weekend held unstructured rest.',
+  themes:['Preparation','Regular meals','Movement','Weekend rest'],felt:['Busy','Settled'],arc:['Wrapping up','Preparing','Resting'],
+  sig:{a:'Regular meals',b:'Calmer afternoons',A:[1,1,1,1,0,1,0],B:[1,0,1,1,0,1,0]},
+  basis:[['journal','4 journal entries'],['meal','6 meals'],['habit','2 movement habits']],next:'What did your weekend rest look like?'},
+ {k:2,n:14,gen:1,range:'Nov 2–8',name:'Nov 2–8',
+  s:'A busy start to the week gave way to lower energy by Thursday. Nature walks appeared on two of the quieter days.',
+  f:'A busy start to the week gave way to lower energy by Thursday. Nature walks appeared on two of the quieter days, and your journal mentions wanting more room on Thursdays.',
+  themes:['Pacing','Nature walks'],felt:['Energetic','Tired'],arc:['Busy','Lower energy'],
+  basis:[['journal','5 journal entries'],['habit','3 walks'],['meal','6 meals']],next:'Where could you leave a little more room on Thursday?'}];
+const MONTHS=[
+ {k:0,n:42,gen:1,full:1,name:'November 2026',tag:'So far',
+  s:'A month of settling into something new. Walks and thought-reframing practice appeared in the weeks when work piled up most.',
+  f:'This month brought a major change at work. Your entries moved from uncertainty toward more confident language and steadier routines. Walks and thought-reframing practice appeared most often in the more stressful weeks.',
+  themes:['Work change','Morning walks','Family time','Reframing','Sleep','Reading'],felt:['Uncertain','Hopeful','Confident'],arc:['Uncertainty','Routines forming','Still settling'],
+  chap:[['Nov 2–8','Settling in','A new chapter at work and a lot to learn.'],['Nov 9–15','Finding a rhythm','Regular meals and movement showed up alongside a steadier week.'],['Nov 16–22','Growing confidence','Walks and CBT practice showed up the most.']],
+  vs:['October',[['Morning walks',6,11],['Evening journaling',9,14]]],notice:'Thought reframing often followed work-related entries.',
+  basis:[['journal','“Starting to know where things are at work.”','Nov 12'],['habit','Morning walks on 11 days'],['ex','Thought Reframing, 5 times, mostly after work entries'],['journal','“Slept badly before the review.”','Nov 4']],
+  next:'What would you like more of in December?',try:['Thought Reframing','thought-reframing.html']},
+ {k:1,n:52,gen:0,name:'October 2026',tag:'',
+  s:'October was shaped by preparation and consistency. Steady habits appeared alongside fewer intense emotional swings in your entries.',
+  f:'October was shaped by preparation and consistency. Steady habits appeared alongside fewer intense emotional swings in your entries. You also used coping strategies early in several stressful stretches.',
+  themes:['Preparation','Consistency','Coping early'],felt:['Prepared','Steady'],arc:['Preparing','Consistent'],basis:[['journal','24 journal entries'],['habit','18 habit check-ins'],['ex','10 exercises']],next:'Which habit from October do you want to keep?'},
+ {k:2,n:38,gen:1,name:'September 2026',tag:'',
+  s:'September brought outside stress, especially around money. Gratitude journaling appeared on many days you wrote about daily worries.',
+  f:'September brought outside stress, especially around money. Gratitude journaling appeared on many days you wrote about daily worries. Your entries also mention focusing on what was within your control.',
+  themes:['Money','Gratitude','Control'],felt:['Worried','Grounded'],arc:['Worried','Grounded'],basis:[['journal','22 journal entries'],['ex','8 exercises'],['habit','8 habit check-ins']],next:'What felt within your control last month?'}];
+const L={day:DAYS,week:WEEKS,month:MONTHS};
+let tab=['days','weeks','months'].includes(Q.get('tab'))?Q.get('tab'):'days';
+const PEND=new Set(); // reflections being written: a tab switch keeps showing them as busy, never as Reflect again
+
+// ---- pieces ----
+const ready=n=>`${n} ${n===1?'entry':'entries'} ready`;
+const words=t=>esc(t).split(' ').map((w,i)=>`<span class="w" style="--k:${i}">${w} </span>`).join('');
+const chips=(a,c='')=>`<div class="tags">${a.map(x=>`<span class="tg ${c}">${esc(x)}</span>`).join('')}</div>`;
+const src=it=>`<p class="from"><span class="ics">${[...new Set(it.basis.map(b=>b[0]))].map(k=>ic(k)).join('')}</span>Based on ${it.n} ${it.n===1?'entry':'entries'}</p>`;
+const text=(it,hero,fresh)=>{const [h,...r]=it.s.split(/(?<=[.!?])\s+/),W=x=>fresh?words(x):esc(x);
+  return hero?`<p class="hl">${W(h)}</p>${r.length?`<p class="sum">${W(r.join(' '))}</p>`:''}`:`<p class="sum clamp">${W(it.s)}</p>`};
+const by=(right)=>`<div class="eh"><span class="by"><span class="face" data-pose="content" aria-hidden="true"></span>Happi’s reflection</span><span class="eb">${right}</span></div>`;
+const more=(kind,k)=>`<button class="more" data-open="${kind}:${k}">Read the reflection ${CHEV}</button>`;
+const arc=a=>`<ol class="arc">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+const sigStat=s=>{const A=s.A.filter(Boolean).length,T=s.A.filter((x,i)=>x&&s.B[i]).length;return`Together on ${T} of the ${A} days you logged ${s.a.toLowerCase()}.`};
+const sig=s=>`<div class="sig"><p class="by">${SPARK}Happi noticed</p>
+  <div class="pair"><span class="pc">${esc(s.a)}</span>${svg('<path d="M12 6v12M6 12h12"/>',18,2.6)}<span class="pc b">${esc(s.b)}</span></div>
+  <div class="tog" role="img" aria-label="${sigStat(s)}">${[...'MTWTFSS'].map((d,i)=>`<span class="${s.A[i]&&s.B[i]?'both':''}"><i class="a${s.A[i]?' on':''}"></i><i class="b${s.B[i]?' on':''}"></i>${d}</span>`).join('')}</div>
+  <p class="basis">${sigStat(s)}<small>An observed pattern in your entries, not a cause.</small></p></div>`;
+const HUES=['--hue-catch','--hue-reframe','--hue-abc','--hue-act','--hue-ladder','--hue-catch'];
+const BUB=[[92,98,70],[216,68,52],[268,152,44],[182,166,38],[40,182,26],[296,40,24]];
+const bubbles=it=>`<svg class="bub" viewBox="0 0 326 208" role="img" aria-label="Themes this month, most to least often: ${it.themes.join(', ')}">${it.themes.slice(0,6).map((t,i)=>{const [x,y,r]=BUB[i],ls=r>=50?t.split(' '):[t],fs=r>=50?14:r>=36?12:11;
+  return`<g class="bb" style="--i:${i}"><circle cx="${x}" cy="${y}" r="${r}" fill="var(${HUES[i]})"/><text text-anchor="middle" font-size="${fs}" font-weight="800" fill="#142414" font-family="Nunito,system-ui,sans-serif">${ls.map((l,j)=>`<tspan x="${x}" y="${y+fs*.35+(j-(ls.length-1)/2)*(fs+2)}">${esc(l)}</tspan>`).join('')}</text></g>`}).join('')}</svg>`;
+const chap=c=>`<ul class="chap">${c.map(([d,t,p])=>`<li><small>${d}</small><div><b>${esc(t)}</b><p>${esc(p)}</p></div></li>`).join('')}</ul>`;
+const vs=v=>`<div class="sh"><p class="eb">So far this month, next to ${v[0]}</p>${v[1].map(([n,a,b])=>`<div class="cr"><span>${esc(n)}</span><b>${a} → ${b} days</b><div class="pb"><i class="o" style="--w:${a/31*100}%"></i><i style="--w:${b/31*100}%"></i></div></div>`).join('')}</div>`;
+
+// ---- cards per kind ----
+const dayCard=(it,fresh)=>{const hero=it.k===0;
+  return`<article class="cd${hero?' hr':''}${fresh?' fresh':''}" data-open="day:${it.k}">${hero?by('Today'):''}${text(it,hero,fresh)}${chips(it.themes.slice(0,hero?3:2))}${src(it)}${more('day',it.k)}</article>`};
+const weekCard=(it,fresh)=>it.full
+  ?`<article class="cd hr${fresh?' fresh':''}" data-open="week:${it.k}">${by(it.range)}${text(it,1,fresh)}${arc(it.arc)}${it.sig?sig(it.sig):''}${src(it)}${more('week',it.k)}</article>`
+  :`<article class="cd${fresh?' fresh':''}" data-open="week:${it.k}"><div class="eh"><span class="eb">${it.name===it.range?it.range:`${it.name} · ${it.range}`}</span><span class="eb">${it.n} entries</span></div>${text(it,0,fresh)}${chips(it.themes.slice(0,3))}${more('week',it.k)}</article>`;
+const monthCard=(it,fresh)=>it.full
+  ?`<article class="cd hr${fresh?' fresh':''}" data-open="month:${it.k}">${by(it.tag?`${it.name.split(' ')[0]} ${it.tag.toLowerCase()}`:it.name)}${text(it,1,fresh)}${bubbles(it)}<div class="sh"><p class="eb">Chapters</p>${chap(it.chap)}</div>${vs(it.vs)}${src(it)}${more('month',it.k)}</article>`
+  :`<article class="cd${fresh?' fresh':''}" data-open="month:${it.k}"><div class="eh"><span class="eb">${it.name}</span><span class="eb">${it.n} entries</span></div>${text(it,0,fresh)}${chips(it.themes.slice(0,3))}${more('month',it.k)}</article>`;
+const genCard=(kind,it,title,sub)=>`<div class="gc"><span class="sp">${SPARK}</span><div><b>${esc(title)}</b><small>${esc(sub)}</small></div><button class="go" data-gen="${kind}:${it.k}" aria-label="${esc(title)}">Reflect</button></div>`;
+const busy=()=>`<div class="gn"><p class="by"><span class="face" data-pose="content" aria-hidden="true"></span><span class="rot" aria-hidden="true">Reading your entries…</span></p>
+  <div class="sk" style="width:94%"></div><div class="sk" style="width:80%"></div><div class="sk" style="width:58%"></div><small>You can leave this screen. The reflection will be saved here.</small></div>`;
+const CARD={day:dayCard,week:weekCard,month:monthCard};
+const body=(kind,it,mode,title,sub)=>mode==='busy'||PEND.has(kind+':'+it.k)?busy():it.gen?CARD[kind](it,mode==='fresh'):genCard(kind,it,title,sub);
+
+const dayItem=(it,mode)=>{const dt=dayDate(it.k),d=!it.n?'none':it.gen?'':'gen';
+  return`<li class="it day" id="day-${it.k}"><div class="dt"><small>${DOW[dt.getDay()]}</small><b>${dt.getDate()}</b><i class="nd ${d}"></i><i class="ln"></i></div>
+    <div class="bd">${it.n?body('day',it,mode,`Reflect on ${DOWL[dt.getDay()]}`,`${ready(it.n)}`):'<p class="skip">Nothing logged this day.</p>'}</div></li>`};
+const weekItem=(it,mode)=>`<li class="it wide" id="week-${it.k}">${body('week',it,mode,`Reflect on ${it.name==='This week'||it.name==='Last week'?it.name.toLowerCase():it.range}`,`${it.range} · ${ready(it.n)}`)}</li>`;
+const monthItem=(it,mode)=>`<li class="it wide" id="month-${it.k}">${body('month',it,mode,`Reflect on ${it.name.split(' ')[0]}`,`${ready(it.n)}`)}</li>`;
+const ITEM={day:dayItem,week:weekItem,month:monthItem};
+
+const HINT={days:'A short reflection for each day you log.',weeks:'Patterns that show up across several days.',months:'The story of the month, told from your weeks.'};
+const FINE='<p class="fine">Reflections are written once and saved. Happi describes patterns in what you log. It doesn’t judge or diagnose, and it can make mistakes. <a href="tel:988">Need to talk to someone?</a></p>';
+const view=()=>{const kind={days:'day',weeks:'week',months:'month'}[tab];
+  $$('#seg button').forEach(b=>{const on=b.dataset.tab===tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});$('#view').setAttribute('aria-labelledby','t-'+tab);
+  if(EMPTY)return $('#view').innerHTML=`<section class="lock rise"><div class="happi" data-pose="content" aria-hidden="true"></div><h2>Happi is getting to know you</h2>
+      <p>Reflections begin after 3 entries. Journal, exercises, meals and habits all count.</p><div class="steps" role="img" aria-label="1 of 3 entries done"><i class="on">${CHECK}</i><i></i><i></i></div>
+      <a class="go lg" href="journal.html">Write a journal entry</a></section>
+    <section class="ghost rise" style="--i:1" aria-hidden="true"><div class="by"><span class="face"></span>Happi’s reflection</div><div class="sk" style="width:92%"></div><div class="sk" style="width:74%"></div></section>${FINE}`,mountFaces();
+  $('#view').innerHTML=`<p class="hint">${HINT[tab]}</p><ol class="feed rise">${L[kind].map(it=>ITEM[kind](it)).join('')}</ol>${FINE}`;
+  mountFaces()};
+// Happi head crop, same rig and viewBox as the Account hero on Home
+const doMount=()=>$$('[data-pose]').forEach(el=>{el.firstChild||Happi.mount(el);el.matches('.face')&&el.querySelector('svg')?.setAttribute('viewBox','40 10 180 166')});
+const mountFaces=()=>window.Happi?doMount():addEventListener('DOMContentLoaded',doMount,{once:true}); // happi.js is deferred
+
+// ---- Reflect: tap, Happi reads (a few seconds), the text writes itself in ----
+const READ=['Reading your entries…','Looking at what you did…','Finding what connects…','Writing it up…'];
+const swap=(kind,it,mode)=>{const el=$(`#${kind}-${it.k}`);if(!el)return false;el.outerHTML=ITEM[kind](it,mode);mountFaces();return true};
+const say=t=>{$('#live').textContent=t};
+const gen=(kind,k)=>{const it=L[kind].find(x=>x.k==k),key=kind+':'+k;if(!it||PEND.has(key))return;PEND.add(key);buzz();say('Happi is writing your reflection');swap(kind,it,'busy');let i=0;
+  const iv=setInterval(()=>{const r=$(`#${kind}-${k} .rot`);r&&(r.textContent=READ[++i%READ.length])},800);
+  setTimeout(()=>{clearInterval(iv);PEND.delete(key);it.gen=1;const lost=document.activeElement===document.body;
+    if(swap(kind,it,'fresh')){buzz();lost&&$(`#${kind}-${k} .more`)?.focus({preventScroll:true})}say('Reflection ready')},3200)};
+
+// ---- the full reflection sheet ----
+const NX={day:'One thing to reflect on',week:'For next week',month:'For next month'};
+const label=(kind,it)=>kind==='day'?dayLong(it.k):kind==='week'?`${it.range}`:it.name;
+const ev=it=>`<h4>Based on ${it.n} ${it.n===1?'entry':'entries'}</h4><ul class="ev">${it.basis.map(([t,x,w])=>`<li><span class="ic">${ic(t)}</span><span>${t==='journal'&&x[0]==='“'?`<q>${esc(x)}</q>`:esc(x)}</span>${w?`<small>${w}</small>`:''}</li>`).join('')}</ul>`;
+let cur=null,from=null;
+const sheet=(kind,it)=>{const note=it.sig?`${sigStat(it.sig)} An observed pattern in your entries, not a cause.`:it.notice;
+  return`<button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <header class="sh-h"><p class="by"><span class="face" data-pose="content" aria-hidden="true"></span>Happi’s ${kind} reflection</p><h3 id="sh-t">${esc(label(kind,it))}</h3></header>
+  <div class="sh-b" id="shb" tabindex="-1"><p class="pbig">${esc(it.f)}</p>
+    <h4>Themes</h4>${chips(it.themes)}<h4>You described feeling</h4>${chips(it.felt,'n')}<h4>How it moved</h4>${arc(it.arc)}
+    ${note?`<aside class="nt">${SPARK}<div><b>Worth noticing</b><p>${esc(note)}</p><small>Drawn from your own entries.</small></div></aside>`:''}
+    ${ev(it)}
+    <aside class="nx"><b>${NX[kind]}</b><p>${esc(it.next)}</p><a class="go" href="journal.html">Write about it</a></aside>
+    <div class="chat" id="chat" aria-live="polite"></div></div>
+  <footer class="sh-f"><div class="fb"><span id="fbl">Feels right?</span><span role="group" aria-labelledby="fbl"><button aria-pressed="false" data-fb aria-label="Yes, it feels right">${THUMB()}</button><button aria-pressed="false" data-fb aria-label="No, it doesn’t">${THUMB(1)}</button></span>
+    <button class="ask" id="ask"><span class="face" data-pose="content" aria-hidden="true"></span>Ask Happi</button></div><p class="ty" id="ty" role="status"></p></footer>`};
+const openSheet=(kind,k)=>{const it=L[kind]?.find(x=>x.k==k);if(!it||!it.gen)return;cur={kind,it};from=document.activeElement;
+  $('#sheet').innerHTML=sheet(kind,it);$('#scrim').hidden=$('#sheet').hidden=false;$$('#main,nav.tabs').forEach(e=>e.inert=true);mountFaces();$('#sheet .x').focus()};
+const closeSheet=()=>{$('#scrim').hidden=$('#sheet').hidden=true;$$('#main,nav.tabs').forEach(e=>e.inert=false);from&&from.focus()};
+
+// Ask Happi: answers are built from this reflection only, never advice beyond the app
+const ASKQ=()=>{const {it}=cur;return[['What did Happi notice?',it.sig?`${sigStat(it.sig)} That’s an association in your entries, not a cause.`:it.notice?`${it.notice} That comes from your own entries.`:'There isn’t enough here to point to a pattern yet.'],
+  ['What could I try?',`Try writing on it: “${it.next}”${it.try?` Or give ${it.try[0]} a go. About 3 minutes.`:''}`,it.try]]};
+const ask=i=>{const [q,a,t]=ASKQ()[i],chat=$('#chat'),b=$('#shb');
+  chat.insertAdjacentHTML('beforeend',`<p class="msg me">${esc(q)}</p><p class="msg her typing" role="img" aria-label="Happi is typing"><i></i><i></i><i></i></p>`);b.scrollTop=b.scrollHeight;
+  setTimeout(()=>{chat.querySelector('.typing').outerHTML=`<p class="msg her">${esc(a)}${t?`<br><a href="${t[1]}">Open ${esc(t[0])} →</a>`:''}</p>`;b.scrollTop=b.scrollHeight;
+    $$('[data-q]').forEach(x=>x.disabled=false);$(`[data-q="${i}"]`)?.remove();($('[data-q]')||b).focus({preventScroll:true})},900);$$('[data-q]').forEach(x=>x.disabled=true)};
+
+// ---- wiring ----
+const setTab=t=>{tab=t;view();$('#main').scrollTop=0};
+document.addEventListener('keydown',ev=>{
+  if(ev.key==='Escape'&&!$('#sheet').hidden)return closeSheet();
+  const b=ev.target.closest&&ev.target.closest('#seg button');if(!b||!['ArrowLeft','ArrowRight','Home','End'].includes(ev.key))return;
+  const t=['days','weeks','months'],n=ev.key==='Home'?t[0]:ev.key==='End'?t[2]:t[(t.indexOf(tab)+(ev.key==='ArrowRight'?1:2))%3];ev.preventDefault();setTab(n);$(`#t-${n}`).focus()});
+$('#scrim').onclick=closeSheet;
+document.addEventListener('click',ev=>{const t=ev.target;
+  const fb=t.closest('[data-fb]');if(fb){const on=fb.getAttribute('aria-pressed')!=='true';fb.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));fb.setAttribute('aria-pressed',on);
+    $('#ty').textContent=on?'Thanks. Happi uses this to tune future reflections.':'';on&&buzz();return}
+  const tb=t.closest('[data-tab]');if(tb)return setTab(tb.dataset.tab);
+  const g=t.closest('[data-gen]');if(g)return gen(...g.dataset.gen.split(':'));
+  if(t.closest('#ask')){$('#ask').hidden=true;$('#chat').innerHTML=`<p class="msg her">Hi! I’ve read this one. What would you like to know?</p><div class="qrs">${ASKQ().map((q,i)=>`<button class="qr" data-q="${i}">${q[0]}</button>`).join('')}</div>`;
+    $('.qr')?.focus({preventScroll:true});return $('#shb').scrollTo({top:$('#shb').scrollHeight,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  const q=t.closest('[data-q]');if(q)return ask(+q.dataset.q);
+  if(t.closest('[data-close]'))return closeSheet();
+  const o=t.closest('[data-open]');if(o)return openSheet(...o.dataset.open.split(':'))});
+view();
+if(Q.get('open'))openSheet(...Q.get('open').split(':'));
+</script>
+</body>
+</html>

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap">
 <style>
   /* ===== tokens (same as the four exercises) ===== */
   :root{
     --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;
-    --r-s:12px;--r-m:16px;--r-pill:999px;
+    --r-s:12px;--r-m:16px;--r-l:24px;--r-pill:999px;
     --tap:44px;
     --t-cap:12px;--t-foot:13px;--t-sub:15px;--t-body:17px;--t-lead:20px;--t-h:24px;--t-title:28px;--t-num:34px;
     --dur:.28s;--ease:cubic-bezier(.32,.72,0,1);--spring:cubic-bezier(.34,1.56,.64,1);
@@ -20,6 +20,8 @@
     --sep:#e5e5e5;--rim:#cfcfcf;
     --accent:#44633f;--on-accent:#fff;--ink:#5f7f58;--on-ink:#fff;--ink-rim:#29452a;
     --bw:2px;--rimw:4px;
+    --energy:#f5b942;--energy-2:#f2a33a;--open:cubic-bezier(.23,1,.32,1);
+    --lift:0 1px 2px rgba(20,36,20,.06),0 10px 28px rgba(20,36,20,.08);
     color-scheme:light; /* the app's Exercises screen is light only (white backgrounds) */
   }
   @media (prefers-contrast:more){:root{--sep:currentColor;--label-3:var(--label-2)}}
@@ -90,20 +92,14 @@
   @keyframes fillr{from{stroke-dasharray:0 100}}
   /* deck: check-in (Happi answers), the one action, then the reflections you own */
   /* one palette for every mood: the picked face fills sage and lands with a squash; the card stays calm */
-  .mood{padding:var(--sp-4);border-radius:20px;background:var(--surface-2)}
-  .mood h2{font-size:var(--t-sub);font-weight:700;color:var(--label-2)}
-  .mood h2 b{font-weight:800;color:var(--label)}
   .faces{display:flex;justify-content:space-between;margin:var(--sp-3) calc(-1*var(--sp-1)) 0}
   .faces button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:var(--tap);padding:var(--sp-2) 0;border:0;background:none;
     font-size:var(--t-cap);font-weight:600;color:var(--label-2);transition:opacity .2s}
   .faces svg{width:44px;height:44px;padding:6px;border-radius:50%;background:var(--surface);color:var(--label-2);transform-origin:50% 100%;transition:transform .35s var(--spring),background .2s,color .2s}
   .faces button:active svg{transform:scale(.9)}
-  .mood.set .faces [aria-checked=false]{opacity:.55}
   .faces [aria-checked=true]{color:var(--label);font-weight:800}
   .faces [aria-checked=true] svg{background:var(--tint);color:var(--accent);transform:scale(1.14);animation:land .6s var(--spring)}
   @keyframes land{from{transform:scale(1.24,.9)}}
-  .go{margin-top:var(--sp-5);gap:var(--sp-2)}
-  .go small{font-size:var(--t-foot);font-weight:600;opacity:.75}
   .mine{margin-top:var(--sp-7)}
   .mine>header{display:flex;align-items:baseline;justify-content:space-between;position:static;padding:0;margin-bottom:var(--sp-3)}
   .mine h2{font-size:var(--t-lead);font-weight:800;letter-spacing:-.01em}
@@ -140,41 +136,136 @@
   .center{display:block;width:100%;text-align:center}
 
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-  /* ===== home ===== */
-  /* scene header (BitePal, Finch): Happi in its world across the top ~half, a white deck rises over it.
-     One light source, top right: every shape is a dark base with a lighter body shifted up-right, plus a highlight. */
-  .scene{position:relative;height:clamp(340px,48vh,420px);overflow:hidden}
+  /* ===== home: the Den ===== */
+  /* the hero is the Den (happi-den.js): a lit room with five slots; its window shows the real time of day and Happi lives in it.
+     The header overlays the room's calm top wall. Wardrobe is the hanger beside the Bamboo chip. */
+  .scene{position:relative;height:clamp(420px,52vh,480px);height:clamp(420px,52dvh,480px);overflow:hidden;--happi-halo:#DFE9DC}
   .scene[data-time=night] header h2,.scene[data-time=night] .ib{color:#fff}
-  .scene>svg{position:absolute;inset:0;width:100%;height:100%}
-  .scene .drift{animation:drift 90s linear infinite}
-  .scene .drift.far{animation-duration:150s;animation-delay:-70s}
-  .scene .drift.near{animation-duration:60s;animation-delay:-20s}
-  @keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(480px)}}
-  .scene .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4.2s ease-in-out infinite alternate}
-  .scene .crown{transform-box:fill-box;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite alternate;--a:.8deg}
-  @keyframes sway{from{transform:rotate(calc(-1*var(--a,3deg)))}to{transform:rotate(var(--a,3deg))}}
-  .scene .birds{animation:fly 40s linear infinite}
-  @keyframes fly{from{transform:translate(-60px,10px)}to{transform:translate(440px,-20px)}}
-  .scene .flap{transform-box:fill-box;transform-origin:50% 100%;animation:flap .5s ease-in-out infinite alternate}
-  @keyframes flap{to{transform:scaleY(.35)}}
-  .scene .tw{animation:tw 3s ease-in-out infinite alternate}
-  @keyframes tw{to{opacity:.25}}
-  .scene .fly{animation:ff 6s ease-in-out infinite alternate}
-  @keyframes ff{50%{transform:translate(6px,-8px);opacity:.35}to{transform:translate(-4px,-14px)}}
-  .scene .glow,.scene[data-time=night] .happi [data-glow]{filter:blur(4px);mix-blend-mode:screen}
-  .scene[data-time=night] .happi [data-glow]{fill:#ffb84a}
-  .scene .happi [data-shadow] ellipse{fill:#4f7d45;opacity:.3} /* grass-tinted contact shadow; the rig default is neutral grey */
-  .scene .happi{position:absolute;left:50%;bottom:38px;height:64%;aspect-ratio:220/246;transform:translateX(-58%)}
-  .say{position:absolute;right:var(--sp-4);top:27%;z-index:1;max-width:148px;padding:10px 14px 11px;border-radius:18px;background:#fff;
+  /* while Happi is away the hero is the Bamboo Trail (happi-den.js World) with Happi walking it, not an empty room */
+  .trail{position:absolute;inset:0;z-index:0}
+  .scene.away .den-back,.scene.away .den-stage,.scene.away .den-front{display:none}
+  .scene.away::after{content:"";position:absolute;inset:0 0 auto;height:96px;z-index:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.6),transparent)} /* keeps the header legible over the bamboo */
+  /* the bubble hangs over Happi's head: placeSay() sets left/top and --tx (the tail's x); the left/top here are only the first paint */
+  .say{position:absolute;left:var(--sp-4);top:30%;z-index:1;max-width:220px;padding:10px 14px 11px;border-radius:18px;background:#fff;
     border:2px solid rgba(20,36,20,.08);border-bottom-width:4px;
     font-family:var(--display);font-weight:700;font-size:var(--t-sub);line-height:1.25;letter-spacing:-.005em;color:var(--label);
-    transform-origin:0 60%;animation:say .45s .9s cubic-bezier(.34,1.56,.64,1) both}
-  .say::after{content:"";position:absolute;left:-7px;top:calc(50% - 6px);width:11px;height:11px;background:#fff;
-    border:solid rgba(20,36,20,.08);border-width:0 0 2px 2px;border-radius:0 0 0 3px;transform:rotate(45deg)}
+    transform-origin:var(--tx,26px) 100%;animation:say .45s .9s cubic-bezier(.34,1.56,.64,1) both}
+  .say::after{content:"";position:absolute;left:calc(var(--tx,26px) - 8.5px);bottom:-8px;width:11px;height:11px;background:#fff;
+    border:solid rgba(20,36,20,.08);border-width:0 2px 2px 0;border-radius:0 0 3px 0;transform:rotate(45deg)}
   @keyframes say{from{opacity:0;transform:scale(.8)}}
-  .deck{position:relative;margin-top:-28px;padding:var(--sp-6) var(--sp-4) var(--sp-7);border-radius:28px 28px 0 0;background:var(--bg)}
+  .bal{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 var(--sp-3) 0 10px;margin-right:var(--sp-1);border:0;border-radius:var(--r-pill);background:var(--surface);
+    box-shadow:0 0 0 1px var(--sep);font-size:var(--t-foot);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;position:relative}
+  .bal::after{content:"";position:absolute;inset:-6px -2px} /* 44 px tap target around the 32 px chip */
+  .bal svg{flex:none;width:14px;height:14px}
+  /* a boop target for keyboards and switch users; pointer users just tap Happi */
+  .boop{position:absolute;left:50%;top:58%;z-index:1;width:64px;height:64px;margin:-32px 0 0 -32px;border:0;border-radius:50%;background:none}
+  .boop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  /* Finch-style home: the Energy card floats over the Den's lower edge, then "<name>'s today" (rows copied from the hatch prototype) */
+  .deck{position:relative;z-index:2;margin-top:-28px;padding:0 var(--sp-4) var(--sp-7)}
   .help{margin-top:var(--sp-7);border-top:1px solid var(--sep)}
   .help button{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:52px;padding:0;background:none;border:0;font-size:var(--t-sub);font-weight:600;color:var(--label-2)}
+  /* energy and the Adventure: practice fills Energy, Happi goes exploring, comes back with a story and a Find (economy spec, phase 1 then phase 2) */
+  .nrg{margin-bottom:var(--sp-3)}
+  .energy{position:relative;padding:var(--sp-4);border-radius:var(--r-l);background:var(--surface);box-shadow:var(--lift)}
+  .energy.ready{animation:pop2 .45s var(--spring) both}
+  @keyframes pop2{from{opacity:0;transform:scale(.92)}}
+  .eh{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--t-sub);font-weight:800}
+  .eh .el{flex:1;line-height:1.25}
+  .eh b{display:inline-block;font-family:"Fredoka",var(--font);font-weight:600;font-size:var(--t-lead)}
+  .eh small{display:block;font-size:var(--t-foot);font-weight:600;color:var(--label-2)}
+  .bolt{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:#fff4d8}
+  .bolt svg{width:22px;height:22px}
+  .nbar{position:relative;height:16px;margin-top:var(--sp-3);border-radius:var(--r-pill);background:var(--surface-2);box-shadow:inset 0 1px 2px rgba(20,36,20,.08);overflow:hidden}
+  .nbar i{position:absolute;inset:0 auto 0 0;width:calc(var(--v,0)*100%);border-radius:inherit;transition:width .7s var(--spring);
+    background:repeating-linear-gradient(-45deg,rgba(255,255,255,.22) 0 7px,transparent 7px 14px) 0 0/19.8px 19.8px,linear-gradient(90deg,var(--energy),var(--energy-2));animation:march 1.1s linear infinite}
+  .nbar i::after{content:"";position:absolute;left:8px;right:8px;top:3px;height:4px;border-radius:2px;background:rgba(255,255,255,.4)}
+  .nbar.hit{animation:hit .4s var(--spring)}
+  @keyframes march{to{background-position:19.8px 0,0 0}}
+  @keyframes hit{40%{transform:scaleY(1.25)}}
+  .energy .tl{margin-top:var(--sp-2);font-size:var(--t-sub);font-weight:600;color:var(--label-2)}
+  .energy .btn{margin-top:var(--sp-3)}
+  .clock{font-family:"Fredoka",var(--font);font-weight:600;font-variant-numeric:tabular-nums;color:var(--label-2)}
+  /* the trip card: where Happi went, a clock, then a four-leg rail with Happi riding its leading edge toward the gift */
+  .trip .eh{align-items:center}
+  .trip .ph{flex:none;width:56px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--sep)}
+  .trip .ph svg{display:block;width:100%;height:100%}
+  .trip .clock{flex:none;padding:5px 12px;border-radius:var(--r-pill);background:var(--tint);font-size:var(--t-sub);font-weight:700;color:var(--accent)}
+  .track{position:relative;height:44px;margin-top:var(--sp-3)}
+  .track .rail{position:absolute;left:0;right:0;top:50%;height:14px;margin-top:-7px;border-radius:var(--r-pill);background:#e9eee6;box-shadow:inset 0 1px 2px rgba(20,36,20,.08);overflow:hidden}
+  .track .rail i{position:absolute;inset:0 auto 0 0;width:calc(22px + (100% - 44px)*var(--p));border-radius:inherit;transition:width 1s linear;
+    background:repeating-linear-gradient(-45deg,rgba(255,255,255,.22) 0 7px,transparent 7px 14px) 0 0/19.8px 19.8px,linear-gradient(90deg,#94c47f,var(--ink));animation:march 1.1s linear infinite}
+  .track .rail::after{content:"";position:absolute;inset:0 22px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1.5px),#fff calc(25% - 1.5px) 25%)} /* the four legs, between the chip's travel range */
+  .track .me,.track .goal{position:absolute;top:0;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+  .track .goal{right:0;background:var(--tint);color:var(--accent);box-shadow:inset 0 0 0 2px #dbe8d4}
+  .track .goal svg{width:22px;height:22px}
+  .track .me{left:calc((100% - 44px)*var(--p));z-index:1;background:#fff;box-shadow:0 0 0 3px #cfe3c6,var(--lift);transition:left 1s linear}
+  .track .me svg,.find svg{width:26px;height:26px}
+  .trip .later{display:flex;align-items:center;justify-content:center;margin:var(--sp-1) auto 0}
+  .track .me svg{animation:stride .64s ease-in-out infinite alternate}
+  @keyframes stride{to{transform:translateY(-2px) rotate(4deg)}}
+  .find{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:var(--tint)}
+  .next{display:flex;align-items:center;gap:var(--sp-3);margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--sep);font-size:var(--t-foot);font-weight:600;color:var(--label-2)}
+  .next .nt{flex:none;width:64px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;filter:grayscale(1) opacity(.45)}
+  .next .nt svg{display:block;width:100%;height:100%}
+  /* Trail map: a glance row on the Adventure card, and a read-only sheet of the current scene's 10 stops (architecture AD-C9) */
+  .tmap{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:44px;margin-top:var(--sp-3);padding:var(--sp-3) 0 0;border:0;border-top:1px solid var(--sep);background:none;font:inherit;font-size:var(--t-foot);font-weight:700;color:var(--label-2);text-align:left}
+  .tmap svg{flex:none;margin-left:auto;color:var(--label-3)}
+  .pips{display:flex;gap:4px;flex:none}
+  .pips i{width:9px;height:9px;border-radius:50%;background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--rim)}
+  .pips i.d{background:var(--ink);box-shadow:none}
+  .pips i.c{background:#8f84c4;box-shadow:0 0 0 2px #d3cdeb}
+  .tstops{list-style:none;margin:var(--sp-3) 0 0;padding:0}
+  .tstop{display:flex;gap:var(--sp-3);padding-bottom:var(--sp-5)}
+  .tcol{position:relative;flex:none;width:44px}
+  .tstop:not(:last-child) .tcol::after{content:"";position:absolute;left:50%;top:48px;bottom:calc(4px - var(--sp-5));margin-left:-1.5px;border-left:3px dotted var(--rim)}
+  .tstop.d:not(:last-child) .tcol::after{border-left-style:solid;border-left-color:var(--ink)}
+  .tnode{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--surface-2);border-bottom:var(--rimw) solid var(--rim);font-family:"Fredoka",var(--font);font-weight:600;color:var(--label-3)}
+  .tstop.d .tnode{background:var(--ink);border-bottom-color:var(--ink-rim)}
+  .tstop.c .tnode{background:#fff;border-bottom-color:transparent;box-shadow:0 0 0 3px #d3cdeb;animation:tpulse 1.8s ease-in-out infinite}
+  @keyframes tpulse{50%{box-shadow:0 0 0 7px rgba(211,205,235,.55)}}
+  .tnode>svg:not(.gem){width:26px;height:26px}
+  .tnode .gem{position:absolute;right:-5px;top:-5px;width:20px;height:20px}
+  .tstop:not(.d) .gem{opacity:.55}
+  .tt2{display:flex;flex-direction:column;justify-content:center;min-height:44px;font-size:var(--t-sub);font-weight:800;color:var(--label)}
+  .tt2 small{font-size:var(--t-foot);font-weight:600;color:var(--label-2)}
+  /* Today: three practice rows. Done rows stay tappable (practice pays again up to the daily cap) */
+  .today{position:relative;padding:var(--sp-4);border-radius:28px;background:var(--surface);box-shadow:var(--lift)}
+  .today h2{font-family:"Fredoka",var(--font);font-weight:600;font-size:var(--t-h);line-height:1.15}
+  .rows{list-style:none;padding:0;margin-top:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2)}
+  .trow{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:60px;padding:var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-2);border:0;border-radius:18px;background:var(--surface-2);font-size:var(--t-body);font-weight:800;text-align:left;color:var(--label);transition:transform .12s var(--open)}
+  .trow:active{transform:scale(.98)}
+  .trow .ic{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#fff}
+  .trow .ic svg{width:26px;height:26px}
+  .trow .tt{flex:1}
+  .trow .te{display:inline-flex;align-items:center;gap:3px;padding:4px 10px 4px 6px;border-radius:var(--r-pill);background:#fff4d8;color:#8a5a00;font-size:var(--t-foot);font-weight:800}
+  .trow .te.b{background:var(--tint);color:var(--accent)}
+  .trow .te svg{width:14px;height:14px}
+  .trow.done{background:var(--tint)}
+  .trow.done .tt{color:var(--accent)}
+  .trow.done .ic{background:var(--ink)}
+  .fx{position:absolute;z-index:8;pointer-events:none;border-radius:50%}
+  .fx.ring{width:46px;height:46px;margin:-23px 0 0 -23px;border:3px solid var(--energy);animation:ringo .55s var(--open) forwards}
+  .fx.dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--energy);animation:burst .6s var(--open) forwards}
+  .fx.dot:nth-child(odd){background:#fff;box-shadow:0 0 0 1.5px var(--energy)}
+  @keyframes ringo{from{transform:scale(.2);opacity:1}to{transform:scale(1.7);opacity:0}}
+  @keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+  .cbar{height:8px;margin:var(--sp-5) 0 var(--sp-2);border-radius:4px;background:var(--surface-2);overflow:hidden}
+  .cbar i{display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--ink);transition:width 60s linear}
+  .sheet .faces{margin-top:var(--sp-4)}
+  /* the Return Story: a short walk through the region, skippable at any moment, ends in the Find */
+  .story{position:absolute;inset:0;z-index:7;background:#dfe9dc;overflow:hidden;animation:fade .25s}
+  .story .world{position:absolute;inset:0}
+  .story .skip{position:absolute;right:var(--sp-3);top:calc(var(--sp-3) + env(safe-area-inset-top));z-index:3;min-height:var(--tap);padding:0 var(--sp-4);border-radius:var(--r-pill);background:rgba(255,255,255,.9);font-size:var(--t-sub);font-weight:700;color:var(--label)}
+  .story .cap{position:absolute;left:var(--sp-4);right:var(--sp-4);top:calc(72px + env(safe-area-inset-top));z-index:2;padding:12px 16px;border-radius:18px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.08);
+    font-weight:700;font-size:var(--t-sub);line-height:1.3;text-align:center;animation:say .35s var(--spring) both}
+  .story .cap:empty{display:none}
+  .story .nxt{position:absolute;left:var(--sp-4);right:var(--sp-4);bottom:calc(var(--sp-5) + env(safe-area-inset-bottom));z-index:4;width:auto;margin:0}
+  .fcard{position:absolute;left:var(--sp-4);right:var(--sp-4);bottom:calc(var(--sp-5) + env(safe-area-inset-bottom));z-index:4;padding:0 var(--sp-4) var(--sp-4);border-radius:28px;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.18);text-align:center;animation:rise .4s var(--ease)}
+  .fcard .fth{position:relative;width:128px;height:128px;margin:-64px auto var(--sp-2);border-radius:50%;background:var(--tint);box-shadow:0 0 0 6px #fff;overflow:hidden}
+  .fcard .fth .happi{position:absolute;inset:0}
+  .fcard h2{font-family:var(--display);font-size:var(--t-h);font-weight:600;line-height:1.15;text-wrap:balance}
+  .fcard p{margin-top:var(--sp-1);font-weight:600;color:var(--label-2)}
+  .fcard .later{display:block;width:100%;min-height:var(--tap);margin-top:var(--sp-1);font-size:var(--t-sub);font-weight:600;color:var(--label-2)}
   /* signed-in Account: Duolingo hero + BitePal grouped fill cards on a soft ground, Finch's delete card apart (Mobbin, Nov 2026) */
   .acctv{position:absolute;inset:0;z-index:4;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:var(--surface-2);padding:0 var(--gutter) calc(var(--sp-5) + env(safe-area-inset-bottom));animation:rise .3s var(--ease)}
   .acctv::-webkit-scrollbar{display:none}
@@ -205,9 +296,72 @@
   .acctv .card.apart{margin-top:var(--sp-4)}
   .acctv .del{color:var(--danger,#B3402E)}
   .btn.warn{background:var(--danger,#B3402E);color:#fff}
+  /* Today list editing (AD-C18) and Quests (AD-C19). Finch goal editor and Quests tab, Duolingo quest cards (Mobbin, Nov 2026) */
+  header .top>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} /* the Home tab names the screen; the Quests flag needs the room */
+  header .top{justify-content:flex-end}
+  .th{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+  .tedit{min-height:36px;padding:0 var(--sp-3);border:0;border-radius:var(--r-pill);background:var(--tint);color:var(--accent);font-size:var(--t-foot);font-weight:800}
+  .rows li{display:flex;align-items:center;gap:var(--sp-1)}
+  .rows .trow{flex:1;min-width:0}
+  .tmore{flex:none;width:36px;height:60px;display:grid;place-items:center;border:0;border-radius:14px;background:none;color:var(--label-3)}
+  .trow .tt small{display:block;font-size:var(--t-foot);font-weight:600;color:var(--label-3)}
+  .trow .ic .em{font-size:24px;line-height:1}
+  .trow.skip{opacity:.55}
+  .tadd{display:flex;align-items:center;justify-content:center;gap:var(--sp-2);width:100%;min-height:52px;margin-top:var(--sp-2);border:2px dashed var(--sep);border-radius:18px;background:none;font-size:var(--t-sub);font-weight:700;color:var(--accent)}
+  .elist,.tpl{list-style:none;padding:0;margin:var(--sp-3) 0 0;display:flex;flex-direction:column;gap:var(--sp-2)}
+  .elist li{display:flex;align-items:center;gap:var(--sp-1)}
+  .elist .en,.tpl button{flex:1;display:flex;align-items:center;gap:var(--sp-3);min-height:56px;padding:var(--sp-2) var(--sp-3);border:0;border-radius:16px;background:var(--surface-2);font-size:var(--t-sub);font-weight:700;text-align:left;color:var(--label)}
+  .tpl button{width:100%}
+  .elist .en small,.tpl small{display:block;font-size:var(--t-foot);font-weight:600;color:var(--label-3)}
+  .elist .mv{flex:none;width:var(--tap);height:var(--tap);border:0;border-radius:50%;background:none;color:var(--accent);font-size:20px;font-weight:800}
+  .elist .mv:disabled{opacity:.25}
+  .em{display:inline-grid;place-items:center;width:32px;font-size:22px;line-height:1;flex:none}
+  .tpl+h4,.sheet h4{margin:var(--sp-4) var(--sp-1) 0;font-size:var(--t-foot);font-weight:700;color:var(--label-2)}
+  .fl{display:block;margin-top:var(--sp-3);font-size:var(--t-foot);font-weight:700;color:var(--label-2)}
+  .fl input,.fl select{display:block;width:100%;min-height:52px;margin-top:6px;padding:0 var(--sp-3);border:var(--bw) solid var(--sep);border-radius:14px;background:var(--surface);font:inherit;font-size:var(--t-body);font-weight:600;color:var(--label)}
+  .chips{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:6px}
+  .chips button{min-height:40px;padding:0 var(--sp-3);border:var(--bw) solid var(--sep);border-radius:var(--r-pill);background:var(--surface);font-size:var(--t-sub);font-weight:700;color:var(--label-2)}
+  .chips button[aria-pressed=true],.chips button[aria-checked=true]{background:var(--tint);border-color:var(--accent);color:var(--accent)}
+  .chips.emo button{width:44px;padding:0;font-size:22px}
+  .step{display:flex;align-items:center;gap:var(--sp-3);margin-top:6px;font-size:var(--t-sub);font-weight:600;color:var(--label-2)}
+  .step button{width:var(--tap);height:var(--tap);border:var(--bw) solid var(--sep);border-radius:50%;background:var(--surface);font-size:22px;font-weight:800;color:var(--accent)}
+  .step b{min-width:20px;text-align:center;font-size:var(--t-lead);color:var(--label)}
+  .delt{display:block;width:100%;min-height:var(--tap);margin-top:var(--sp-2);border:0;background:none;font-size:var(--t-sub);font-weight:700;color:var(--danger,#B3402E)}
+  #qst{position:relative}
+  #qst .qdot{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:#e8553e;box-shadow:0 0 0 2px #fff}
+  .questv .bar b{font-size:var(--t-lead);font-weight:800}
+  .questv .qs{margin-top:var(--sp-4)}
+  .questv .qs>header{position:static;display:flex;align-items:baseline;justify-content:space-between;padding:0 var(--sp-1);margin-bottom:var(--sp-2)}
+  .questv .qs h3{margin:0;font-size:var(--t-lead);font-weight:800;color:var(--label)}
+  .questv .qs>header span{font-size:var(--t-foot);font-weight:600;color:var(--label-3)}
+  .ql{list-style:none;padding:var(--sp-1) var(--pad-card,16px);border-radius:24px;background:var(--bg)}
+  .q{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3) 0;border-bottom:var(--bw) solid var(--sep)}
+  .q:last-child{border-bottom:0}
+  .q .qi{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--tint);font-size:24px}
+  .q .qb{flex:1;min-width:0}
+  .q .qb b{display:block;font-size:var(--t-sub);font-weight:800;line-height:1.25}
+  .q .qb small{display:block;margin-top:4px;font-size:var(--t-foot);font-weight:600;color:var(--label-3)}
+  .qbar{height:10px;margin-top:6px;border-radius:var(--r-pill);background:var(--surface-2);overflow:hidden}
+  .qbar i{display:block;height:100%;width:calc(var(--v,0)*100%);border-radius:inherit;background:var(--energy,#f5b942);transition:width .5s var(--spring)}
+  .q.met .qbar i{background:#8fbf7a}
+  .qr,.qc,.qd{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:var(--t-foot);font-weight:800}
+  .qr{padding:6px 10px 6px 6px;border-radius:var(--r-pill);background:var(--surface-2);color:var(--label-2)}
+  .qc{min-height:40px;padding:0 var(--sp-3) 0 10px;border:0;border-bottom:3px solid var(--ink-rim);border-radius:var(--r-pill);background:var(--ink);color:#fff;animation:pop2 .45s var(--spring) both}
+  .qd{color:var(--accent)}
+  .questv .ql .qr{border:0;box-shadow:none} /* a reward amount, not a button */
+  .qr svg,.qc svg{width:16px;height:16px}
+  .stars{display:flex;gap:4px;margin-top:6px}
+  .stars svg{width:22px;height:22px}
+  .q details{margin-top:4px;font-size:var(--t-foot);color:var(--label-2)}
+  .q summary{cursor:pointer;font-weight:700;color:var(--accent);list-style:none;min-height:24px}
+  .q summary::-webkit-details-marker{display:none}
+  .q.gone{opacity:.6}
 </style>
 <link rel="stylesheet" href="happy-ui.css">
+<script src="happi-closet.js" defer></script>
 <script src="happi.js" defer></script>
+<script src="happi-den.js" defer></script>
+<script src="happi-worlds.js" defer></script>
 </head>
 <body>
 <div id="app">
@@ -218,6 +372,9 @@
       <h2>Home</h2>
       <div class="acts">
         <span class="count" id="count" hidden></span>
+        <button class="bal" id="bal" aria-haspopup="dialog"></button>
+        <button class="ib" id="qst" aria-haspopup="dialog" aria-label="Quests"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg><i class="qdot" hidden></i></button>
+        <a class="ib" id="hang" href="wardrobe.html" aria-label="Wardrobe"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.5" r="2"/><path d="M12 7.5V10"/><path d="M12 10 3.6 16.2a1.6 1.6 0 0 0 1 2.9h14.8a1.6 1.6 0 0 0 1-2.9L12 10"/></svg></a>
         <button class="ib" id="help" aria-label="Need to talk to someone?"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg></button>
         <button class="ib" id="acct" aria-label="Account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c.8-3.6 3.5-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></button>
       </div>
@@ -225,8 +382,8 @@
   </header>
   </section>
   <div class="deck">
-    <section class="mood" id="mood"></section>
-    <a class="btn go" id="go" href="thought-catcher.html">Catch a thought <small>· 2 min</small></a>
+    <div class="nrg" id="nrg"></div>
+    <section class="today" id="today" aria-labelledby="today-h"></section>
     <div id="day0"></div>
     <p class="help"><button data-sheet="help"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg>Need to talk to someone now?</button></p>
   </div>
@@ -234,11 +391,12 @@
   <nav class="tabs" aria-label="Tabs">
     <a href="home.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
     <a href="journal.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Journal</a>
-    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Timeline</a>
+    <a href="timeline.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Timeline</a>
     <a href="journeys.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2Z"/><path d="M9 4v14M15 6v14"/></svg>Journeys</a>
     <a href="exercises.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14Z"/><path d="M5 19c3-5 6-8 10-10" fill="none"/></svg>Exercises</a>
   </nav>
   <section class="acctv" id="acctv" role="dialog" aria-modal="true" aria-label="Account" hidden></section>
+  <section class="acctv questv" id="questv" role="dialog" aria-modal="true" aria-label="Quests" hidden></section>
   <div class="scrim" id="scrim" hidden></div>
   <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden></section>
 </div>
@@ -246,7 +404,7 @@
 // Home tab: what onboarding hands over. In production this is the Home screen (JournalCalendarScreen).
 // ?welcome = just finished onboarding. ?new = fresh install.
 const Q=new URLSearchParams(location.search);
-const KEYS=['happy.onboarding','happy.paywallSeen','happy.signupLater','happy.signedIn','happy.reminder','happy.reminderOffered'];
+const KEYS=['happy.onboarding','happy.paywallSeen','happy.signupLater','happy.signedIn','happy.reminder','happy.reminderOffered','happy.user','happy.mood'];
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 if(Q.has('new')){try{KEYS.forEach(k=>localStorage.removeItem(k))}catch{};location.replace('onboarding.html')}
@@ -272,91 +430,34 @@ const day0=()=>{
       <button class="later" data-later>Later</button><button class="btn" data-sheet="signin">Save</button></div>`:''}</section>`:'';
 };
 day0();
-// scene: day or night by the clock (?night to preview); Happi acts the state, never guilt
-const hr=new Date().getHours(),NIGHT=Q.has('night')||hr>=19||hr<6;
+// scene: the Den, lit for the time of day (?slot=morning|day|sunset|night to preview). Happi acts the state, never guilt.
+const hr=new Date().getHours(),NIGHT=Q.has('night')||hr>=21||hr<6; // same hour the Den turns to night
 const CALM=!!ONB?.crisis; // a crisis match in onboarding: no cheer and no paywall on arrival
-const pose=NIGHT?'evening':ONB?(Q.has('welcome')&&!CALM?'cheer':'content'):'wave';
-const say=NIGHT?'Long day? I kept the lamp on.':ONB?(Q.has('welcome')&&!CALM?(MINE?'You caught your first one!':'You finished your first one.'):'Good to see you.'):'Hi, I’m Happi.';
-// palette: atmospheric depth, far layers hazy and pale, near layers saturated
-const P=NIGHT?{sky:['#1b2445','#2d3866','#58588a'],sun:'#f3ecd0',cloud:'#7d85ad',cloudSh:'#646c96',far:'#3a4769',far2:'#31405e',
-    mid:'#2e4a4e',midSh:'#263f43',midHi:'#3e5d5c',tr:'#28433f',trSh:'#1e3532',trHi:'#37574f',trunk:'#3a3440',
-    front:'#33533f',frontSh:'#2a463a',frontHi:'#43664f',path:'#565b6c',pathSh:'#484d5e',bush:'#24403a',bushSh:'#1c332f',dim:.45}
-  :{sky:['#bfe1e8','#e4f2ec','#fdf1d6'],sun:'#ffd77a',cloud:'#fff',cloudSh:'#dfecef',far:'#c7ddcd',far2:'#afcdb4',
-    mid:'#a2c98d',midSh:'#8db97a',midHi:'#c4e2ac',tr:'#73a967',trSh:'#5c9257',trHi:'#93c67f',trunk:'#8b6a4e',
-    front:'#90c377',frontSh:'#7aad64',frontHi:'#b2d995',path:'#f0e3c2',pathSh:'#dfcda1',bush:'#64a05c',bushSh:'#4f874b',dim:1};
-const rnd=i=>{const x=Math.sin(i*127.1)*43758.5;return x-Math.floor(x)};
-const C=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${o}/>`;
-// dark base, lighter body up-right, highlight: reads as lit from the sun
-const blob=(pts,base,body,hi)=>pts.map(([x,y,r])=>C(x-r*.12,y+r*.12,r,base)).join('')+pts.map(([x,y,r])=>C(x+r*.04,y-r*.06,r*.9,body)).join('')
-  +(hi?C(pts[0][0]+pts[0][2]*.35,pts[0][1]-pts[0][2]*.45,pts[0][2]*.28,hi,' opacity=".8"'):'');
-const tree=(x,y,s,t=14,extra='')=>{const cy=y-t*s-10*s;
-  return `<rect x="${x-2.6*s}" y="${y-t*s-4*s}" width="${5.2*s}" height="${(t+4)*s}" rx="${2*s}" fill="${P.trunk}"/>
-  <g class="crown">${blob([[x+2*s,cy-8*s,14*s],[x-11*s,cy+2*s,11*s],[x+11*s,cy+2*s,11*s]],P.trSh,P.tr,P.trHi)}${extra}</g>`};
-const cloud=(x,y,s,o)=>{const d='M0 0q-14 0-13-11q1-10 13-10q4-15 20-12q12 2 13 15q14-1 15 9q0 9-12 9z';
-  return `<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><path d="${d}" fill="${P.cloudSh}" transform="translate(0 3)"/><path d="${d}" fill="${P.cloud}"/></g>`};
-const ridge=x=>234+8*Math.sin(x/46)+4*Math.sin(x/17+1);
-const ridgeD='M0 '+ridge(0)+Array.from({length:40},(_,i)=>` L${(i+1)*10} ${ridge((i+1)*10).toFixed(1)}`).join('')+' V400 H0Z';
-const farTrees=Array.from({length:26},(_,i)=>{const x=i*16+rnd(i)*8-4,r=8+rnd(i+9)*5;return C(x,ridge(x)-r*.55,r,P.far2)}).join('');
-const tuft=([x,y])=>`<path d="M${x} ${y}q-2-6-6-9M${x} ${y}q0-7 1-12M${x} ${y}q3-5 7-7" fill="none" stroke="${P.frontSh}" stroke-width="2" stroke-linecap="round"/>`;
-const flower=([x,y,c])=>`<g opacity="${P.dim}">${[0,72,144,216,288].map(a=>C(x+2.6*Math.cos(a*Math.PI/180),y+2.6*Math.sin(a*Math.PI/180),2.3,c)).join('')}${C(x,y,1.5,'#f2b33d')}</g>`;
-const stars=NIGHT?Array.from({length:16},(_,i)=>{const x=rnd(i)*390,y=14+rnd(i+30)*170,r=.7+rnd(i+60)*1.2;
-  return r>1.6?`<path class="tw" style="animation-delay:-${i*.7}s" d="M${x} ${y-4}L${x+1} ${y-1}L${x+4} ${y}L${x+1} ${y+1}L${x} ${y+4}L${x-1} ${y+1}L${x-4} ${y}L${x-1} ${y-1}Z" fill="#fff"/>`
-    :C(x,y,r,'#fff',` class="tw" style="animation-delay:-${i*.7}s"`)}).join(''):'';
-const flies=NIGHT?Array.from({length:8},(_,i)=>`<g class="fly" style="animation-delay:-${i*.8}s">${C(30+rnd(i+3)*330,250+rnd(i+7)*95,5,'#ffcf5a',' class="glow" opacity=".6"')}${C(30+rnd(i+3)*330,250+rnd(i+7)*95,1.6,'#fff3b8')}</g>`).join(''):'';
-$('#scene').dataset.time=NIGHT?'night':'day';
-$('#scene').insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 390 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.sky[0]}"/><stop offset=".55" stop-color="${P.sky[1]}"/><stop offset=".72" stop-color="${P.sky[2]}"/></linearGradient>
-    <radialGradient id="pool"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
-    <mask id="moon"><rect width="390" height="400" fill="#fff"/><circle cx="218" cy="56" r="18" fill="#000"/></mask>
-    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0"/></filter></defs>
-  <rect width="390" height="400" fill="url(#sky)"/>
-  ${NIGHT?C(206,64,40,P.sun,' class="glow" opacity=".22"')+C(206,64,22,P.sun,' mask="url(#moon)"')
-    :C(304,206,52,P.sun,' opacity=".18"')+C(304,206,36,P.sun,' opacity=".32"')+C(304,206,24,P.sun)+C(311,199,7,'#fff',' opacity=".35"')}
-  ${stars}
-  <g class="drift far">${cloud(40,70,.7,NIGHT?.14:.75)}</g>
-  <g class="drift">${cloud(40,150,1.25,NIGHT?.16:1)}</g>
-  <g class="drift near">${cloud(40,112,.9,NIGHT?.12:.9)}</g>
-  ${NIGHT?'':`<g class="birds"><g transform="translate(0 132)">${[[0,0,1],[16,7,.8]].map(([x,y,s])=>`<path class="flap" style="animation-delay:-${x/40}s" transform="translate(${x} ${y}) scale(${s})" d="M0 0q4-4 8 0q4-4 8 0" fill="none" stroke="#5f716d" stroke-width="1.6" stroke-linecap="round"/>`).join('')}</g></g>`}
-  <path d="M0 214Q60 196 120 210T250 200T390 206V400H0Z" fill="${P.far}"/>
-  <path d="${ridgeD}" fill="${P.far2}"/>${farTrees}
-  <path d="M0 288Q80 262 170 276T390 262V400H0Z" fill="${P.mid}"/>
-  <path d="M0 288Q80 262 170 276T390 262" fill="none" stroke="${P.midHi}" stroke-width="2.5"/>
-  <g transform="translate(316 270)"><rect x="-10" y="-13" width="20" height="14" rx="1.5" fill="${NIGHT?'#5a5f7c':'#f4ecd8'}"/>
-    <path d="M-13-12L0-23L13-12Z" fill="${NIGHT?'#3a3248':'#c97b5a'}" stroke-linejoin="round"/>
-    ${NIGHT?C(3,-6,10,'#ffb84a',' class="glow" opacity=".7"'):''}<rect x="-1" y="-10" width="8" height="6" rx="1" fill="${NIGHT?'#ffd772':'#9cc3cf'}"/></g>
-  ${tree(262,276,.9)}${tree(286,272,1.15,16)}${tree(352,268,1)}
-  ${tree(22,342,3.2,24,[[2,-26],[-8,-6],[24,-18],[40,2],[12,8]].map(([dx,dy])=>(NIGHT?'':C(22+dx*1.6,234+dy*1.6,3.2,'#f7cfc6'))).join(''))}
-  <path d="M0 330Q90 310 190 316T390 308V400H0Z" fill="${P.front}"/>
-  <path d="M0 330Q90 310 190 316T390 308" fill="none" stroke="${P.frontHi}" stroke-width="3"/>
-  <path d="M168 340Q181 334 194 340C214 362 244 380 268 400H96C120 380 150 362 168 340Z" fill="${P.path}"/>
-  <path d="M168 340C150 362 120 380 96 400M194 340C214 362 244 380 268 400" fill="none" stroke="${P.pathSh}" stroke-width="2"/>
-  ${[[150,368,4,2.4],[226,372,5,2.8],[134,388,3.5,2]].map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${P.pathSh}"/>`).join('')}
-  ${NIGHT?'<ellipse cx="160" cy="344" rx="86" ry="20" fill="url(#pool)" style="mix-blend-mode:screen"/>':''}
-  ${blob([[64,350,16],[46,356,12],[82,358,11]],P.bushSh,P.bush)}
-  ${blob([[360,326,30],[334,338,24],[392,338,26]],P.bushSh,P.bush,P.trHi)}
-  ${[[350,318],[372,330],[340,332],[382,316]].map(([x,y])=>(NIGHT?'':C(x,y,2.6,'#e2685a'))).join('')}
-  ${[[104,334],[130,352],[236,348],[292,330],[314,360],[40,372],[262,378],[208,386]].map(tuft).join('')}
-  ${[[110,346,'#fff'],[114,360,'#f6c453'],[272,342,'#f2a7a0'],[300,352,'#fff'],[218,364,'#f6c453'],[56,380,'#f2a7a0']].map(flower).join('')}
-  <g class="sway" style="--a:4deg"><path d="M88 344Q84 324 91 310" fill="none" stroke="${P.frontSh}" stroke-width="2.6" stroke-linecap="round"/><path d="M89 328Q74 326 75 314Q88 314 89 328M90 319Q104 313 103 302Q91 304 90 319" fill="${P.trHi}"/></g>
-  ${flies}
-  <rect width="390" height="400" filter="url(#grain)" opacity="${NIGHT?.35:.22}" style="mix-blend-mode:soft-light"/>
-</svg><div class="happi" data-pose="${pose}"></div><p class="say">${say}</p>`);
+const gap=Q.has('gap')?+Q.get('gap'):(()=>{const t=get('happy.lastOpen');return t?(Date.now()-t)/864e5:0})(); // days since the last open (?gap=9 to preview)
+put('happy.lastOpen',Date.now());
+const POSE={morning:'wave',day:'content',sunset:'content',night:'evening'}; // 'rest' is for absence and Rest Mode only
+const poseFor=slot=>gap>=3?'welcome':ONB?(Q.has('welcome')&&!CALM?'cheer':POSE[slot]):'wave';
+const say=gap>=3?'Good to see you.':NIGHT?'Long day? I kept the lamp on.':ONB?(Q.has('welcome')&&!CALM?(MINE?'You caught your first one!':'You finished your first one.'):'Good to see you.'):'Hi, I’m Happi.';
+$('#scene').insertAdjacentHTML('beforeend',`<button class="boop" id="boop" aria-label="Boop Happi’s nose"></button><p class="say">${say}</p>`);
 // check-in: the same five-step scale the app logs (home.moods); Happi answers each one, no score, no streak
 const MOODS=[['terrible','Terrible','M8 16.5q4-3.5 8 0','content','Thanks for telling me. I’m right here.'],
   ['bad','Bad','M8.5 16q3.5-2 7 0','content','Rough one. Want to catch what’s behind it?'],
   ['okay','Okay','M8.5 15h7','wave','Okay is a fine place to be.'],
   ['good','Good','M8.5 14q3.5 2.5 7 0','proud','Nice. Hold on to what helped.'],
   ['great','Great','M8 13.5q4 5 8 0Z','cheer','Love that. I’m doing a little dance.']];
-const today=new Date().toDateString(),saved=get('happy.mood');
-let mood=saved&&saved.day===today?saved.v:null;
-const drawMood=()=>{const m=$('#mood'),lbl=mood&&MOODS.find(x=>x[0]===mood)[1].toLowerCase();
-  m.innerHTML=`<h2 id="mood-h">${mood?`${NIGHT?'Today was':'Today is'} <b>${lbl}</b>`:NIGHT?'How was today?':'How’s today going?'}</h2><div class="faces" role="radiogroup" aria-labelledby="mood-h">${MOODS.map(([k,l,m])=>
-  `<button role="radio" aria-checked="${mood===k}" data-mood="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="8.8" cy="10" r=".6" fill="currentColor"/><circle cx="15.2" cy="10" r=".6" fill="currentColor"/><path d="${m}"${k==='great'?' fill="currentColor"':''}/></svg>${l}</button>`).join('')}</div>`};
-drawMood();
-const answer=k=>{const [, , , p,line]=MOODS.find(m=>m[0]===k),say=$('.say');
+const USER=Q.get('name')||get('happy.user')||'';if(Q.get('name'))put('happy.user',Q.get('name')); // ?name=Samuel titles the Today list; the hatch prototype stores the real one
+const todayStr=()=>new Date().toDateString();
+const curMood=()=>{const m=get('happy.mood');return m&&m.day===todayStr()?m.v:null}; // read live, not at load
+const facesHTML=()=>`<div class="faces" role="radiogroup" aria-label="How’s today going?">${MOODS.map(([k,l,m])=>
+  `<button role="radio" aria-checked="${curMood()===k}" data-mood="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="8.8" cy="10" r=".6" fill="currentColor"/><circle cx="15.2" cy="10" r=".6" fill="currentColor"/><path d="${m}"${k==='great'?' fill="currentColor"':''}/></svg>${l}</button>`).join('')}</div>`;
+const answer=k=>{const [, , , p,line]=MOODS.find(m=>m[0]===k),say=$('.say'),ph=window.Closet&&Closet.day().phase;
+  if(ph==='away'||ph==='back')return; // the trip's line stays
   window.Happi&&Happi.set($('#scene .happi'),p);
   say.textContent=line;say.style.animation='none';say.offsetWidth;say.style.animation='';say.style.animationDelay='0s'};
 const SHEETS={
+  checkin:()=>`<h3 id="sh-t">${NIGHT?(curMood()?'Today was…':'How was today?'):(curMood()?'Today is…':'How’s today going?')}</h3>${facesHTML()}`,
+  calm:()=>`<h3 id="sh-t">One calm minute</h3><p class="lede">Put the phone down if you like. Breathe in slowly, then let it out. There is nothing to get right.</p>
+    <div class="cbar" aria-hidden="true"><i id="calmbar"></i></div><button class="btn" data-calmdone>I’m done</button>`,
   help:()=>`<h3 id="sh-t">Need to talk to someone?</h3><p class="lede">You do not have to carry this alone. These are free, private and open day and night.</p>
     <ul class="res"><li><a href="tel:988"><b>Call or text 988</b><small>Suicide and Crisis Lifeline</small></a></li>
     <li><a href="sms:741741?&body=HOME"><b>Text HOME to 741741</b><small>Crisis Text Line</small></a></li>
@@ -384,12 +485,14 @@ const SHEETS={
     <div class="sso"><button class="dark" data-signin>Continue with Apple</button><button data-signin>Continue with Google</button><button data-signin>Continue with email</button></div>
     <button class="later center" data-close>Later</button><p class="fine" style="text-align:center">Sample sign-in. No account is created.</p>`,
 };
-let from=null;
+let from=null,fromRow=null;
 const setReminder=t=>{put('happy.reminder',t);buzz();$('#sheet').innerHTML=`<p class="lede" role="status" style="margin:24px 0 8px">Reminder set for ${t} ✓</p>`;setTimeout(()=>{closeSheet();if(!$('#acctv').hidden)acct('[data-rtoggle]')},900)};
-const openSheet=(kind,e)=>{from=document.activeElement;$('#sheet').className='sheet'+(kind==='paywall'?' tall':'');
+const lock=()=>{const off=!$('#sheet').hidden||!$('#acctv').hidden||!$('#questv').hidden||!!$('.story');$$('#main,nav.tabs').forEach(n=>n.inert=off)}; // the dialog is modal: nothing behind it takes focus
+const openSheet=(kind,e)=>{if(kind==='help'&&window.Closet)Closet.skip(); // help first: if Happi is away, Happi comes home
+  from=document.activeElement;fromRow=from&&from.dataset&&from.dataset.row;$('#sheet').className='sheet'+(kind==='paywall'||kind==='trail'?' tall':'');
   $('#sheet').innerHTML=`<button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`+SHEETS[kind](e);
-  $('#scrim').hidden=$('#sheet').hidden=false;$('#sheet .x').focus()};
-const closeSheet=()=>{$('#scrim').hidden=$('#sheet').hidden=true;from&&from.focus()};
+  $('#scrim').hidden=$('#sheet').hidden=false;lock();$('#sheet .x').focus();const cur=$('#sheet .tstop.c'),sh=$('#sheet');if(cur&&cur.offsetTop>sh.clientHeight*.55)sh.scrollTop=cur.offsetTop-sh.clientHeight*.35}; // only scroll when the current stop is below the fold, so the title and Close stay in view for early stops
+const closeSheet=()=>{$('#scrim').hidden=$('#sheet').hidden=true;lock();(fromRow&&$(`[data-row="${fromRow}"]`)||(from&&from!==document.body&&from.isConnected?from:!$('#acctv').hidden?$('#acctv [data-acctback]'):!$('#questv').hidden?$('#questv [data-qback]'):$('#bal')||$('#acct'))).focus()}; // the opener can be redrawn while the sheet is open
 $('#help').onclick=()=>openSheet('help');
 const acct=(focus='[data-acctback]')=>{ // signed-in Account: hero, progress, reminder, your data, then the exits; delete sits apart (Finch)
   const joined=new Date(ONB?.at||Date.now()).toLocaleDateString('en-US',{month:'long',year:'numeric'}),rem=get('happy.reminder');
@@ -406,15 +509,17 @@ const acct=(focus='[data-acctback]')=>{ // signed-in Account: hero, progress, re
     <h3>Account</h3>
     <div class="card"><button class="row" data-signout-ask>Sign out</button></div>
     <div class="card apart"><button class="row del" data-delete>Delete account</button></div>`;
-  const hp=$('#acctv .happi');window.Happi&&Happi.at(hp,'content',4000);hp.querySelector('svg')?.setAttribute('viewBox','40 10 180 166'); // head crop, same rig as Home
+  const hp=$('#acctv .happi');window.Closet&&Closet.applyTo(hp);window.Happi&&Happi.at(hp,'content',4000);hp.querySelector('svg')?.setAttribute('viewBox','40 -14 180 184'); // head crop, same rig as Home
   const v=$('#acctv'),first=v.hidden;v.hidden=false;if(first)v.scrollTop=0;$$('#main,nav.tabs').forEach(e=>e.inert=true);$(focus).focus()};
 const closeAcct=()=>{$('#acctv').hidden=true;$$('#main,nav.tabs').forEach(e=>e.inert=false);$('#acct').focus()};
 $('#acct').onclick=()=>get('happy.signedIn')?acct():openSheet('account');
 $('#scrim').onclick=closeSheet;
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(!$('#sheet').hidden)closeSheet();else if(!$('#acctv').hidden)closeAcct()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(!$('#sheet').hidden)closeSheet();else if(!$('#acctv').hidden)closeAcct();else if(!$('#questv').hidden)window.closeQuests&&closeQuests()}});
 document.addEventListener('click',ev=>{
   const s=ev.target.closest('[data-sheet]');if(s)return openSheet(s.dataset.sheet);
-  const md=ev.target.closest('[data-mood]');if(md){mood=md.dataset.mood;put('happy.mood',{day:today,v:mood});buzz();drawMood();$(`[data-mood=${mood}]`).focus();return answer(mood)}
+  const md=ev.target.closest('[data-mood]');if(md){const first=!curMood(),k=md.dataset.mood;put('happy.mood',{day:todayStr(),v:k});buzz();answer(k);closeSheet();
+    if(first&&window.Closet){if(CALM)Closet.earn('checkin');else{Closet.reward('checkin');window.homeBurst&&homeBurst('checkin')}} // after a crisis match: pay quietly, no chip or burst
+    return}
   if(ev.target.closest('[data-close]'))return closeSheet();
   if(ev.target.closest('[data-later]')){put('happy.signupLater',Date.now()+7*864e5);return day0()}
   if(ev.target.closest('[data-trial]'))return openSheet('signin','purchase'); // after purchase: protect it with an account
@@ -432,7 +537,7 @@ document.addEventListener('click',ev=>{
 });
 $('#sheet').addEventListener('keydown',ev=>{ // keep focus inside the dialog
   if(ev.key!=='Tab')return;
-  const f=$$('#sheet button,#sheet a'),i=f.indexOf(document.activeElement);
+  const f=$$('#sheet button,#sheet a[href]'),i=f.indexOf(document.activeElement);
   if(ev.shiftKey&&i<=0){ev.preventDefault();f.at(-1).focus()}
   else if(!ev.shiftKey&&i===f.length-1){ev.preventDefault();f[0].focus()}
 });
@@ -443,6 +548,328 @@ if(ONB&&!CALM&&Q.has('second')&&!Q.has('welcome')){const offer=ONB.reminder==='n
   const ask=offer?['remind']:!get('happy.signedIn')?['signin','second']:null;
   if(offer)put('happy.reminderOffered',true);
   ask&&setTimeout(()=>openSheet(...ask),600)}
+
+// ===== the Den, Bamboo, Energy and the Adventure: these need the deferred scripts (closet, runtime, den), so they start on DOMContentLoaded =====
+document.addEventListener('DOMContentLoaded',()=>{
+  const C=Closet,H=Happi,RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(ONB)C.hatchGift(); // arriving from the earlier onboarding counts as hatched
+  const BAMBOO='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="1.5" width="7" height="21" rx="3.5" fill="#8fbf7a"/><path d="M8.5 8h7M8.5 15h7" stroke="#44633f" stroke-width="1.7" stroke-linecap="round"/></svg>';
+  const GIFT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>';
+  const BOLT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.5h6L9.5 22l9-11.5h-6Z" fill="#f5b942" stroke="#e0951c" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  const CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const SV=p=>`<svg viewBox="0 0 32 32" aria-hidden="true">${p}</svg>`;
+  const ART={ // same small filled icons as the hatch prototype
+    sun:SV('<circle cx="16" cy="16" r="11" fill="#f5b942"/><circle cx="12" cy="14" r="1.7" fill="#8a5a00"/><circle cx="20" cy="14" r="1.7" fill="#8a5a00"/><path d="M11 19q5 4.5 10 0" stroke="#8a5a00" stroke-width="2" fill="none" stroke-linecap="round"/>'),
+    bubble:SV('<circle cx="17" cy="14" r="10" fill="#9cc8ec"/><circle cx="8" cy="25" r="3" fill="#9cc8ec"/><circle cx="4.5" cy="29" r="1.6" fill="#9cc8ec"/><ellipse cx="13.5" cy="10.5" rx="3" ry="2" fill="#fff" opacity=".6"/>'),
+    leaf:SV('<path d="M6 26C6 13 14 6 27 5c0 13-7 21-19 21Z" fill="#8fbf7a"/><path d="M8 24C13 18 17 14 22 10" stroke="#5f7f58" stroke-width="2" stroke-linecap="round"/>')};
+  const FACE=SV('<circle cx="16" cy="17" r="11" fill="#fff"/><circle cx="8" cy="8" r="4" fill="#2b2b2b"/><circle cx="24" cy="8" r="4" fill="#2b2b2b"/><ellipse cx="12" cy="17" rx="3" ry="3.6" fill="#2b2b2b"/><ellipse cx="20" cy="17" rx="3" ry="3.6" fill="#2b2b2b"/><circle cx="12.6" cy="16" r="1" fill="#fff"/><circle cx="20.6" cy="16" r="1" fill="#fff"/><ellipse cx="16" cy="22" rx="1.6" ry="1.1" fill="#2b2b2b"/>');
+  const ord=n=>['1st','2nd','3rd'][n-1]||`${n}th`;
+  const slotNow=()=>['morning','day','sunset','night'].includes(Q.get('slot'))?Q.get('slot'):Den.slotFor();
+  $('#nrg').tabIndex=-1;
+  const sc=$('#scene');sc.dataset.time=slotNow();
+  const dc=Den.mount(sc,{den:C.get().closet.den,slot:slotNow(),pose:poseFor(slotNow()),away:C.day().phase==='away'});
+  const hp=dc.happi;
+  setInterval(()=>{const s=slotNow();if(s!==dc.slot()){sc.dataset.time=s;dc.update({slot:s})}},60e3); // the light follows the clock while the app is open
+  const sayNow=t=>{const n=$('.say');n.textContent=t;n.style.animation='none';n.offsetWidth;n.style.animation='';n.style.animationDelay='0s'};
+
+  // ---- Bamboo chip and the hanger ----
+  const bal=()=>{const b=$('#bal');b.innerHTML=`${BAMBOO}${C.balance()}`;b.setAttribute('aria-label',`Bamboo ${C.balance()}. Open history`)};
+  const when=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  const NOTE={charging:'Next up',ready:'Ready to go',away:'Happi is out there now',back:'Back with a story',returned:'Next up'};
+  SHEETS.trail=()=>{const{ch,done,name}=scene(),adv=C.stage().adventures,phase=C.day().phase,nxt=C.CHAPTERS[C.CHAPTERS.indexOf(ch)+1];
+    const stops=Array.from({length:ch.to-ch.from+1},(_,i)=>{const n=ch.from+i,fid=ch.finds[n],find=fid&&C.item(fid),st=n<=adv?'d':n===adv+1?'c':'',
+      sub=st==='d'?(find?`Found: ${esc(find.name)}`:'Home safe'):st==='c'?NOTE[phase]:find?'A Find waits here':'';
+      return `<li class="tstop ${st}"${st==='c'?' aria-current="step"':''}><span class="tcol"><span class="tnode" aria-hidden="true">${st==='d'?CHECK:st==='c'?FACE:n}${find?GEM:''}</span></span><span class="tt2">Adventure ${n}${sub?`<small>${sub}</small>`:''}</span></li>`}).join('');
+    const foot=nxt?`<div class="next"><span class="nt">${World.thumb(nxt.region,slotNow())}</span><span>Next place: ${C.REGIONS[nxt.region].name}. Comes after ${ch.to} Adventures.</span></div>`
+      :`<div class="next"><span>More places soon. Until then Happi wanders somewhere new and brings back Bamboo.</span></div>`;
+    return `<h3 id="sh-t">Trail map</h3><p class="lede">${name}. ${done} of 10 done.</p><ol class="tstops">${stops}</ol>${foot}`};
+  SHEETS.ledger=()=>`<h3 id="sh-t">Your Bamboo</h3><p class="lede" style="display:flex;align-items:center;gap:8px;font-size:var(--t-title);font-weight:800;color:var(--accent)">${BAMBOO.replace('<svg','<svg width="26" height="26"')}${C.balance()}</p>
+    <ul class="res">${C.ledger().map(e=>`<li><a style="display:flex;justify-content:space-between;gap:12px;cursor:default"><span style="font-weight:600;font-size:var(--t-sub);color:var(--label)">${esc(e.ev)}<small>${when(e.t)}</small></span><b style="font-size:var(--t-sub);color:var(--label)">${e.amt>0?'+':'−'}${Math.abs(e.amt)}</b></a></li>`).join('')||'<li><a style="cursor:default"><b>Nothing yet</b></a></li>'}</ul>
+    <p class="fine">Practice fills Happi’s Energy. When Happi comes back from an Adventure, practice earns Bamboo. It never runs out or goes away.</p>`;
+  $('#bal').onclick=()=>openSheet('ledger');
+
+  // ---- Energy and the Adventure card: charging, ready, away, back, returned ----
+  const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1e3));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+  const where=r=>r==='wander'?'somewhere new':`the ${C.REGIONS[r].name}`;
+  const GEM='<svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 9-7.5 9-7.5-9z" fill="#f5b942" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';
+  const CHEV='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  // the scene Happi is in: its 10 stops and how many are done; past the last scene, the last scene shows complete
+  const scene=()=>{const up=C.upcoming(),ch=up.chapter||C.CHAPTERS[C.CHAPTERS.length-1],done=Math.max(0,Math.min(10,C.stage().adventures-(ch.from-1)));return{up,ch,done,name:C.REGIONS[ch.region].name,wander:!up.chapter}};
+  const tmap=()=>{const{done,name,wander}=scene(),pos=done+1;
+    return `<button class="tmap" data-sheet="trail" aria-label="Trail map. ${wander?'Wander, more places soon':`${name}, adventure ${pos} of 10`}"><span class="pips" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<done?'d':i===done&&!wander?'c':''}"></i>`).join('')}</span><span>${wander?'Wander · more soon':`${name} · ${pos} of 10`}</span>${CHEV}</button>`};
+  function advCard(){
+    const d=C.day(),st=C.stage(),c=$('#nrg'),up=C.upcoming().region;
+    if(d.phase==='charging'&&c.dataset.ph==='charging'){ // same card: fill the bar in place so it animates
+      const bar=$('.nbar',c);$('#ev').textContent=d.energy;bar.setAttribute('aria-label',`${d.energy} of ${d.goal} energy`);
+      if(+bar.firstElementChild.style.getPropertyValue('--v')!==d.energy/d.goal){bar.firstElementChild.style.setProperty('--v',d.energy/d.goal);bar.classList.remove('hit');void bar.offsetWidth;if(!RM())bar.classList.add('hit')}
+      return}
+    c.dataset.ph=d.phase;
+    c.innerHTML=({
+      charging:`<div class="energy"><div class="eh"><span class="bolt">${BOLT}</span><span class="el">${ord(st.adventures+1)} adventure · <b id="ev">${d.energy}</b> / ${d.goal}</span></div>
+        <div class="nbar" role="img" aria-label="${d.energy} of ${d.goal} energy"><i style="--v:${d.energy/d.goal}"></i></div></div>`,
+      ready:`<div class="energy ready"><div class="eh"><span class="bolt">${BOLT}</span><span class="el">Happi is ready to explore.</span></div>
+        <p class="tl">Today: ${up==='wander'?where(up):'somewhere on '+where(up)}.</p><button class="btn" data-go>Off you go</button></div>`,
+      away:`<div class="energy trip"><div class="eh"><span class="ph">${World.thumb(d.region,slotNow())}</span><span class="el">Exploring ${where(d.region)}<small>Back with something to share</small></span><span class="clock" id="clk">${mmss(d.left)}</span></div>
+        <div class="track" id="trk" role="img" aria-label="Happi is on the way" style="--p:${Math.max(0,Math.min(1,1-d.left/C.TRIP_MS)).toFixed(3)}"><span class="rail"><i></i></span><span class="me">${FACE}</span><span class="goal">${GIFT}</span></div>
+        <button class="later" data-skipahead>Skip ahead (prototype)</button></div>`,
+      back:`<div class="energy ready"><div class="eh"><span class="find">${FACE}</span><span class="el">Happi is back with a story.</span></div><button class="btn" data-story>Hear the story</button></div>`,
+      returned:`<div class="energy"><div class="eh"><span class="bolt">${BOLT}</span><span class="el">Back from ${where(d.region)}<small>${st.adventures} ${st.adventures===1?'Adventure':'Adventures'} · ${st.name}. Practice earns Bamboo now.</small></span></div></div>`
+    })[d.phase];
+    c.firstElementChild.insertAdjacentHTML('beforeend',tmap());
+  }
+  // ---- Today: a list the user edits (AD-C18). A row is done when its activity has been completed today; ticking, editing or deleting a row never pays. ----
+  const KIND={checkin:['Check in','sun','Feel'],journal:['Write in your journal','📓','Reflect',"journal.html"],catch:['Catch a thought','bubble','Think','thought-catcher.html'],
+    practice:['Try a CBT exercise','🧩','Think','exercises.html'],calm:['One calm minute','leaf','Calm'],habit:['A habit of your own','💧','Habits'],lesson:['Next lesson','🗺️','Grow','journeys.html']};
+  const REPEAT={daily:'Every day',weekdays:'Weekdays',weekends:'Weekends'};
+  const SEED=[['t1','checkin'],['t2','catch'],['t3','calm'],['t4','journal']].map(([id,kind])=>({id,kind,title:KIND[kind][0],times:1,repeat:'daily'})); // hatch seeds four; the user changes them
+  let tasks=get('happy.tasks')||SEED;
+  const saveTasks=()=>{put('happy.tasks',tasks);todayCard()};
+  const task=id=>tasks.find(t=>t.id===id);
+  const icon=t=>{const k=t.emoji||KIND[t.kind][1];return ART[k]||`<span class="em">${k}</span>`};
+  const due=(t,d=new Date())=>!t.paused&&(t.repeat==='daily'||(t.repeat==='weekdays')===(d.getDay()%6!==0));
+  const skipped=()=>{const s=get('happy.skips');return s&&s.day===C.isoDay()?s.ids:[]};
+  const countOn=(t,day)=>{const l=C.log()[day]||{};return t.kind==='habit'?l[`habit:${t.id}`]||0:(l[t.kind]||0)+(t.kind==='checkin'&&day===C.isoDay()&&curMood()&&!l.checkin?1:0)};
+  const isDone=(t,day=C.isoDay())=>countOn(t,day)>=t.times;
+  let questDot=()=>{}; // set once the Quests code below has loaded
+  function todayCard(){
+    const fr=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.row; // a redraw keeps keyboard focus on the same row
+    const d=C.day(),pay=d.phase==='charging'?'e':d.phase==='returned'?'b':'',sk=skipped(); // Energy before the trip, Bamboo after; nothing is paid in between, so no amount is shown
+    const list=tasks.filter(t=>due(t)).sort((a,b)=>sk.includes(a.id)-sk.includes(b.id));
+    $('#today').innerHTML=`<div class="th"><h2 id="today-h">${USER?`${esc(USER)}’s today`:'Today'}</h2><button class="tedit" data-sheet="tasks">Edit</button></div>
+      <ul class="rows">${list.map(t=>{
+      const done=isDone(t),n=countOn(t,C.isoDay()),skip=sk.includes(t.id),href=KIND[t.kind][3],tag=href&&!skip?'a':'button',amt=C.RUNG[t.kind][pay];
+      const pays=pay&&!skip&&!((t.kind==='checkin'||t.kind==='habit')&&done)&&!(pay==='b'&&(d.counts[t.kind]||0)>=C.CAP), // the first check-in of a day pays once; Bamboo stops at the daily cap
+        label=`${t.title}${done?', done':skip?', skipped today':''}${pays?`, ${amt} ${pay==='e'?'energy':'Bamboo'}`:''}`;
+      return `<li><${tag} class="trow${done?' done':''}${skip?' skip':''}" ${tag==='a'?`href="${href}"`:'type="button"'} data-row="${t.id}" data-kind="${t.kind}" aria-label="${esc(label)}">
+        <span class="ic">${done?CHECK:icon(t)}</span><span class="tt">${esc(t.title)}${skip?'<small>Skipped today</small>':t.times>1?`<small>${Math.min(n,t.times)} of ${t.times} today</small>`:''}</span>
+        ${pays?`<span class="te${pay==='b'?' b':''}">${pay==='e'?BOLT:BAMBOO}+${amt}</span>`:''}</${tag}>
+        <button class="tmore" data-more="${t.id}" aria-label="More for ${esc(t.title)}"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></li>`}).join('')}</ul>
+      ${list.length?'':'<p class="lede">Nothing planned for today. Add something small.</p>'}<button class="tadd" data-sheet="add">+ Add a task</button>`;
+    if(fr){const n=$(`[data-row="${fr}"]`);n&&n.focus({preventScroll:true})}
+    questDot();
+  }
+  window.homeBurst=k=>{if(RM())return;const r=$(`[data-row="${k}"] .te`)||$(`[data-kind="${k}"] .te`)||$(`[data-row="${k}"]`)||$(`[data-kind="${k}"]`);if(!r)return;
+    const b=r.getBoundingClientRect(),a=$('#app').getBoundingClientRect(),x=b.left+b.width/2-a.left,y=b.top+b.height/2-a.top;
+    const make=(cls,css)=>{const n=document.createElement('i');n.className='fx '+cls;n.style.cssText=`left:${x}px;top:${y}px;${css}`;$('#app').append(n);setTimeout(()=>n.remove(),700)};
+    make('ring','');[[-30,-26],[28,-30],[-40,6],[40,2],[-8,-42],[14,-40]].forEach(([dx,dy])=>make('dot',`--x:${dx}px;--y:${dy}px`))};
+  let clock=0;
+  function runClock(){
+    clearInterval(clock);
+    if(C.day().phase!=='away')return;
+    clock=setInterval(()=>{const d=C.day();
+      if(d.phase!=='away'){clearInterval(clock);refresh();if(!RM())H.nod(hp);return}
+      $('#clk').textContent=mmss(d.left);$('#trk').style.setProperty('--p',Math.max(0,Math.min(1,1-d.left/C.TRIP_MS)).toFixed(3))},1000);
+  }
+  // ---- the Bamboo Trail while Happi is away: Happi walks forward only, the scenery wraps past, and never stops being on the way ----
+  let tw=null,walkRaf=0;
+  function trailOn(){
+    if(tw)return;
+    const el=Object.assign(document.createElement('div'),{className:'trail',id:'trail'});el.setAttribute('aria-hidden','true');
+    sc.append(el);sc.classList.add('away');
+    tw=World.mount(el,{region:C.day().region,slot:slotNow(),pose:RM()?'content':'walk',yaw:RM()?24:90});
+    settle();
+    if(RM())return; // a still scene, no walking, under reduced motion
+    const LEG=24e3;let prog=0,last=performance.now(); // progress is never clamped or reversed: the planes tile, so the path has no end
+    (function step(now){prog+=(now-last)/LEG;last=now;tw.setProgress(prog);walkRaf=requestAnimationFrame(step)})(last);
+  }
+  function trailOff(){cancelAnimationFrame(walkRaf);if(tw){tw.destroy();$('#trail')&&$('#trail').remove();tw=null}sc.classList.remove('away');settle()}
+  // ---- the speech bubble hangs over Happi's head (the trail's Happi while away), its tail pointing down at it ----
+  const bub=$('.say');let sx=-99,sy=-99;
+  function placeSay(){
+    const h=tw?tw.happi:hp,hd=h._happi&&h._happi.parts.head||h,s=sc.getBoundingClientRect(),r=hd.getBoundingClientRect();
+    if(!r.width||!s.width)return;
+    const headFloor=sc.querySelector('header').offsetHeight+4,w=bub.offsetWidth,cx=r.left+r.width/2-s.left,x=Math.min(Math.max(cx-w/2,12),s.width-w-12),y=Math.max(headFloor,r.top-s.top-bub.offsetHeight-16);
+    if(Math.abs(x-sx)<6&&Math.abs(y-sy)<16)return; // ignore the head's bob (hop poses lift ~13px)
+    sx=x;sy=y;bub.style.left=x+'px';bub.style.top=y+'px';bub.style.setProperty('--tx',Math.min(Math.max(cx-x,22),w-22)+'px');
+  }
+  const settle=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{sx=-99;placeSay()})); // after the world has laid Happi out
+  new MutationObserver(()=>{sx=-99;placeSay()}).observe(bub,{childList:true,characterData:true,subtree:true});
+  new ResizeObserver(()=>{sx=-99;placeSay()}).observe(sc);
+  setInterval(placeSay,400); // poses move the head
+  settle();
+  let lastPhase=C.day().phase;
+  const lineFor=ph=>{if(ph==='away'){const r=C.day().region;return r==='wander'?'I’m out wandering somewhere new.':`I’m out on ${where(r)}.`}return ph==='back'?'I have a story for you.':say};
+  function refresh(){
+    const ph=C.day().phase;
+    bal();advCard();todayCard();runClock();$('#boop').style.display=ph==='away'?'none':''; // an empty room has nothing to boop
+    if(ph!==lastPhase){dc.update({away:ph==='away'});ph==='away'?trailOn():trailOff();sayNow(lineFor(ph));lastPhase=ph}
+  }
+  C.subscribe(refresh);
+  refresh();
+  if(lastPhase==='away')trailOn(); // opened the app mid-trip
+  if(lastPhase!=='charging'&&lastPhase!=='ready'&&lastPhase!=='returned')sayNow(lineFor(lastPhase));
+
+  // ---- touch: Boop, Pet, gaze. Nothing here earns Bamboo, counts, or has a limit. ----
+  const rect=()=>hp.getBoundingClientRect();
+  let calm=0;
+  const lookAt=(x,y)=>{const r=rect(),cx=r.left+r.width/2,cy=r.top+r.height*.3;
+    H.nudge(hp,'gx',Math.max(-4,Math.min(4,(x-cx)/r.width*7)),240);H.nudge(hp,'gy',Math.max(-3,Math.min(3,(y-cy)/r.height*5)),240);
+    clearTimeout(calm);calm=setTimeout(()=>{H.nudge(hp,'gx',0,600);H.nudge(hp,'gy',0,600)},2200)}; // look() is ignored mid-Pose; nudge works in every Pose. The room itself stays put: no parallax.
+  const inHappi=(x,y)=>{const r=rect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom};
+  let petX=null,lastPet=0;
+  const chrome=t=>t.closest('header,.say');
+  sc.addEventListener('pointermove',e=>{if(chrome(e.target))return;lookAt(e.clientX,e.clientY);
+    if(e.buttons&&inHappi(e.clientX,e.clientY)&&e.clientY<rect().top+rect().height*.45){ // rubbing across the head
+      petX??=e.clientX;if(Math.abs(e.clientX-petX)>28&&Date.now()-lastPet>1400&&!RM()){lastPet=Date.now();H.nudge(hp,'cheek',1,160);H.nod(hp);setTimeout(()=>H.nudge(hp,'cheek',0,500),900);petX=null}}else petX=null});
+  sc.addEventListener('pointerup',()=>{petX=null});
+  sc.addEventListener('pointerdown',e=>{if(chrome(e.target))return;lookAt(e.clientX,e.clientY);if(!e.target.closest('.boop')&&inHappi(e.clientX,e.clientY)&&!RM()&&C.day().phase!=='away')H.boop(hp)});
+  $('#boop').onclick=()=>{if(!RM())H.boop(hp)}; // the button covers Happi's face: it is the tap target for pointers, keyboards and switches alike
+
+  // ---- actions on the card ----
+  document.addEventListener('click',e=>{
+    if(e.target.closest('[data-go]')){buzz();const b=e.target.closest('[data-go]');b.disabled=true;if(!RM())H.set(hp,'wave');
+      return setTimeout(()=>{C.send();openSheet('gone')},RM()?0:700)}
+    const row=e.target.closest('button[data-row]'); // link rows (journal, a thought, exercises, lessons) just navigate
+    if(row){const t=task(row.dataset.row);if(!t)return;buzz();
+      if(skipped().includes(t.id))return openSheet('task',t.id);
+      if(t.kind==='habit'){if(isDone(t))return openSheet('task',t.id);C.reward('habit',t.id);return window.homeBurst(t.id)} // a ticked-off habit pays no more today
+      if(t.kind!=='checkin'&&t.kind!=='calm')return;
+      openSheet(t.kind);fromRow=t.id; // Safari does not focus a button on tap, so name the opener
+      if(t.kind==='calm')if(!RM())setTimeout(()=>$('#calmbar')&&$('#calmbar').style.setProperty('--p',1),60);return}
+    if(e.target.closest('[data-calmdone]')){buzz();closeSheet();if(CALM){C.earn('calm');return}C.reward('calm');return window.homeBurst('calm')}
+    if(e.target.closest('[data-skipahead]'))return C.skip();
+    if(e.target.closest('[data-story]')){buzz();return story()}
+  });
+  SHEETS.gone=()=>`<h3 id="sh-t">Happi is off exploring!</h3><p class="lede">Happi will be back in 30 minutes with something to share.</p><button class="btn" data-close>Got it</button>`;
+
+  // ---- editing the Today list: the edit sheet, the add sheet with templates, the task editor, the row's action sheet ----
+  const sub=t=>[REPEAT[t.repeat],t.times>1?`${t.times} times a day`:'',t.remind?`Reminder ${t.remind}`:'',t.paused?'Paused':''].filter(Boolean).join(' · ');
+  SHEETS.tasks=()=>`<h3 id="sh-t">Edit today</h3><p class="lede">Tap a task to change it. Move them into the order you like.</p>
+    <ul class="elist">${tasks.map((t,i)=>`<li><button class="en" data-edit="${t.id}">${icon(t).replace('<svg','<svg width="28" height="28"')}<span>${esc(t.title)}<small>${sub(t)}</small></span></button>
+      <button class="mv" data-move="${t.id}" data-by="-1" aria-label="Move ${esc(t.title)} up"${i?'':' disabled'}>↑</button><button class="mv" data-move="${t.id}" data-by="1" aria-label="Move ${esc(t.title)} down"${i<tasks.length-1?'':' disabled'}>↓</button></li>`).join('')}</ul>
+    <button class="btn" data-sheet="add">Add a task</button>`;
+  const HABITS=[['💧','Drink water',3],['🚶','Walk outside',1],['🧘','Stretch',1],['🛏️','Bed on time',1],['📵','Phone down at dinner',1]];
+  SHEETS.add=()=>`<h3 id="sh-t">Add to today</h3>
+    <h4>Your practice</h4><ul class="tpl">${Object.entries(KIND).filter(([k])=>k!=='habit').map(([k,[t,ic,area]])=>`<li><button data-tpl="${k}"><span class="em">${ART[ic]?ART[ic].replace('<svg','<svg width="26" height="26"'):ic}</span><span>${t}<small>${area}</small></span></button></li>`).join('')}</ul>
+    <h4>Habits</h4><ul class="tpl">${HABITS.map(([e,t,n],i)=>`<li><button data-tpl="habit" data-h="${i}"><span class="em">${e}</span><span>${t}<small>${n>1?`${n} times a day`:'Once a day'}</small></span></button></li>`).join('')}
+      <li><button data-edit="new"><span class="em">✏️</span><span>Make your own<small>Name it, pick how often</small></span></button></li></ul>`;
+  let draft=null,armed=false;
+  SHEETS.edit=id=>{const t=draft,isNew=!task(id);armed=false;
+    return `<h3 id="sh-t">${isNew?'New task':'Edit task'}</h3>
+    <label class="fl">Name<input id="ft" value="${esc(t.title)}" maxlength="40" autocomplete="off"></label>
+    <div class="fl">Icon<div class="chips emo" role="group" aria-label="Icon">${['💧','🚶','🧘','🛏️','📵','🍎','📚','☀️','🌙','🎵'].map(e=>`<button aria-pressed="${t.emoji===e}" data-emo="${e}">${e}</button>`).join('')}</div></div>
+    <label class="fl">Counts when you<select id="fk">${Object.entries(KIND).map(([k,[n]])=>`<option value="${k}"${k===t.kind?' selected':''}>${k==='habit'?'Tick it yourself (a habit)':n}</option>`).join('')}</select></label>
+    <div class="fl">How often<div class="chips" role="group" aria-label="How often">${Object.entries(REPEAT).map(([k,n])=>`<button aria-pressed="${t.repeat===k}" data-rep="${k}">${n}</button>`).join('')}</div></div>
+    <div class="fl">Times a day<div class="step"><button data-tm="-1" aria-label="Fewer">−</button><b id="ftm">${t.times}</b><button data-tm="1" aria-label="More">+</button></div></div>
+    <label class="fl">Reminder (optional)<input type="time" id="frm" value="${t.remind?esc(t.remind):''}"></label>
+    <button class="btn" data-savetask="${id}">${isNew?'Add to today':'Save'}</button>
+    ${isNew?'':`<div class="sso" style="margin-top:var(--sp-3)"><button data-pause="${id}">${t.paused?'Resume':'Pause for now'}</button></div><button class="delt" data-deltask="${id}">Delete task</button>`}
+    <p class="fine">Changing or deleting a task never takes back anything Happi earned.</p>`};
+  SHEETS.task=id=>{const t=task(id),sk=skipped().includes(id);
+    return `<h3 id="sh-t">${esc(t.title)}</h3><p class="lede">${sub(t)}</p>
+    <div class="sso"><button data-skiptask="${id}">${sk?'Undo skip':'Skip today'}</button><button data-edit="${id}">Edit</button><button data-pause="${id}">${t.paused?'Resume':'Pause for now'}</button></div>
+    <p class="fine">Skipping is fine. It pays nothing and takes nothing away.</p>`};
+  const editTask=id=>{const t=task(id);draft=t?{...t}:{id:'t'+Date.now(),kind:'habit',title:'',emoji:'💧',times:1,repeat:'daily'};openSheet('edit',draft.id)};
+  const openDraft=d=>{draft=d;openSheet('edit',d.id)};
+
+  // ---- Quests (AD-C19): definitions over the activity log; progress is computed on read, only a claim writes ----
+  const BAMBOO16=BAMBOO.replace('<svg','<svg width="16" height="16"');
+  const DQ=[['dq-checkin','Check in once','checkin',1,'🙂'],['dq-catch','Catch a thought','catch',1,'💭'],['dq-journal','Write in your journal','journal',1,'📓'],
+    ['dq-calm','Take a calm minute','calm',1,'🍃'],['dq-practice','Do a CBT exercise','practice',1,'🧩'],['dq-habit','Keep one of your habits','habit',1,'💧'],
+    ['dq-lesson','Finish a lesson','lesson',1,'🗺️'],['dq-tasks','Finish 3 Today tasks','tasks',3,'✅'],['dq-kinds','Try 2 different things','kinds',2,'✨']];
+  const AREAS=[['Feel','🙂',['checkin']],['Reflect','📓',['journal']],['Think','💭',['catch','practice']],['Calm','🍃',['calm']],['Habits','💧',['habit']],['Grow','🌱',['lesson']]];
+  const SQ=[['sq-adv','Send Happi on an Adventure','Fill the Energy bar, then tap Off you go.',100,()=>C.stage().adventures,1,'🎒'],
+    ['sq-little','Grow into a Little panda','Comes after 7 Adventures.',150,()=>C.stage().adventures,7,'🐼'],
+    ['sq-dress','Own three things in the Wardrobe','Buy them with Bamboo or find them on Adventures.',50,()=>C.get().closet.owned.length,3,'🎀'],
+    ['sq-days','Show up on 7 different days','Any activity counts. The days don’t need to be in a row.',100,()=>C.daysLogged(),7,'📅'],
+    ['sq-kinds','Try 5 kinds of practice','Check in, journal, catch a thought, an exercise, calm, a habit or a lesson.',80,()=>kindsIn(Object.values(C.log())),5,'🌈']];
+  const KINDS=Object.keys(KIND);
+  const kindsIn=days=>KINDS.filter(k=>days.some(l=>l[k])).length;
+  const hash=x=>[...x].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261);
+  const dayKey=off=>{const d=new Date();d.setDate(d.getDate()+off);return C.isoDay(d)};
+  const weekOf=day=>{const d=new Date(day+'T12:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return [...Array(7)].map((_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return C.isoDay(x)})};
+  // the day's three are fixed the first time they are seen, so adding a task mid-day never reshuffles them; a day never seen has none to pay
+  const picks=day=>{const saved=get('happy.picks')||{};
+    if(!saved[day]&&day===C.isoDay()){const tried=new Set([...KINDS.filter(k=>Object.values(C.log()).some(l=>l[k])),...tasks.map(t=>t.kind),'kinds',...(tasks.filter(t=>due(t)).length>=3?['tasks']:[])]); // only kinds the user has met before
+      saved[day]=DQ.filter(q=>tried.has(q[2])).sort((a,b)=>hash(day+a[0])-hash(day+b[0])).slice(0,3).map(q=>q[0]);put('happy.picks',{[day]:saved[day],[dayKey(-1)]:saved[dayKey(-1)]})}
+    return (saved[day]||[]).map(id=>DQ.find(q=>q[0]===id)).filter(Boolean)};
+  const qProg=(q,day)=>{const l=C.log()[day]||{};return q[2]==='tasks'?tasks.filter(t=>isDone(t,day)).length:q[2]==='kinds'?kindsIn([l]):l[q[2]]||0};
+  const areaDays=(kinds,wk)=>wk.filter(d=>kinds.some(k=>(C.log()[d]||{})[k])).length;
+  const STAR=(on,ready)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9Z" fill="${on?'#f5b942':ready?'#fff4d8':'#ececec'}" stroke="${on?'#e0951c':ready?'#f5b942':'#d6d6d6'}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  // every claimable reward as [key, amount, ledger line]; the same list drives the dot, the buttons and the nightly credit
+  const claimables=(day,wk)=>[...picks(day).filter(q=>qProg(q,day)>=q[3]).map(q=>[`quest:${q[0]}:${day}`,10,`Quest: ${q[1]}`]),
+    ...AREAS.flatMap(([a,,k])=>[2,4,6].filter(n=>areaDays(k,wk)>=n).map(n=>[`quest:wk-${a}-${n}:${wk[0]}`,15,`${a} milestone`])),
+    ...SQ.filter(q=>q[4]()>=q[5]).map(q=>[`quest:${q[0]}:all`,q[3],`Quest: ${q[1]}`])].filter(([k])=>!C.claimed(k));
+  questDot=()=>{const n=claimables(C.isoDay(),weekOf(C.isoDay())).length;$('#qst .qdot').hidden=!n;$('#qst').setAttribute('aria-label',n?`Quests, ${n} to claim`:'Quests')};questDot();
+  const row=(key,emoji,title,n,target,amt,extra='')=>{const met=n>=target,got=C.claimed(key);
+    return `<li class="q${met?' met':''}${got?' gone':''}"><span class="qi">${emoji}</span><div class="qb"><b>${esc(title)}</b>${extra||`<div class="qbar" role="img" aria-label="${Math.min(n,target)} of ${target}"><i style="--v:${Math.min(1,n/target)}"></i></div><small>${Math.min(n,target)} / ${target}</small>`}</div>
+      ${got?'<span class="qd">✓ Claimed</span>':met?`<button class="qc" data-claim="${key}" data-amt="${amt}" data-ev="${esc(title)}" aria-label="Claim ${amt} Bamboo for ${esc(title)}">${BAMBOO16}Claim ${amt}</button>`:`<span class="qr" aria-label="${amt} Bamboo">${BAMBOO16}${amt}</span>`}</li>`};
+  function quests(focus='[data-qback]'){
+    const day=C.isoDay(),wk=weekOf(day),v=$('#questv');
+    v.innerHTML=`<div class="bar"><button class="ib" data-qback aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b>Quests</b></div>
+      <section class="qs"><header><h3>Daily Quests</h3><span>New ones at midnight</span></header><ul class="ql">${picks(day).map(q=>row(`quest:${q[0]}:${day}`,q[4],q[1],qProg(q,day),q[3],10)).join('')}</ul></section>
+      <section class="qs"><header><h3>Weekly Milestones</h3><span>Resets Monday</span></header><ul class="ql">${AREAS.map(([a,e,k])=>{const n=areaDays(k,wk),next=[2,4,6].find(s=>n>=s&&!C.claimed(`quest:wk-${a}-${s}:${wk[0]}`)),top=[2,4,6].find(s=>n<s)||6;
+        return row(`quest:wk-${a}-${next||top}:${wk[0]}`,e,a,n,next||top,15,`<div class="stars">${[2,4,6].map(s=>STAR(C.claimed(`quest:wk-${a}-${s}:${wk[0]}`),n>=s)).join('')}</div><small>${n} of 6 days this week</small>`)}).join('')}</ul></section>
+      <section class="qs"><header><h3>Special Quests</h3><span>Once each</span></header><ul class="ql">${SQ.map(([id,t,hint,amt,f,target,e])=>row(`quest:${id}:all`,e,t,f(),target,amt,
+        `<div class="qbar" role="img" aria-label="${Math.min(f(),target)} of ${target}"><i style="--v:${Math.min(1,f()/target)}"></i></div><details><summary>Hint</summary>${hint}</details>`)).join('')}</ul></section>
+      <p class="fine">Finished a quest but forgot to claim it? Happi adds it for you when the day or week ends. Quests never count days in a row.</p>`;
+    const first=v.hidden;v.hidden=false;if(first)v.scrollTop=0;lock();($(focus)||$('#questv [data-qback]')).focus()}
+  window.closeQuests=()=>{$('#questv').hidden=true;lock();$('#qst').focus()};
+  $('#qst').onclick=()=>quests();
+  // the nightly job, run on open: yesterday's daily quests and last week's milestones that were met but never claimed are paid, same keys (AD-C19)
+  (()=>{const y=dayKey(-1),owed=claimables(y,weekOf(dayKey(-7))).filter(([k])=>k.endsWith(':'+y)||k.startsWith('quest:wk-')); // specials never close, so never auto-paid
+    let sum=0;owed.forEach(([k,a,ev])=>{const r=C.claim(k,a,`${ev} (kept for you)`);if(r.ok)sum+=a});
+    if(sum)setTimeout(()=>C.chip({bamboo:sum}),900)})();
+  C.subscribe(()=>{if(!$('#questv').hidden){const f=document.activeElement&&document.activeElement.dataset.claim;quests(f?`[data-claim="${f}"]`:'[data-qback]')}});
+
+  document.addEventListener('click',e=>{
+    const g=(sel)=>e.target.closest(sel);
+    if(g('[data-qback]'))return closeQuests();
+    const cl=g('[data-claim]');if(cl){buzz();const r=C.claim(cl.dataset.claim,+cl.dataset.amt,`Quest: ${cl.dataset.ev}`);if(r.ok)C.chip(r);return}
+    const more=g('[data-more]');if(more){buzz();openSheet('task',more.dataset.more);fromRow=more.dataset.more;return} // the row survives redraws; its ⋯ button may not
+    const ed=g('[data-edit]');if(ed)return editTask(ed.dataset.edit);
+    const tp=g('[data-tpl]');if(tp){const k=tp.dataset.tpl,h=HABITS[tp.dataset.h];
+      return openDraft({id:'t'+Date.now(),kind:k,title:h?h[1]:KIND[k][0],emoji:h?h[0]:undefined,times:h?h[2]:1,repeat:'daily'})}
+    const mv=g('[data-move]');if(mv){const i=tasks.findIndex(t=>t.id===mv.dataset.move),j=i+ +mv.dataset.by;[tasks[i],tasks[j]]=[tasks[j],tasks[i]];saveTasks();
+      openSheet('tasks');return ($(`[data-move="${mv.dataset.move}"][data-by="${mv.dataset.by}"]:not(:disabled)`)||$(`[data-edit="${mv.dataset.move}"]`)).focus()}
+    const em=g('[data-emo]');if(em){draft.emoji=em.dataset.emo;$$('[data-emo]').forEach(b=>b.setAttribute('aria-pressed',b===em));return}
+    const rp=g('[data-rep]');if(rp){draft.repeat=rp.dataset.rep;$$('[data-rep]').forEach(b=>b.setAttribute('aria-pressed',b===rp));return}
+    const tm=g('[data-tm]');if(tm){draft.times=Math.max(1,Math.min(5,draft.times+ +tm.dataset.tm));$('#ftm').textContent=draft.times;return}
+    const sv=g('[data-savetask]');if(sv){const title=$('#ft').value.trim();if(!title){$('#ft').focus();return}
+      Object.assign(draft,{title,kind:$('#fk').value,remind:$('#frm').value||undefined});
+      const i=tasks.findIndex(t=>t.id===draft.id);i<0?tasks.push(draft):tasks[i]=draft;buzz();saveTasks();closeSheet();return}
+    const pa=g('[data-pause]');if(pa){const t=task(pa.dataset.pause);t.paused=!t.paused;saveTasks();closeSheet();return}
+    const dl=g('[data-deltask]');if(dl){if(!armed){armed=true;dl.textContent='Tap again to delete';return}tasks=tasks.filter(t=>t.id!==dl.dataset.deltask);saveTasks();closeSheet();return}
+    const sk=g('[data-skiptask]');if(sk){const id=sk.dataset.skiptask,ids=skipped();put('happy.skips',{day:C.isoDay(),ids:ids.includes(id)?ids.filter(x=>x!==id):[...ids,id]});todayCard();closeSheet();return}
+  });
+
+  // ---- the Return Story: a short scripted walk, skippable from frame 0, ending in the Find ----
+  const WALK_MS=12e3;
+  function story(){
+    const up=C.upcoming(),rv=C.day().region==='wander'&&up.revisit,reg=rv?rv.region:C.day().region,r=C.REGIONS[reg],o=document.createElement('div'); // a Wander walk shows the revisited world
+    o.className='story';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Happi’s story');
+    o.innerHTML=`<div class="world" id="world"></div><button class="skip" data-skipstory>Skip</button><p class="cap" id="cap" role="status"></p>`;
+    $('#app').append(o);lock();$('.skip',o).focus();
+    const w=World.mount($('#world',o),{region:reg,slot:slotNow()}),cap=$('#cap',o);
+    let raf=0,done=false;
+    const finish=()=>{ // pays the return and grants the Find exactly once; leaving mid-story pays nothing
+      if(done)return;done=true;cancelAnimationFrame(raf);const res=C.arrive();cap.textContent='';
+      if(!res.ok){w.destroy();o.remove();lock();refresh();$('#nrg').focus();return} // the trip was already settled elsewhere: nothing to pay or show
+      const it=res.find&&C.item(res.find),line=it?r.foundLine[it.id]:'Back home, safe and sound.';
+      const card=document.createElement('div');card.className='fcard';card.setAttribute('role','group');card.setAttribute('aria-labelledby','fc-t');
+      card.innerHTML=`${it?`<div class="fth">${C.thumbHost(it,'cheer')}</div>`:'<div style="height:var(--sp-5)"></div>'}<h2 id="fc-t" tabindex="-1">${line}</h2>
+        <p>+${res.bamboo} Bamboo for the trip</p>${it?`<button class="btn" data-wear>Wear it</button><button class="later" data-keep>Keep</button>`:`<button class="btn" data-keep>Lovely</button>`}`;
+      o.append(card);$$('.fth .happi',card).forEach(C.paintThumb);$('.skip',o).hidden=true;card.querySelector('h2').focus();
+      C.announce(`${line} Plus ${res.bamboo} Bamboo.`);
+      card.onclick=ev=>{const wear=ev.target.closest('[data-wear]');if(!wear&&!ev.target.closest('[data-keep]'))return;
+        if(wear)C.equip(it.slot,it.id);w.destroy();o.remove();lock();$('#nrg').focus();
+        if(!RM())H.set(hp,'proud');setTimeout(()=>{if(hp.dataset.pose==='proud')H.set(hp,ONB?POSE[slotNow()]:'wave')},1800);sayNow(say)}
+    };
+    $('.skip',o).onclick=finish;
+    const lines=(rv?rv.lines:up.region===reg&&up.chapter?.stories?.[up.step])||r.quotes; // per-step story or Wander revisit, else the scene's two quotes
+    if(RM()){ // no walk under reduced motion: tap through the two captions, then the Find
+      let i=0;const nx=document.createElement('button');nx.className='btn nxt';o.append(nx);
+      const show=()=>{cap.textContent=lines[i];nx.textContent=i?'Continue':'Next'};
+      nx.onclick=()=>{if(++i<lines.length)return show();nx.remove();finish()};
+      $('.skip',o).onclick=()=>{nx.remove();finish()};
+      show();nx.focus();return}
+    const beats=[[.3,lines[0]],[.66,lines[1]]],t0=performance.now();let shown=-1;
+    (function step(now){const p=Math.min(1,(now-t0)/WALK_MS);w.setProgress(p);
+      const b=beats.findIndex(([at])=>p>=at&&p<at+.3); // 3.6 s each: the 12-word lines need it
+      if(b!==shown){shown=b;cap.textContent=b>=0?beats[b][1]:'';cap.style.animation='none';cap.offsetWidth;cap.style.animation=''}
+      if(p>=1)return finish();raf=requestAnimationFrame(step)})(t0);
+  }
+});
 </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { Presets, Settings } from "react-native-pulsar";
+import { Presets, Settings } from "./pulsar";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { HapticPreset, HapticConfig, HapticSettings } from "./types";
 import { HAPTIC_PRESETS } from "./presets";

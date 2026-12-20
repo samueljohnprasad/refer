@@ -3,13 +3,11 @@
 import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Feather } from "@expo/vector-icons";
+import { TRStone } from "./TRFactList";
 
 function Stack({ kind, items }: { kind: "for" | "against"; items: readonly string[] }) {
   const [open, setOpen] = useState(false);
   const count = items.length;
-  const marker = kind === "for"
-    ? { width: 14, height: 12, borderRadius: 3, backgroundColor: "#5f7f58", borderBottomWidth: 3, borderBottomColor: "#44633f" }
-    : { width: 14, height: 13, borderRadius: 7, backgroundColor: "#f5b942", borderBottomWidth: 3, borderBottomColor: "#e09a24" };
   const heading = count === 0
     ? kind === "for" ? "No facts backing it up" : "No facts against it"
     : kind === "for"
@@ -24,7 +22,7 @@ function Stack({ kind, items }: { kind: "for" | "against"; items: readonly strin
         accessibilityState={{ expanded: open, disabled: count === 0 }}
         className="min-h-12 flex-row items-center gap-2 px-1"
       >
-        <View style={marker} />
+        <TRStone kind={kind} />
         <Text className="flex-1 text-t-sub font-bold text-happy-label">{heading}</Text>
         {count > 0 && <Feather name={open ? "chevron-up" : "chevron-down"} size={18} color="#4b4b4b" />}
       </Pressable>

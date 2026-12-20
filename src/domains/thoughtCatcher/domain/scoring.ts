@@ -1,3 +1,5 @@
+import type { IsTrueAnswer } from './types';
+
 // ponytail: direct port of thought-catcher.html's WORD(v) label scale (0-10 believability).
 export function WORD(v: number): string {
   if (v === 0) return 'Not at all';
@@ -7,13 +9,24 @@ export function WORD(v: number): string {
   return 'Completely';
 }
 
-export const REALITY_SAID: Record<'YES' | 'NOT SURE' | 'NO', string> = {
+export const REALITY: ReadonlyArray<readonly [IsTrueAnswer, string]> = [['YES', 'Yes'], ['NOT SURE', 'Not sure'], ['NO', 'No']];
+
+export const REALITY_SAID: Record<IsTrueAnswer, string> = {
   YES: 'It still feels true.',
   'NOT SURE': 'You weren’t sure yet.',
   NO: 'It doesn’t fully hold up.',
 };
 
 export const STARTERS = ['It’s possible that ', 'Even though ', 'I don’t know yet if ', 'A kinder way to see it: '];
+
+// the prototype's fixed sample chips (`SITUATIONS`, `THOUGHTS`, `BALANCED`)
+export const SITUATIONS = ['My manager asked for a “quick chat” tomorrow without saying why', 'I texted a friend this morning and she still hasn’t replied'] as const;
+export const THOUGHTS = ['I’m about to be let go.', 'She’s annoyed with me.', 'I always say the wrong thing.'] as const;
+export const BALANCED = [
+  'A quick chat could be about anything. I’ll know more tomorrow.',
+  'People get busy. A slow reply isn’t a verdict on me.',
+  'I’ve had plenty of good conversations. One awkward moment doesn’t define me.',
+] as const;
 
 /** Maps the wizard's continuous 0-10 believability to onboarding's 0-4 BELIEF_OPTIONS bucket. */
 export function toBeliefBucket(intensity: number): number {

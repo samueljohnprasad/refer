@@ -8,7 +8,7 @@ import {
   ThemeProvider,
 } from "expo-router/react-navigation";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { Presets } from "react-native-pulsar";
+import { Presets } from "@/lib/haptics/pulsar";
 import { PressablesConfig } from "pressto";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
@@ -28,6 +28,8 @@ import { ChallengesProvider } from "@/src/context/ChallengesContext";
 import { StreakModalProvider } from "@/src/context/StreakModalContext";
 
 import AnonymousPurchaseClaimPrompt from "@/src/components/premium/AnonymousPurchaseClaimPrompt";
+import { RewardChipHost } from "@/src/domains/companion";
+import { MomentHost } from "@/src/domains/home/ui/moments/MomentHost";
 import { FloatingHappyAssistant } from "@/src/components/happy-assistant/FloatingHappyAssistant";
 import { TransitionOverlay } from "@/src/components/TransitionOverlay";
 import UpdateAvailableBanner from "@/src/components/UpdateAvailableBanner";
@@ -155,6 +157,8 @@ export function RootLayoutNav() {
                                       <AnonymousPurchaseClaimPrompt />
                                       <FloatingHappyAssistant />
                                       <TransitionOverlay />
+                                      <RewardChipHost />
+                                      <MomentHost />
                                     </StreakModalProvider>
                                   </BottomSheetModalProvider>
                                 </KeyboardProvider>

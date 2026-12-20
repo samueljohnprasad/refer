@@ -52,6 +52,16 @@ export async function getWeeklyCount(): Promise<number> {
   return Math.min(count, WEEKLY_GOAL);
 }
 
+/** Id of the newest cached reflection saved on the local day of `now`; a record without an id counts as `String(at)`. */
+export async function getNewestSavedToday(now: Date): Promise<string | null> {
+  const from = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const to = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
+  const newest = (await readAll())
+    .filter((r) => r.at !== undefined && r.at >= from && r.at < to)
+    .reduce<ReflectionData | null>((best, r) => (best && best.at! >= r.at! ? best : r), null);
+  return newest ? newest.id ?? String(newest.at) : null;
+}
+
 export async function getMostRecent(): Promise<ReflectionData | null> {
   const all = await readAll();
   return all.length ? all[all.length - 1] : null;

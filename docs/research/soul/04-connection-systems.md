@@ -158,6 +158,18 @@ Banned words (all locales, outside quotes of the user): "amazing", "superstar", 
 | 7 | Monthly recap card (words written, feeling words used, no scores) | 1st of month, opt-in | 1 per month | off after 2 unopened |
 | 8 | Happi holds a leaf on home (if Happi present) | random day after day 6 | ≤1 per 14 days | 3 variants then stop |
 
+### Deviation (2026-12-15): Reward moments for earned milestones
+
+Product decision ("a": earned milestones only), modelled on Finch's pre-adventure flow, with the layout only
+(https://mobbin.com/flows/0ca9e935-350c-418e-87ed-a2f4a4ec65c6). It departs from three rules above, on purpose and narrowly:
+
+- F5 (no confetti on routine closes): confetti plays only on Energy full (about once a day at most) and on a growth stage-up (3 in a lifetime). Routine saves keep their closing line and chip.
+- F9 (Success only at Day 7/15): Success also fires on those two moments. Every other haptic is unchanged. iOS System Haptics turns it off; there is no in-app toggle yet.
+- F12 (≤1 surprise per 7 days, none in days 1–5): these are earned, announced milestones, not surprises, so the cap does not count them. They still never play after a crisis-match earn (a quiet fill is stored as seen) and never over a Practice summary (Home-focus gate).
+
+Kept: no streaks, chains or loss framing; no paid repair; sound off; Reduce Motion shows final frames with no confetti.
+Plan: `docs/superpowers/plans/2026-12-15-reward-moments.md`.
+
 ## System: Empty, error, absence/return states
 
 ### F13. Calm empty states give one sentence and one action; busy ones add an illustration task

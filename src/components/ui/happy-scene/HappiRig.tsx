@@ -1,149 +1,176 @@
-import React from "react";
-import Animated from "react-native-reanimated";
+import React, { useContext, useState } from "react";
+import { runOnJS, useAnimatedReaction, type DerivedValue } from "react-native-reanimated";
 import { Circle, ClipPath, Defs, Ellipse, G, Path } from "react-native-svg";
-import {
-  eyes, happyEyes, HEART, INK, LINE, mouthInner, nose, paths, pawPad, SHADOW, shadow, STROKE, TONGUE, WHITE,
-} from "./art";
-import { HappiGround, HeldProp, type GroundKind, type HappiPropsKit, type PropKind } from "./HappiProps";
+import { eyes, HEART, LINE, nose, paths, SHADOW, shadow } from "./art";
+import { furOf, patchInkOf, patchLineOf, patchOf, type HappiColour } from "./happiColour";
+import { GEAR_ART, type GearSlot } from "./gearArt";
+import { CURL_FRONT } from "./depth/trunk";
+import { FxOverlay, WrapLayer } from "./HappiFx";
+import { HappiPet, usePetFollow } from "./HappiPet";
+import { HappiGround } from "./HappiProps";
+import { ArmsBehind, ArmsFar, ArmsFront, ArmsLow } from "./rig/ArmsRig";
+import { BackLayer } from "./rig/BackLayer";
+import { BodyRig } from "./rig/BodyRig";
+import { DepthDefs } from "./rig/DepthDefs";
+import { GearLayer } from "./rig/GearLayer";
+import { HeadRig } from "./rig/HeadRig";
+import { LegsRig } from "./rig/LegsRig";
+import { NeckRig } from "./rig/NeckRig";
+import { AnimatedGroup, EYE_CLIP, IDENTITY, ShadowTint } from "./rig/shared";
+import { TailRig } from "./rig/TailRig";
+import type { HappiRigProps, RigPartProps } from "./rig/types";
+import { useDepthProps, type DepthProps } from "./useDepthProps";
+import type { HappiMatrices } from "./useHappiGuideMotion";
 
-const AnimatedGroup = Animated.createAnimatedComponent(G);
-const EYE_CLIP = "happi-eye-clip";
-const ink = { fill: INK, stroke: INK, strokeWidth: STROKE, strokeLinejoin: "round" } as const;
-const line = { fill: "none", stroke: INK, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+export type { GearSlot, HappiRigProps };
 
-type AnimatedProps = Record<string, unknown>;
-const IDENTITY: AnimatedProps = {};
+// the body's horizontal centre (art.ts PIVOT.body); HappiStatic's flat turn pivots around it
+const YAW_PIVOT_X = 130;
 
-export interface HappiRigProps {
-  shadowProps: AnimatedProps;
-  rootProps: AnimatedProps;
-  bodyProps: AnimatedProps;
-  heartProps: AnimatedProps;
-  armLProps: AnimatedProps;
-  armLFrontProps: AnimatedProps;
-  foreLProps: AnimatedProps;
-  padProps: AnimatedProps;
-  armRProps: AnimatedProps;
-  foreRProps: AnimatedProps;
-  headProps: AnimatedProps;
-  earLProps: AnimatedProps;
-  earRProps: AnimatedProps;
-  faceProps: AnimatedProps;
-  eyesProps: AnimatedProps;
-  pupilsProps: AnimatedProps;
-  /** opacity toward each eye's own pupil centre — the `pup` channel (alarmed/narrowed looks) */
-  pupilLProps?: AnimatedProps;
-  pupilRProps?: AnimatedProps;
-  /** closed smile (default) vs. open-mouth+tongue, crossfaded by the `mouth` channel */
-  smileProps?: AnimatedProps;
-  mouthOpenProps?: AnimatedProps;
-  /** closed happy-squint eye curves, crossfaded against eyesProps by the `cheek` channel */
-  happyProps?: AnimatedProps;
-  /** lifts figure + shadow together (the `stage` channel); identity when absent */
-  stageProps?: AnimatedProps;
-  /** held props and ground to draw; omit for a bare figure */
-  scene?: { propL?: PropKind; propR?: PropKind; ground?: GroundKind };
-  propsKit?: HappiPropsKit;
+const UNBOUND = {
+  legLProps: undefined, legRProps: undefined, bellyProps: undefined, upperLProps: undefined, upperRProps: undefined,
+  foreLWrapProps: undefined, foreRWrapProps: undefined, tuftsProps: undefined, eyeLProps: undefined, eyeRProps: undefined,
+  noseProps: undefined, mouthWrapProps: undefined,
+} as const;
+// front-on Items drawn after the figure; the hat is worn in HeadRig instead, so it sinks and tilts with the head (a cub's sits lower)
+const FRONT_GEAR_SLOTS: readonly GearSlot[] = ["outfit", "neck", "glasses", "shoes"];
+// the pom-pom sits under a cape or shell when she faces away, over every other back Item
+const LOW_TAIL_BACKS = ["cape", "shell"];
+const STAGE_COLOUR = "#F7F7F7"; // happy-surface-2, the Wardrobe stage
+
+/** true once the curl is far enough in that her legs and tail come forward of the body (happi-360.html's z sort flips at the same point) */
+function useCurled(pose?: DerivedValue<HappiMatrices>): boolean {
+  const [curled, setCurled] = useState(false);
+  useAnimatedReaction(
+    () => !!pose && pose.value.rig.drive.curl > CURL_FRONT,
+    (now, before) => { if (now !== before) runOnJS(setCurled)(now); },
+    [pose],
+  );
+  return curled;
 }
 
 export function HappiRig(p: HappiRigProps): React.JSX.Element {
+  const depth = useDepthProps(p.yaw, p.pose, p.grow ?? 1, { hat: p.gear?.hat, glasses: p.gear?.glasses, outfit: p.gear?.outfit, back: p.gear?.back });
+  const curled = useCurled(p.pose);
+  const petFollow = usePetFollow(p.pet ?? "", p.pose, p.yaw);
+  return <HappiFigure p={curled === !!p.curled && !petFollow ? p : { ...p, curled, petFollow }} depth={depth} />;
+}
+
+/** the figure itself: bound to a live pose (HappiRig) or, inside a StillFrame, drawn from one frozen frame (HappiStill) */
+export function HappiFigure({ p, depth }: { p: HappiRigProps; depth?: DepthProps }): React.JSX.Element {
+  const grow = p.grow ?? 1;
+  // the cub-only slots are identity at grow 1: left unbound, a grown rig (Home) pays no per-frame native update for them
+  const cub: HappiRigProps = grow < 1 ? p : { ...p, ...UNBOUND };
+  const part: RigPartProps = {
+    p, cub, grow, depth,
+    paint: {
+      patchColor: patchOf(p.colour), fur: furOf(p.colour), ink: patchInkOf(p.colour), line: patchLineOf(p.colour),
+      halo: p.halo ?? STAGE_COLOUR,
+    },
+  };
+  const lowTail = LOW_TAIL_BACKS.includes(p.gear?.back ?? "");
+  const curled = !!p.curled;
+  const wrap = p.scene?.wrap;
+  const pet = p.petFollow;
+  const shadowFill = useContext(ShadowTint);
   return (
     <G>
       <Defs>
         <ClipPath id={EYE_CLIP}>
           {eyes.map(({ white }, i) => <Ellipse key={i} {...white} />)}
         </ClipPath>
+        <DepthDefs depth={depth} />
       </Defs>
 
-      {p.scene?.ground && <HappiGround kind={p.scene.ground} kit={p.propsKit} />}
+      {p.scene?.ground && <HappiGround kind={p.scene.ground} kit={p.propsKit} yaw={p.yaw} grow={grow} />}
 
       <AnimatedGroup animatedProps={p.stageProps ?? IDENTITY}>
-      <AnimatedGroup animatedProps={p.shadowProps}>
-        <Ellipse {...shadow} fill={SHADOW} />
-      </AnimatedGroup>
+        <AnimatedGroup animatedProps={depth ? depth.shadow : p.shadowProps}>
+          <Ellipse {...shadow} fill={shadowFill} />
+        </AnimatedGroup>
 
-      <AnimatedGroup animatedProps={p.rootProps}>
+        {pet && p.pose && !pet.front && <HappiPet pet={pet} pose={p.pose} />}
+        {!depth && <GearLayer slot="back" gear={p.gear} />}
+        <AnimatedGroup animatedProps={depth ? depth.root : p.rootProps}>
+          {wrap && <WrapLayer kind={wrap} part="back" />}
+          {!curled && <LegsRig {...part} />}
+          {depth && (
+            <>
+              <BackLayer p={p} depth={depth} animatedProps={depth.backBehind} />
+              <TailRig paint={part.paint} animatedProps={depth.tailBehind} />
+              <ArmsFar {...part} />
+            </>
+          )}
+          <BodyRig {...part} />
+          {depth && lowTail && <TailRig paint={part.paint} animatedProps={depth.tailFront} />}
+          {/* curled (v12): her legs and tail tuck in front of the body, and her upper arms hug over her head */}
+          {curled && <LegsRig {...part} />}
+          {curled && <TailRig paint={part.paint} animatedProps={(depth ? depth.tailCurl : p.tailCurlProps) ?? IDENTITY} />}
+          {!curled && <ArmsBehind {...part} />}
+          <ArmsLow {...part} />
+          {depth && <BackLayer p={p} depth={depth} animatedProps={depth.backFront} />}
+          {wrap && <WrapLayer kind={wrap} part="front" />}
+          <NeckRig {...part} />
+          <HeadRig {...part} />
+          {curled && <ArmsBehind {...part} />}
+          {depth && !lowTail && <TailRig paint={part.paint} animatedProps={depth.tailFront} />}
+          <ArmsFront {...part} />
+        </AnimatedGroup>
+        {pet && p.pose && pet.front && <HappiPet pet={pet} pose={p.pose} />}
+        {p.scene?.fx && p.pose && <FxOverlay kind={p.scene.fx} pose={p.pose} yaw={p.yaw} grow={grow} />}
+        {!depth && FRONT_GEAR_SLOTS.map((slot) => <GearLayer key={slot} slot={slot} gear={p.gear} />)}
+      </AnimatedGroup>
+    </G>
+  );
+}
+
+export interface HappiStaticProps {
+  /** turntable angle in degrees; static (no shared value — never mounted as an animated rig, FR-5) */
+  yaw?: number;
+  gear?: Partial<Record<GearSlot, string>>;
+  colour?: HappiColour; // coat patch/fur + heart; omit for the default INK/WHITE/HEART look (AD-C21)
+}
+
+/** one still frame of Happi at rest, wearing only the given gear — Wardrobe tiles and Find cards (FR-5). */
+export function HappiStatic({ yaw = 0, gear, colour }: HappiStaticProps): React.JSX.Element {
+  const s = Math.cos((yaw * Math.PI) / 180);
+  const transform = `matrix(${s} 0 0 1 ${(YAW_PIVOT_X * (1 - s)).toFixed(2)} 0)`;
+  const patchColor = patchOf(colour), fur = furOf(colour), ink = patchInkOf(colour), line = patchLineOf(colour);
+  const heart = colour?.heart ?? HEART;
+  return (
+    <G>
+      <Ellipse {...shadow} fill={SHADOW} />
+      <G transform={transform}>
+        {gear?.back && GEAR_ART.back[gear.back] && <G>{GEAR_ART.back[gear.back]}</G>}
         <Path d={paths.legL} {...ink} />
         <Path d={paths.legR} {...ink} />
-
-        <AnimatedGroup animatedProps={p.bodyProps}>
-          <Path d={paths.torso} {...ink} />
-          <Path d={paths.belly} fill={WHITE} />
-          <Path d={paths.bellyFold} {...line} strokeWidth={LINE.fold} />
-          <AnimatedGroup animatedProps={p.heartProps}>
-            <Path d={paths.heart} fill={HEART} />
-          </AnimatedGroup>
-        </AnimatedGroup>
-
-        <AnimatedGroup animatedProps={p.armRProps}>
-          <Path d={paths.upperArmR} {...ink} />
-          <AnimatedGroup animatedProps={p.foreRProps}>
-            {p.scene?.propR && p.propsKit && <HeldProp kind={p.scene.propR} side="R" kit={p.propsKit} />}
-            <Path d={paths.forearmR} {...ink} />
-          </AnimatedGroup>
-        </AnimatedGroup>
-
-        <AnimatedGroup animatedProps={p.armLProps}>
-          <Path d={paths.upperArmL} {...ink} />
-        </AnimatedGroup>
-
-        <AnimatedGroup animatedProps={p.headProps}>
-          <AnimatedGroup animatedProps={p.earLProps}>
-            <Path d={paths.earL} {...ink} />
-          </AnimatedGroup>
-          <AnimatedGroup animatedProps={p.earRProps}>
-            <Path d={paths.earR} {...ink} />
-          </AnimatedGroup>
-
-          <Path d={paths.head} fill={WHITE} stroke={INK} strokeWidth={LINE.head} strokeLinejoin="round" />
-          <Path d={paths.hairTufts} {...line} strokeWidth={LINE.tuft} />
-
-          {eyes.map(({ patch: { rotate, ...patch } }, i) => (
-            <Ellipse key={i} {...patch} fill={INK} transform={`rotate(${rotate} ${patch.cx} ${patch.cy})`} />
-          ))}
-
-          <AnimatedGroup animatedProps={p.eyesProps}>
-            {eyes.map(({ white }, i) => <Ellipse key={i} {...white} fill={WHITE} />)}
-            <G clipPath={`url(#${EYE_CLIP})`}>
-              <AnimatedGroup animatedProps={p.pupilsProps}>
-                <AnimatedGroup animatedProps={p.pupilLProps ?? IDENTITY}>
-                  <Circle {...eyes[0].pupil} fill={INK} />
-                  {eyes[0].glints.map((glint, j) => <Circle key={j} {...glint} fill={WHITE} />)}
-                </AnimatedGroup>
-                <AnimatedGroup animatedProps={p.pupilRProps ?? IDENTITY}>
-                  <Circle {...eyes[1].pupil} fill={INK} />
-                  {eyes[1].glints.map((glint, j) => <Circle key={j} {...glint} fill={WHITE} />)}
-                </AnimatedGroup>
-              </AnimatedGroup>
-            </G>
-          </AnimatedGroup>
-          <AnimatedGroup animatedProps={p.happyProps ?? IDENTITY}>
-            {happyEyes.map((d, i) => <Path key={i} d={d} {...line} strokeWidth={LINE.mouth} />)}
-          </AnimatedGroup>
-
-          <AnimatedGroup animatedProps={p.faceProps}>
-            <Ellipse {...nose} fill={INK} />
-            <AnimatedGroup animatedProps={p.smileProps ?? IDENTITY}>
-              <Path d={paths.mouth} {...line} strokeWidth={LINE.mouth} />
-            </AnimatedGroup>
-            <AnimatedGroup animatedProps={p.mouthOpenProps ?? IDENTITY}>
-              <Path d={paths.mouthOpen} {...ink} />
-              <Ellipse {...mouthInner} fill={TONGUE} />
-            </AnimatedGroup>
-          </AnimatedGroup>
-        </AnimatedGroup>
-
-        <AnimatedGroup animatedProps={p.armLFrontProps}>
-          <AnimatedGroup animatedProps={p.foreLProps}>
-            {p.scene?.propL && p.propsKit && <HeldProp kind={p.scene.propL} side="L" kit={p.propsKit} />}
-            <Path d={paths.forearmL} {...ink} />
-            <AnimatedGroup animatedProps={p.padProps}>
-              <Circle {...pawPad} fill={WHITE} stroke={INK} strokeWidth={LINE.pad} />
-            </AnimatedGroup>
-          </AnimatedGroup>
-        </AnimatedGroup>
-      </AnimatedGroup>
-      </AnimatedGroup>
+        <Path d={paths.torso} {...ink} />
+        <Path d={paths.belly} fill={fur} />
+        <Path d={paths.heart} fill={heart} />
+        <Path d={paths.upperArmR} {...ink} />
+        <Path d={paths.forearmR} {...ink} />
+        <Path d={paths.upperArmL} {...ink} />
+        <Path d={paths.earL} {...ink} />
+        <Path d={paths.earR} {...ink} />
+        <Path d={paths.head} fill={fur} stroke={patchColor} strokeWidth={LINE.head} strokeLinejoin="round" />
+        <Path d={paths.tuft1} {...line} strokeWidth={LINE.tuft} />
+        {eyes.map(({ patch: { rotate, ...eyeShape }, white, pupil, glints }, i) => (
+          <G key={i}>
+            <Ellipse {...eyeShape} fill={patchColor} transform={`rotate(${rotate} ${eyeShape.cx} ${eyeShape.cy})`} />
+            <Ellipse {...white} fill={fur} />
+            <Circle {...pupil} fill={patchColor} />
+            {glints.map((glint, j) => <Circle key={j} {...glint} fill={fur} />)}
+          </G>
+        ))}
+        <Ellipse {...nose} fill={patchColor} />
+        <Path d={paths.mouth} {...line} strokeWidth={LINE.mouth} />
+        <Path d={paths.forearmL} {...ink} />
+        {gear?.outfit && GEAR_ART.outfit[gear.outfit] && <G>{GEAR_ART.outfit[gear.outfit]}</G>}
+        {gear?.neck && GEAR_ART.neck[gear.neck] && <G>{GEAR_ART.neck[gear.neck]}</G>}
+        {gear?.hat && GEAR_ART.hat[gear.hat] && <G>{GEAR_ART.hat[gear.hat]}</G>}
+        {gear?.glasses && GEAR_ART.glasses[gear.glasses] && <G>{GEAR_ART.glasses[gear.glasses]}</G>}
+        {gear?.shoes && GEAR_ART.shoes[gear.shoes] && <G>{GEAR_ART.shoes[gear.shoes]}</G>}
+      </G>
     </G>
   );
 }

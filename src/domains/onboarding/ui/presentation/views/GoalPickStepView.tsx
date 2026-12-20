@@ -5,7 +5,7 @@ import Animated from 'react-native-reanimated';
 import { Check } from 'lucide-react-native';
 import { GoalId } from '../../../domain/enums';
 import type { GoalDefinition } from '../../../domain/types';
-import { HappiIcon } from '../components/HappiIcon';
+import { HappiIcon } from '@/src/components/ui/happy-scene/HappiIcon';
 import { dropIn, popIn, fadeIn } from '../animations';
 
 export interface GoalPickStepViewProps {

@@ -16,13 +16,13 @@ export function TRSnapshot({ text }: { text?: string }): React.JSX.Element | nul
         style={{ maxWidth: "78%", borderRadius: 6, transform: [{ rotate: "-2.5deg" }], borderWidth: 1, borderColor: "#e5e5e5" }}
       >
         <View className="rounded-[3px] bg-happy-surface-2 px-3 py-2">
-          <Text className="text-t-sub font-semibold leading-[20px] text-happy-label">{trimmed}</Text>
+          <Text className="text-t-sub font-nunito-semibold leading-[20.25px] text-happy-label">{trimmed}</Text>
         </View>
-        <Text className="mx-1 mt-2 text-t-foot font-bold text-happy-label-2">What happened</Text>
+        <Text className="mx-1 mt-2 text-t-foot font-nunito-bold leading-[18.85px] text-happy-label-2">What happened</Text>
       </View>
       <View className="mb-1 items-start gap-[5px]" style={{ marginLeft: 28 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: WASH, borderBottomWidth: 3, borderBottomColor: SAND }} />
-        <View style={{ width: 20, height: 20, borderRadius: 10, marginLeft: 12, backgroundColor: WASH, borderBottomWidth: 3, borderBottomColor: SAND }} />
+        <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: WASH, boxShadow: `inset 0 -3px 0 ${SAND}` }} />
+        <View style={{ width: 20, height: 20, borderRadius: 10, marginLeft: 12, backgroundColor: WASH, boxShadow: `inset 0 -3px 0 ${SAND}` }} />
       </View>
     </>
   );
@@ -30,7 +30,8 @@ export function TRSnapshot({ text }: { text?: string }): React.JSX.Element | nul
 
 export function TRThoughtBubble({ children }: { children: React.ReactNode }): React.JSX.Element {
   return (
-    <View style={{ backgroundColor: WASH, borderRadius: 36, paddingHorizontal: 24, paddingTop: 24, paddingBottom: 16, borderBottomWidth: 5, borderBottomColor: SAND }}>
+    // `.tb`: the base is an inset shadow, so it sits inside the bubble and adds no height (a border would add 5)
+    <View style={{ backgroundColor: WASH, borderRadius: 36, paddingHorizontal: 24, paddingTop: 24, paddingBottom: 16, boxShadow: `inset 0 -5px 0 ${SAND}` }}>
       {children}
     </View>
   );
@@ -45,17 +46,17 @@ export function TROldThought({ text }: { text?: string }): React.JSX.Element | n
       className="mx-3 mt-5 px-4 py-3"
       style={{ borderWidth: 3, borderStyle: "dashed", borderColor: "#8fb184", borderRadius: 16, transform: [{ rotate: "-2deg" }] }}
     >
-      <Text className="mb-0.5 text-t-foot font-bold text-happy-label-2">The stuck version</Text>
-      <Text className="text-t-sub font-bold text-happy-label-2">{trimmed}</Text>
+      <Text className="mb-0.5 text-t-foot font-nunito-bold leading-[18.85px] text-happy-label-2">The stuck version</Text>
+      <Text className="text-t-sub font-nunito-bold leading-[21.75px] text-happy-label-2">{trimmed}</Text>
     </View>
   );
 }
 
 export function TRNewFrame({ label, children }: { label: string; children: React.ReactNode }): React.JSX.Element {
   return (
-    <View className="mt-4 p-3" style={{ backgroundColor: "#ecd496", borderRadius: 20, borderBottomWidth: 5, borderBottomColor: "#d8b86e" }}>
+    <View className="mt-4 p-3" style={{ backgroundColor: "#ecd496", borderRadius: 20, boxShadow: "inset 0 -5px 0 #d8b86e" }}>
       <View className="px-4 pb-4 pt-3" style={{ backgroundColor: "#fffaf0", borderRadius: 10 }}>
-        <Text className="mb-0.5 text-t-foot font-bold text-happy-label-2">{label}</Text>
+        <Text className="mb-0.5 text-t-foot font-nunito-bold leading-[18.85px] text-happy-label-2">{label}</Text>
         {children}
       </View>
     </View>

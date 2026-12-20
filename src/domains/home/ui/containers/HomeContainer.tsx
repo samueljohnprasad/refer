@@ -1,26 +1,37 @@
 // ponytail: exact S Home orchestrator matching .agents/home.html — scene/header, mood check-in, CTA,
 // "mine" reflections, help/account sheets, paywall-once + app-update wiring (relocated verbatim).
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { View, ScrollView, Text, Pressable, Modal } from 'react-native';
-import { Button } from '@/src/components/ui/Button';
+import { AppState, View, ScrollView, type HostInstance } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router, Stack } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/src/context/AuthContext';
 import { useRevenueCat } from '@/src/context/RevenueCatProvider';
 import { useAppUpdate } from '@/src/hooks/useAppUpdate';
 import { UpdateModal } from '@/src/components/modals';
 import SignInBottomSheet, { type SignInBottomSheetHandle } from '@/src/components/SignInBottomSheet';
 import type { ReflectionData } from '@/src/domains/onboarding/domain/types';
-import { ActingPose } from '@/src/domains/onboarding/ui/containers/happiPoses';
-import { getMostRecent, WEEKLY_GOAL } from '@/src/domains/home/data/reflectionsStorage';
+import { ActingPose } from '@/src/components/ui/happy-scene/happiPoses';
+import type { MoodBand } from '@/src/domains/exercises/domain/mood';
+import { buildExerciseRoute } from '@/src/screens/ExercisesScreen/exerciseScreenUtils';
+import { getMostRecent } from '@/src/domains/home/data/reflectionsStorage';
 import { usePracticeCounts } from '@/src/domains/exercises/ui/containers/usePracticeCounts';
-import { useHomeScene } from './useHomeScene';
-import { HomeSceneHeader } from '../presentation/views/HomeSceneHeader';
-import { MoodCheckInView } from '../presentation/views/MoodCheckInView';
+import { useTone } from '@/src/domains/exercises/ui/containers/useTone';
+import { toneChanged } from '@/src/domains/exercises/data/loggingEvents';
+import { BambooEntry, DenHero, useCompanionSnapshot, useTimeSlot } from '@/src/domains/companion';
+import { showMoment } from '@/src/lib/momentBus';
+import { recordVisit } from '../../data/dailyVisit';
+import { useQuests } from '../../data/useQuests';
+import { CompanionDeck } from './CompanionDeck';
+import { useHomeAsk } from './useHomeAsk';
+import { HomeHeaderBar } from '../presentation/views/HomeHeaderBar';
+import { ClaimNudge } from '../presentation/components/ClaimNudge';
+import { HangerButton } from '../presentation/components/HangerButton';
+import { HomePrimaryAction } from '../presentation/components/HomePrimaryAction';
+import { QuestsButton } from '../presentation/components/QuestsButton';
+import { ToneCard } from '../presentation/components/ToneCard';
 import { ReflectionsSection } from '../presentation/views/ReflectionsSection';
-import { HelpSheet } from '../presentation/views/HelpSheet';
 
-const WELCOME_SHOWN_KEY = '@happy/home_welcome_shown';
 const SIGNUP_LATER_KEY = '@happy/home_signup_later';
 
 export function HomeContainer(): React.JSX.Element {
@@ -29,22 +40,23 @@ export function HomeContainer(): React.JSX.Element {
   const { presentPaywall } = useRevenueCat();
   const { showUpdateModal, currentVersion, latestVersion, hideModal } = useAppUpdate({ autoCheck: true });
   const signInSheetRef = useRef<SignInBottomSheetHandle>(null);
+  const bambooRef = useRef<HostInstance>(null);
 
   const [mostRecent, setMostRecent] = useState<ReflectionData | null>(null);
-  const [isFirstHomeVisit, setIsFirstHomeVisit] = useState(false);
   const [showClaimNudge, setShowClaimNudge] = useState(false);
-  const [helpOpen, setHelpOpen] = useState(false);
   const { data: counts } = usePracticeCounts();
   // ponytail: fallback to local reflection count when offline or guest so ring doesn't vanish
   const lifetimeCount = counts?.lifetime ?? (mostRecent ? 1 : 0);
-  const weeklyCount = Math.min(counts?.thisWeek ?? (mostRecent ? 1 : 0), WEEKLY_GOAL);
-  const [bubbleOverride, setBubbleOverride] = useState<string | null>(null);
   const [poseOverride, setPoseOverride] = useState<ActingPose | null>(null);
+  const { ask, askLine, setBandToday, dismissToneCard } = useHomeAsk(lifetimeCount);
+  const { tone, setTone } = useTone();
+  const { t } = useTranslation('home');
+  const say = ask.bubble?.kind === 'ask' ? t(`ask.${ask.bubble.window}.${askLine}`, { context: tone }) : undefined;
 
-  const handleMoodAnswer = useCallback((say: string, moodPose: ActingPose) => {
-    setBubbleOverride(say);
+  const handleMoodAnswer = useCallback((moodPose: ActingPose, band: MoodBand) => {
     setPoseOverride(moodPose);
-  }, []);
+    setBandToday(band);
+  }, [setBandToday]);
 
   const refresh = useCallback(async () => {
     const recent = await getMostRecent();
@@ -62,15 +74,21 @@ export function HomeContainer(): React.JSX.Element {
     void refresh();
   }, [refresh]);
 
+  // first open of each local day, and each return to the foreground: Finch's streak screen, then a milestone on
+  // day 3/7/14/30. A brand-new install skips it (onboarding and the paywall just played).
+  const visiting = useRef(false);
   useEffect(() => {
-    const checkWelcome = async () => {
-      const shown = await AsyncStorage.getItem(WELCOME_SHOWN_KEY);
-      if (!shown) {
-        setIsFirstHomeVisit(true);
-        await AsyncStorage.setItem(WELCOME_SHOWN_KEY, 'true');
-      }
+    const visit = async (): Promise<void> => {
+      if (visiting.current) return;
+      visiting.current = true;
+      const v = await recordVisit().finally(() => { visiting.current = false; });
+      if (!v || v.first) return;
+      showMoment({ kind: 'streak', count: v.streak, week: v.week, today: v.today, restarted: v.restarted });
+      if (v.milestone) showMoment({ kind: 'milestone', count: v.streak });
     };
-    void checkWelcome();
+    void visit();
+    const sub = AppState.addEventListener('change', (s) => { if (s === 'active') void visit(); });
+    return () => sub.remove();
   }, []);
 
   // ponytail: present the remote RevenueCat paywall once, the first time Home is reached after onboarding —
@@ -92,17 +110,23 @@ export function HomeContainer(): React.JSX.Element {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const crisisActive = mostRecent?.trap === undefined && false; // ponytail: no crisis signal persisted on ReflectionData today
-  const { night, pose, say } = useHomeScene({ mostRecent, isFirstHomeVisit, crisisActive });
+  const companion = useCompanionSnapshot();
+  const slot = useTimeSlot();
+  // one clock for both heroes and the toolbar: the Companion's night slot (21:00 to 06:00)
+  const night = slot === 'night';
+
 
   const handleCatchThought = useCallback(() => {
     router.push('/tabs/screens/thought-catcher');
   }, []);
+  const handleBreathe = useCallback(() => router.push(buildExerciseRoute('mindful_breathing_1min') as never), []);
 
   const handleSettingsPress = useCallback(() => router.push('/tabs/screens/settings'), []);
-  const handleCapturePress = useCallback(() => router.push('/tabs/screens/record'), []);
 
   const handleAccountPress = useCallback(() => router.push('/tabs/screens/account'), []);
+  const handleWardrobePress = useCallback(() => router.push('/tabs/screens/wardrobe'), []);
+  const { claimable } = useQuests();
+  const handleQuestsPress = useCallback(() => router.push('/tabs/screens/quests'), []);
 
   const handleLater = useCallback(() => {
     void AsyncStorage.setItem(SIGNUP_LATER_KEY, String(Date.now() + 7 * 864e5));
@@ -114,118 +138,55 @@ export function HomeContainer(): React.JSX.Element {
     ? new Date(user.created_at).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
     : '';
 
+  // the app's own blocks, the same in both heroes: Companion hangs them under the Today card, the legacy hero under the mood card
+  const below = (
+    <>
+      <HomePrimaryAction button={ask.button} onCatch={handleCatchThought} onBreathe={handleBreathe} />
+      {ask.toneCard && (
+        <ToneCard
+          current={tone}
+          onPick={(picked) => { setTone(picked); toneChanged(picked); dismissToneCard(); }}
+          onKeep={dismissToneCard}
+        />
+      )}
+      {mostRecent && (
+        <ReflectionsSection
+          mostRecent={mostRecent}
+          count={lifetimeCount}
+          isPersonal={isPersonal}
+          showClaimNudge={showClaimNudge}
+          onLater={handleLater}
+          onSave={() => signInSheetRef.current?.present()}
+        />
+      )}
+      {!mostRecent && isGuestOrAnonymous && showClaimNudge && (
+        <ClaimNudge onLater={handleLater} onSave={() => signInSheetRef.current?.present()} />
+      )}
+    </>
+  );
+
   return (
     <View className="flex-1 bg-happy-bg">
-      <Stack.Screen options={{ headerShown: true, headerTitle: '' }} />
-      <Stack.Header
-        transparent
-        style={{
-          backgroundColor: 'transparent',
-          color: '#142414',
-          shadowColor: 'transparent',
-        }}
-      />
-      <Stack.Toolbar placement="left" tintColor={night ? '#ffffff' : '#44633f'}>
-        <Stack.Toolbar.Button
-          icon="questionmark.circle"
-          accessibilityLabel="Need to talk to someone?"
-          tintColor={night ? '#ffffff' : '#44633f'}
-          onPress={() => setHelpOpen(true)}
+      <Stack.Screen options={{ headerShown: false }} />
+
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerClassName="pb-6">
+        <DenHero
+          snapshot={companion.snapshot}
+          slot={slot}
+          say={say}
+          poseOverride={poseOverride}
+          happiMounted={companion.settled}
         />
-        <Stack.Toolbar.Button
-          icon="person.circle"
-          accessibilityLabel="Account"
-          tintColor={night ? '#ffffff' : '#44633f'}
-          onPress={handleAccountPress}
-        />
-      </Stack.Toolbar>
-      <Stack.Toolbar placement="right" tintColor={night ? '#ffffff' : '#44633f'}>
-        <Stack.Toolbar.Button
-          icon="plus"
-          accessibilityLabel="Record a voice entry"
-          tintColor={night ? '#ffffff' : '#44633f'}
-          onPress={handleCapturePress}
-        />
-        <Stack.Toolbar.Button
-          icon="gearshape"
-          accessibilityLabel="Settings"
-          tintColor={night ? '#ffffff' : '#44633f'}
-          onPress={handleSettingsPress}
-        />
-      </Stack.Toolbar>
-
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 24 }}>
-        <HomeSceneHeader
-          night={night}
-          pose={poseOverride ?? pose}
-          say={bubbleOverride ?? say}
-          lifetimeCount={lifetimeCount}
-          weeklyCount={weeklyCount}
-        />
-
-        <View className="px-4 -mt-7 pt-8 pb-12 rounded-t-[28px] bg-happy-bg">
-          <MoodCheckInView night={night} onAnswer={handleMoodAnswer} />
-
-          <View className="w-full mt-6">
-            <Button
-              label="Catch a thought · 2 min"
-              size="lg"
-              fullWidth
-              onPress={handleCatchThought}
-            />
-          </View>
-
-          {mostRecent && (
-            <ReflectionsSection
-              mostRecent={mostRecent}
-              count={lifetimeCount}
-              isPersonal={isPersonal}
-              showClaimNudge={showClaimNudge}
-              onLater={handleLater}
-              onSave={() => signInSheetRef.current?.present()}
-            />
-          )}
-
-          {!mostRecent && isGuestOrAnonymous && showClaimNudge && (
-            <View className="mt-8 p-4 rounded-[20px] bg-happy-surface border border-happy-sep flex-row items-center justify-between">
-              <View className="flex-1 pr-3">
-                <Text className="text-t-sub font-bold text-happy-label">Keep it safe</Text>
-                <Text className="text-t-foot text-happy-label-3 mt-0.5">
-                  Sign in so your reflections survive a new phone.
-                </Text>
-              </View>
-              <View className="flex-row items-center gap-2">
-                <Pressable hitSlop={8} onPress={handleLater} className="min-h-11 px-2 justify-center">
-                  <Text className="text-t-foot font-medium text-happy-label-3">Later</Text>
-                </Pressable>
-                <Button
-                  label="Save"
-                  size="sm"
-                  fullWidth={false}
-                  width={76}
-                  height={36}
-                  onPress={() => signInSheetRef.current?.present()}
-                />
-              </View>
-            </View>
-          )}
-
-          <Pressable
-            onPress={() => setHelpOpen(true)}
-            className="flex-row items-center gap-2 min-h-13 mt-12 pt-4 border-t border-happy-sep"
-          >
-            <Text className="text-t-sub font-semibold text-happy-label-2">Need to talk to someone now?</Text>
-          </Pressable>
-        </View>
+        <HomeHeaderBar
+          night={night} onAccount={handleAccountPress} onSettings={handleSettingsPress}
+          leading={companion.snapshot && <View ref={bambooRef} collapsable={false}><BambooEntry bamboo={companion.snapshot.bamboo} /></View>}
+        >
+          <QuestsButton night={night} claimable={claimable} onPress={handleQuestsPress} />
+          <HangerButton night={night} onPress={handleWardrobePress} />
+        </HomeHeaderBar>
+        <CompanionDeck snapshot={companion.snapshot} night={night} onMoodAnswer={handleMoodAnswer} below={below} bambooRef={bambooRef} />
       </ScrollView>
 
-      <Modal visible={helpOpen} transparent animationType="slide" onRequestClose={() => setHelpOpen(false)}>
-        <View className="flex-1 justify-end bg-black/40">
-          <View className="bg-happy-bg rounded-t-3xl p-5 pb-8">
-            <HelpSheet />
-          </View>
-        </View>
-      </Modal>
 
       <SignInBottomSheet ref={signInSheetRef} source="home" onSuccess={refresh} />
 

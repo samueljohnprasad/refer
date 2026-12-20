@@ -4,7 +4,9 @@
 import React from "react";
 import Animated from "react-native-reanimated";
 import { Circle, Ellipse, G, Path, Rect } from "react-native-svg";
+import type { SharedValue } from "react-native-reanimated";
 import { HEART, INK } from "./art";
+import { NapMat } from "./HappiFx";
 
 const AnimatedGroup = Animated.createAnimatedComponent(G);
 
@@ -13,7 +15,7 @@ const IDENTITY: AnimatedProps = {};
 const S = { stroke: INK, strokeWidth: 3, strokeLinejoin: "round" } as const;
 
 export type PropKind = "jar" | "frame" | "lens" | "lantern" | "can" | "flag";
-export type GroundKind = "sprout" | "step";
+export type GroundKind = "sprout" | "step" | "napMat";
 
 export interface HappiPropsKit {
   propL: AnimatedProps; propR: AnimatedProps; swayL: AnimatedProps; swayR: AnimatedProps;
@@ -102,7 +104,8 @@ export function HeldProp({ kind, side, kit }: { kind: PropKind; side: "L" | "R";
   );
 }
 
-export function HappiGround({ kind, kit }: { kind: GroundKind; kit?: HappiPropsKit }): React.JSX.Element {
+export function HappiGround({ kind, kit, yaw, grow = 1 }: { kind: GroundKind; kit?: HappiPropsKit; yaw?: SharedValue<number>; grow?: number }): React.JSX.Element {
+  if (kind === "napMat") return <NapMat yaw={yaw} grow={grow} />;
   if (kind === "step") {
     return (
       <>

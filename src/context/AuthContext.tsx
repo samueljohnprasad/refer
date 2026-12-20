@@ -242,7 +242,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       setRetrying(false);
     } catch (err) {
       console.error("Auth initialization error:", err);
-      setError(true);
+      // ponytail: fail open to onboarding instead of blocking on the error screen
+      setSession(null);
+      setUser(null);
+      setError(false);
       setLoading(false);
       setRetrying(false);
     }

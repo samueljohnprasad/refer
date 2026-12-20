@@ -1,4 +1,5 @@
 import { useAuth } from "@/src/context/AuthContext";
+import { markDoneToday } from "@/src/lib/doneTodayBus";
 import { supabase } from "@/src/network/auth/supabase";
 import { InsightsType } from "@/src/network/genAi";
 import { useCallback, useState } from "react";
@@ -137,6 +138,9 @@ export const useSaveJournal = () => {
         // Update journal count challenge
         challenges?.updateProgress("journal_count");
 
+        // Today's "Write in your journal" row: an entry dated another day does not tick it
+        if (formattedDate === formateDate_y_m_d(new Date())) markDoneToday("journal");
+        await queryClient.invalidateQueries({ queryKey: ["journal_today"] });
         await queryClient.invalidateQueries({ queryKey });
 
         // Invalidate mood-related queries

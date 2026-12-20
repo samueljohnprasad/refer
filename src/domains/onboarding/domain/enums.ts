@@ -1,11 +1,5 @@
 // ponytail: explicit enums for all domain choices
-export enum GoalId {
-  Worry = 'worry',
-  Mood = 'mood',
-  Stress = 'stress',
-  Self = 'self',
-  Sleep = 'sleep',
-}
+export { GoalId } from '@/src/types/goal';
 
 export enum TrapType {
   MindReading = 'mind_reading',

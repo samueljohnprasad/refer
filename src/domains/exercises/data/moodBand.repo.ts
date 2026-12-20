@@ -15,14 +15,19 @@ export function readBandToday(userId: string, now: Date): Promise<MoodBand | nul
 async function queryBand(userId: string, now: Date): Promise<MoodBand | null> {
   const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
   // a day either side: timestamps are UTC and are re-bucketed to the local day in the domain
-  const from = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1).toISOString();
-  const to = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2).toISOString();
+  const from = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  const to = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2);
+  return bandForDay(await readMoodRows(userId, from, to), today);
+}
+
+/** The user's check-ins between two instants; a failed read throws. */
+export async function readMoodRows(userId: string, from: Date, to: Date): Promise<MoodRow[]> {
   const { data, error } = await supabase
     .from('moods')
     .select('mood_score,input_method,selected_date')
     .eq('user_id', userId)
-    .gte('selected_date', from)
-    .lte('selected_date', to);
+    .gte('selected_date', from.toISOString())
+    .lte('selected_date', to.toISOString());
   if (error) throw error;
-  return bandForDay((data ?? []) as MoodRow[], today);
+  return (data ?? []) as MoodRow[];
 }

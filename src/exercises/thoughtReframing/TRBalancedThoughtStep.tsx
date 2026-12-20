@@ -12,7 +12,7 @@ export function TRBalancedThoughtStep({ response, onUpdate, readOnly }: StepProp
   const ok = hasWords(text, true);
   return (
     <StepShell>
-      <StepTitle title="What’s a fairer way to say it?" subtitle="Not forced positive. Something you could actually believe." />
+      <StepTitle title="What’s a fairer way to say it?" subtitle="Not forced positive. Something you could actually believe." first />
       <TREvidenceStacks evidenceFor={response.evidenceFor} evidenceAgainst={response.evidenceAgainst} />
       <TROldThought text={response.automaticThought} />
       <TRNewFrame label="A fairer version">
@@ -27,7 +27,7 @@ export function TRBalancedThoughtStep({ response, onUpdate, readOnly }: StepProp
       </TRNewFrame>
       <TRNote text={ok ? "" : "A short sentence is enough."} ok={ok} />
       {!readOnly && (
-        <TRQuickReplies label="Start with" items={STARTERS} onPick={(starter) => onUpdate({ balancedThought: prependStarter(text, starter) })} />
+        <TRQuickReplies kind="answer" label="Start with" items={STARTERS} onPick={(starter) => onUpdate({ balancedThought: prependStarter(text, starter) })} />
       )}
     </StepShell>
   );

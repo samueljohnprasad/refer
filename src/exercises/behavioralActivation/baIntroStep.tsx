@@ -11,10 +11,13 @@ export function BaIntroStep(): React.JSX.Element {
   useEffect(resetBaCrisis, []); // a new run: Happi may come back
   return (
     <View>
-      <Text className="text-t-foot font-semibold text-happy-label-2">Behavioral Activation · 8 to 10 min · private to you</Text>
-      <View className="mt-3 overflow-hidden rounded-3xl bg-[#fde5dc]" style={{ aspectRatio: 160 / 120 }}>
+      {/* `.meta`: 13 / 600, label-2, 12 below */}
+      <Text className="mb-3 text-t-foot font-nunito-semibold leading-[18.85px] text-happy-label-2">Behavioral Activation · 8 to 10 min · private to you</Text>
+      {/* `.scene`: 24 radius, the coral wash, the picture at full width */}
+      <View className="overflow-hidden rounded-3xl bg-hue-act" style={{ aspectRatio: 160 / 120 }}>
         <ExerciseArt type="behavioral_activation" />
       </View>
+      {/* `.ask` already has 24 under it: the sentence's own 12 margin collapses into it */}
       <BaAsk question="Low on energy today?" />
       <BaOpenLine />
     </View>

@@ -25,6 +25,7 @@ export const posthog =
   projectToken && host
     ? new PostHog(projectToken, {
         host,
+        disabled: __DEV__,
         captureAppLifecycleEvents: true,
         logs: {
           serviceName: "happy-mobile",

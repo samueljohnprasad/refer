@@ -1,5 +1,5 @@
 import { type ReactElement } from "react";
-import { type ColorValue } from "react-native";
+import { type ColorValue, type TextStyle } from "react-native";
 import { SEMANTIC_COLORS } from "@/src/theme/colors";
 
 export type Variant =
@@ -139,6 +139,8 @@ export interface ButtonProps {
   haptic?: "none" | "light" | "medium";
   className?: string;
   labelClassName?: string;
+  /** wins over the size's label type, for a screen whose prototype sets its own button text */
+  labelStyle?: TextStyle;
   faceColor?: ColorValue;
   rimColor?: ColorValue;
   faceStrokeColor?: ColorValue;

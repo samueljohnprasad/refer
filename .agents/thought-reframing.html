@@ -1,3 +1,7 @@
+
+
+
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -286,6 +290,8 @@
   <footer><button class="btn ghost" id="secondary" hidden></button><button class="btn" id="next"></button></footer>
   <div id="toast" role="status" aria-live="polite"></div>
 </div>
+
+<script src="happi-closet.js"></script>
 
 <script src="happi.js"></script>
 <script src="words.js"></script>
@@ -733,7 +739,7 @@ function show() {
   // a new step should be announced: land on its heading unless a field already took focus
   if (!$('#main').contains(document.activeElement)) { const h = $('#main h1'); h.tabIndex = -1; h.focus({preventScroll: true}); }
 }
-$('#next').onclick = () => { if (idx === steps.length - 1) { toast('Saved to your exercise history'); restart(); return; } if (!steps[idx].valid()) return; idx++; show(); };
+$('#next').onclick = () => { if (idx === steps.length - 1) { toast('Saved to your exercise history'); window.Closet && Closet.reward('practice'); restart(); return; } if (!steps[idx].valid()) return; idx++; show(); };
 $('#back').onclick = () => { if (idx > 0) { idx--; show(); } };
 $('#secondary').onclick = () => { idx = 1; show(); };
 $('#close').onclick = () => { if (idx === 0 || confirm('Leave this exercise? What you wrote so far won’t be saved.')) restart(); };

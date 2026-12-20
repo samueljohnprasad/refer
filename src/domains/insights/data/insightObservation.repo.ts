@@ -40,31 +40,14 @@ function createObservationId(sourceId: string): string {
 }
 
 async function getOrCreateTimeContext(
-  userId: string,
   timezone: string,
 ): Promise<InsightTimeContextV1> {
-  const { data } = await supabase
-    .from("insight_time_contexts" as any)
-    .select("user_id, timezone, timezone_epoch")
-    .eq("user_id", userId)
-    .maybeSingle();
-
-  const existing = data as unknown as InsightTimeContextV1 | null;
-  const timezoneEpoch = existing
-    ? existing.timezone === timezone
-      ? existing.timezone_epoch
-      : existing.timezone_epoch + 1
-    : 1;
-
-  const context = { user_id: userId, timezone, timezone_epoch: timezoneEpoch };
-  const { data: saved, error } = await supabase
-    .from("insight_time_contexts" as any)
-    .upsert(context as any)
-    .select("user_id, timezone, timezone_epoch")
-    .single();
-
+  const { data, error } = await supabase.rpc(
+    "companion_set_time_context_zone" as any,
+    { p_timezone: timezone } as any,
+  );
   if (error) throw error;
-  return saved as unknown as InsightTimeContextV1;
+  return data as unknown as InsightTimeContextV1;
 }
 
 export async function projectCopingPathObservations(
@@ -73,7 +56,7 @@ export async function projectCopingPathObservations(
 ): Promise<InsightObservationV1[]> {
   if (!isValidTimezone(timezone)) return [];
 
-  const context = await getOrCreateTimeContext(userId, timezone);
+  const context = await getOrCreateTimeContext(timezone);
   const { data, error } = await supabase
     .from("practice_completions" as any)
     .select(COMPLETION_FIELDS)

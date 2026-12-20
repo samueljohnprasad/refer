@@ -11,7 +11,7 @@ import { StepShell, StepTitle } from "./customStepShared";
 
 const MAX_EMOTIONS = 3;
 
-export function TREmotionsStep({ response, onUpdate, readOnly }: StepProps<ThoughtReframingResponse>) {
+export function TREmotionsStep({ response, onUpdate, readOnly, flash }: StepProps<ThoughtReframingResponse> & { flash?: (message: string) => void }) {
   // config stores EmotionRating[], but old entries may hold plain names
   const selected: EmotionRating[] = useMemo(
     () => (response.selectedEmotions ?? []).map((e) => (typeof e === "string" ? ({ name: e, initial_intensity: 5, final_intensity: 5 } as EmotionRating) : e)),
@@ -31,7 +31,7 @@ export function TREmotionsStep({ response, onUpdate, readOnly }: StepProps<Thoug
     <StepShell>
       <TRSaidBubble text={response.automaticThought} />
       <StepTitle title="How did it make you feel?" subtitle={`Pick up to ${MAX_EMOTIONS}.`} />
-      <Text accessibilityLiveRegion="polite" className="mb-3 min-h-[22px] text-t-sub font-bold text-happy-label-2">
+      <Text accessibilityLiveRegion="polite" className="mb-3 min-h-[21.75px] text-t-sub font-nunito-bold leading-[21.75px] text-happy-label-2">
         {selected.length ? `${labels} · ${selected.length} of ${MAX_EMOTIONS}` : ""}
       </Text>
       <View className="-mx-1.5 flex-row flex-wrap">
@@ -39,7 +39,7 @@ export function TREmotionsStep({ response, onUpdate, readOnly }: StepProps<Thoug
           const on = names.has(emotion.name);
           return (
             <View key={emotion.name} className="w-1/2 px-1.5 pb-3">
-              <EmotionChip emotion={emotion} isSelected={on} onToggle={() => !readOnly && toggle(emotion.name)} disabled={atLimit && !on} locked={readOnly} />
+              <EmotionChip emotion={emotion} isSelected={on} onToggle={() => !readOnly && toggle(emotion.name)} disabled={atLimit && !on} onBlocked={() => flash?.(`Up to ${MAX_EMOTIONS}. Tap one to swap it out.`)} locked={readOnly} />
             </View>
           );
         })}

@@ -2,8 +2,8 @@
 // instruction (if any) sits under it as plain text. Happi steps aside once a crisis phrase was seen.
 import React from 'react';
 import { View, Text } from 'react-native';
-import { HappiStage } from '@/src/domains/onboarding/ui/presentation/components/HappiStage';
-import { useHappiGuideMotion, ActingPose } from '@/src/domains/onboarding/ui/containers/useHappiGuideMotion';
+import { HappiStage } from '@/src/components/ui/happy-scene/HappiStage';
+import { useHappiGuideMotion, ActingPose } from '@/src/components/ui/happy-scene/useHappiGuideMotion';
 
 export function AbcAsk({ question, sub, pose = ActingPose.Abc, solo = false }: { question: string; sub?: string; pose?: ActingPose; solo?: boolean }): React.JSX.Element {
   const motion = useHappiGuideMotion();

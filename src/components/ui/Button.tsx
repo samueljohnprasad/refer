@@ -31,6 +31,7 @@ export function Button({
   haptic = "light",
   className = "",
   labelClassName = "",
+  labelStyle,
   faceColor: customFaceColor,
   rimColor: customRimColor,
   faceStrokeColor: customFaceStrokeColor,
@@ -150,12 +151,15 @@ export function Button({
             {leftIcon}
             <Text
               className={labelClassName}
-              style={{
-                fontFamily: APP_FONT_FAMILIES.bold,
-                fontSize: sizeConfig.labelSize,
-                letterSpacing: 0.01 * sizeConfig.labelSize,
-                color: labelColor,
-              }}
+              style={[
+                {
+                  fontFamily: APP_FONT_FAMILIES.bold,
+                  fontSize: sizeConfig.labelSize,
+                  letterSpacing: 0.01 * sizeConfig.labelSize,
+                  color: labelColor,
+                },
+                labelStyle,
+              ]}
             >
               {label}
             </Text>

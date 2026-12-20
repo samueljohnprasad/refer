@@ -4,7 +4,7 @@ key: ""
 type: initiative
 title: "Happy Product Direction"
 parent: none
-covers: ["CAP-1", "CAP-2", "CAP-3", "CAP-4", "CAP-5", "CAP-6"]
+covers: ["CAP-1", "CAP-2", "CAP-3", "CAP-4", "CAP-5", "CAP-6", "CAP-7"]
 after: []
 assignee: ""
 risk: high
@@ -30,10 +30,11 @@ Within seven days of becoming eligible, a user silently receives anonymous Supab
 - CAP-4: Users can review time-based reflections and recognise recurring patterns without a diagnostic conclusion.
 - CAP-5: Users can resume or switch their learning and practice path with progress preserved and one clear next action.
 - CAP-6: Users can understand what Happy provides and does not provide before relying on it.
+- CAP-7: Users can watch their own practice grow a companion: Happi, dressed in what they chose, living in a room they arranged, back from Adventures with a Find.
 
 ## Done when
 
-1. The four epics below cover CAP-1 through CAP-6 with no capability left unowned.
+1. The epics below cover CAP-1 through CAP-7 with no capability left unowned.
 2. The first-use tracer works as anonymous continuity → goal → lesson → practice → text reflection → immediate feedback → Home; the first shippable bundle is explicitly named during Epic 1 inception.
 3. Existing direct surfaces remain reachable after activation, while Home coordinates resume, repeat, reflection, path switching, and later insight readiness.
 4. The selected path and its progress remain resumable and switchable without silently discarding user work.
@@ -42,7 +43,7 @@ Within seven days of becoming eligible, a user silently receives anonymous Supab
 
 ## Boundaries
 
-This initiative covers the existing iOS 26+ Expo app's product-direction work across onboarding, guided courses, CBT/coping exercises, private journaling, and personal insights. It does not add diagnosis, professional treatment, crisis intervention, an open-ended AI therapist, social disclosure, medical-system integration, or unsupported clinical, efficacy, privacy, encryption, or outcome claims.
+This initiative covers the existing iOS 26+ Expo app's product-direction work across onboarding, guided courses, CBT/coping exercises, private journaling, personal insights, and the Happi companion (Den, Wardrobe, Adventures). It does not add diagnosis, professional treatment, crisis intervention, an open-ended AI therapist, social disclosure, medical-system integration, or unsupported clinical, efficacy, privacy, encryption, or outcome claims.
 
 Tracer path: one user receives anonymous continuity, selects a plain-language goal, completes one lesson, uses one linked practice, saves one private text reflection, returns through Home, and later sees one time-bounded personal pattern when sufficient evidence exists.
 
@@ -60,6 +61,8 @@ Tracer path: one user receives anonymous continuity, selects a plain-language go
 - brief — _bmad-output/initiative-happy-product-direction/brief-happy-product-direction/brief-happy-product-direction.md
 - product — PRODUCT.md
 - design — DESIGN.md
+- prd — _bmad-output/initiative-happy-product-direction/prd-happi-studio-wardrobe-and-home/prd-happi-studio-wardrobe-and-home.md (CAP-7)
+- architecture — _bmad-output/initiative-happy-product-direction/architecture-happi-growth-and-economy/architecture-happi-growth-and-economy.md (CAP-7)
 
 ## Notes
 
@@ -73,6 +76,8 @@ Tracer path: one user receives anonymous continuity, selects a plain-language go
 - Decision: Anonymous Supabase auth is continuity, not a separate guest mode; signup later links the provider identity to the same user.
 - Decision: Activity summary readiness requires 3 distinct completed practices in 7 days; pattern readiness requires 5 relevant structured observations across 3 distinct days in 30 days.
 - Decision: Epic 1 establishes the shared CAP-6 boundary contract; later epics adopt contextual privacy and safety messaging at their own surfaces.
+- Decision: 2026-12-02 — CAP-7 added for the Happi companion; owned by epic-companion-client (app) and epic-companion-backend (server). CAP-1 to CAP-6 are untouched.
+- Decision: 2026-12-02 — epic-today-list also covers CAP-2: Home's Today list, its editor and the picker for pinning a specific exercise, lesson or habit. No existing epic owned the Today list.
 - Open question: The exact first goal, lesson, practice, reflection prompt, and next action must be named during Epic 1 inception.
 - Open question: Exact premium catalog boundaries, free limits, and paywall copy remain to be decided without blocking the first loop.
 - Open question: Hosted privacy, retention, deletion, high-risk handling, and sensitive-processing behavior must be verified before related release claims.

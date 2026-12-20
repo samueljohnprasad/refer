@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/src/network/auth/supabase';
 import { useAuth } from '@/src/context/AuthContext';
+import { markDoneToday } from '@/src/lib/doneTodayBus';
 import { formateDate_y_m_d } from '@/src/utils/date';
 import type { ThoughtReframingFormState, ThoughtReframingEntry } from '../types';
 
@@ -56,7 +57,9 @@ export const useThoughtReframingMutation = (): UseMutationReturn => {
 
       return data as any as ThoughtReframingEntry;
     },
-    onSuccess: (): void => {
+    onSuccess: (_data, { completed }): void => {
+      // saved to thought_reframing_entries, which Today's exercise query never reads, so report the finish directly
+      if (completed) markDoneToday('thought_reframing');
       // Invalidate any cached thought reframing queries
       queryClient.invalidateQueries({ queryKey: ['thought_reframing'] });
       queryClient.invalidateQueries({ queryKey: ['cbt_history'] });

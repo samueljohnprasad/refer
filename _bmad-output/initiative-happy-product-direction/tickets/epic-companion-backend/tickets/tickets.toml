@@ -1,0 +1,88 @@
+# Companion backend stories. Table order is the recommended build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Finishing a check-in or exercise records one server-stamped completion"
+description = "Saving a check-in or finishing an exercise on a preview Supabase project writes one completion whose kind, source and day key the database sets, under a zone only the database pins. The app's own writes to the completion and zone tables stop."
+verify = "On the preview project a check-in and a finished exercise each write one completion with the right kind and a day key, an unfinished exercise writes none, and a repeat of the same source writes nothing more; a signed-in user cannot write a completion or the zone directly; the day key is stamped once and never goes backward; existing completions are kept and never pay later; the starter path still finds the completion for the exercise it just finished."
+covers = ["R1", "R2"]
+after = []
+hitl = true
+risk = "high"
+unknown = "Does a separate preview Supabase project exist (B4), or does a person create it? Nothing is migrated until it does."
+references = [
+  "architecture — _bmad-output/initiative-happy-product-direction/architecture-happi-growth-and-economy/architecture-happi-growth-and-economy.md (AD-C2, AD-C7, AD-C17; B1 to B4)",
+  "supabase/migrations/20261015120000_practice_completions.sql",
+  "supabase/migrations/20261015200000_insight_observations.sql",
+  "src/domains/practice/data/practiceCompletion.repo.ts",
+  "src/domains/insights/data/insightObservation.repo.ts",
+  "src/data/exerciseCategoryMap.ts",
+]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "A completion pays Energy and Bamboo once"
+description = "Each completion is projected into the append-only ledger once, paying flat Energy and Bamboo under the daily caps and one versioned config, with a kill switch, a one-minute sweep for anything left unpaid and the hatch gift on the first call. Every call returns the snapshot and one outcome from the closed set, and the snapshot schema is published."
+verify = "On the preview project each completion pays one Energy row and one Bamboo row and the balance equals the ledger sum; a replay returns already and adds nothing; a fourth completion of a kind that day pays nothing; a failed payout leaves the saved check-in intact and the sweep pays it; setting earn_enabled to false pauses earning and the waiting completions pay on resume; first-time init pays 100 Bamboo and the Beanie once; sync returns a snapshot that matches the published schema."
+covers = ["R1", "R3", "R4", "R5", "R11", "R12", "R13"]
+after = [1]
+hitl = true
+risk = "high"
+references = [
+  "architecture — _bmad-output/initiative-happy-product-direction/architecture-happi-growth-and-economy/architecture-happi-growth-and-economy.md (AD-C2, AD-C3, AD-C4, AD-C10, AD-C17)",
+  "architecture — _bmad-output/initiative-happy-product-direction/epic-companion-client/arch-epic-companion-client/arch-epic-companion-client.md (seam 1)",
+  "prd — _bmad-output/initiative-happy-product-direction/prd-happi-studio-wardrobe-and-home/prd-happi-studio-wardrobe-and-home.md, FR-23, FR-24, FR-25, FR-26, FR-27",
+]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Happi's Adventure is sent and settles on the server clock"
+description = "A full Energy card earns an Adventure and 30 Bamboo; send takes no region and ends 30 minutes later, and the server settles arrival on any call, pays the return and grants the Finds due. The seeded catalog and chapter table, the Trail map data and the \"Not today\" rest are served from the same snapshot."
+verify = "On the preview project filling Energy to the goal earns one Adventure and 30 Bamboo; send picks the region and story and sets ends_at 30 minutes ahead; arrive returns too_early before that, not_sent without a send and already after; any other call after ends_at settles it, pays the return and grants every Find due once; skip works only while away; stage follows Adventures completed; the Trail map data lists ten stops; a seed that breaks a chapter or catalog rule fails the migration."
+covers = ["R6", "R7", "R10"]
+after = [2]
+hitl = false
+risk = "high"
+references = [
+  "architecture — _bmad-output/initiative-happy-product-direction/architecture-happi-growth-and-economy/architecture-happi-growth-and-economy.md (AD-C5, AD-C6, AD-C8, AD-C9, AD-C15, AD-C20)",
+  "architecture — _bmad-output/initiative-happy-product-direction/epic-companion-client/arch-epic-companion-client/arch-epic-companion-client.md (seam 1; AD-C25)",
+  "prd — _bmad-output/initiative-happy-product-direction/prd-happi-studio-wardrobe-and-home/prd-happi-studio-wardrobe-and-home.md, FR-30, FR-34, FR-36, FR-37, FR-40, FR-42",
+]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Buy, sell and wear on the server"
+description = "Buying and selling Items, Coats and Den options are single server-priced transactions, the four daily picks stay fixed for the day, and equipped Items, colour, Den layout and saved Looks save per field."
+verify = "On the preview project buy checks existence, retirement, buyability, ownership, stage lock, price and balance in that order; a double-sent buy charges once; sell pays less than was paid and only for bought Items, and returns worn for an equipped one; the four daily picks at 20% off do not change within a day; two devices saving different slots keep both and a revision rises; an id the person does not own is dropped from a saved closet; no call in this story ever lowers Bamboo except a purchase."
+covers = ["R8", "R9"]
+after = [3]
+hitl = false
+risk = "medium"
+references = [
+  "architecture — _bmad-output/initiative-happy-product-direction/architecture-happi-growth-and-economy/architecture-happi-growth-and-economy.md (AD-C11, AD-C12, AD-C13; the spine says 3 daily picks, the decision is 4)",
+  "prd — _bmad-output/initiative-happy-product-direction/prd-happi-studio-wardrobe-and-home/prd-happi-studio-wardrobe-and-home.md, FR-15 to FR-19, FR-21, FR-22, FR-32",
+]
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Release Companion to production"
+description = "The nightly invariant check and observability run, the app's rpcSource replaces localSource in a preview build, and the coin wallet is retired with its notice. A person rotates the service-role keys and raises the minimum app version."
+verify = "On the preview project the nightly invariant check runs on seeded data and logs no violation and alerts on a planted one; a preview build with rpcSource runs the client's Done-when path with no UI change; the coin tables are captured in a migration and read-only to signed-in users, the Rewards Shop and coin earn calls are gone from the app, a person with coins sees the one notice, and a build older than the raised minimum version is refused; the service-role keys are rotated and gone from tracked files."
+covers = ["R12", "R13", "R14"]
+after = [3, 4]
+hitl = true
+risk = "high"
+references = [
+  "architecture — _bmad-output/initiative-happy-product-direction/architecture-happi-growth-and-economy/architecture-happi-growth-and-economy.md (AD-C16; Operational Envelope; B4 to B6)",
+  "architecture — _bmad-output/initiative-happy-product-direction/epic-companion-client/arch-epic-companion-client/arch-epic-companion-client.md (AD-C22, Spine impact)",
+]
+refine = true

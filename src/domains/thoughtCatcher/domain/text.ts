@@ -1,9 +1,5 @@
 // ponytail: sentence helpers from .agents/thought-catcher.html — pure string rules, no UI.
-import { STARTERS as FIXED_STARTERS } from './scoring';
-import exercises from '@/src/locales/en/exercises.json';
-
-// the eight fair-thought stems count as starters too: a stem alone is not an answer
-const STARTERS = [...FIXED_STARTERS, ...Object.values(exercises.thoughtCatcher.stem)];
+import { STARTERS } from './scoring';
 
 export const tidy = (s: string): string =>
   s.trim().replace(/^["“‘']+|["”’']+$/g, '').replace(/[.!?]+$/, '');

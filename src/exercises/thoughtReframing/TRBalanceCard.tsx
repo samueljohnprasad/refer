@@ -3,18 +3,15 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 import { TRBalanceScale } from './TRBalanceScale';
+import { TRStone } from './TRFactList';
 import { useTRBalanceMotion } from './useTRBalanceMotion';
 
 function Legend({ label, count, kind, current }: { label: string; count: number; kind: 'for' | 'against'; current: boolean }) {
   return (
     <View className="flex-row items-center gap-2">
-      <View
-        style={kind === 'for'
-          ? { width: 14, height: 12, borderRadius: 3, backgroundColor: '#5f7f58', borderBottomWidth: 3, borderBottomColor: '#44633f' }
-          : { width: 14, height: 13, borderRadius: 7, backgroundColor: '#f5b942', borderBottomWidth: 3, borderBottomColor: '#e09a24' }}
-      />
-      <Text className={`text-t-foot ${current ? 'font-extrabold text-happy-label' : 'font-bold text-happy-label-2'}`}>{label}</Text>
-      <Text className="font-display text-t-lead text-happy-label">{count}</Text>
+      <TRStone kind={kind} />
+      <Text className={`text-t-foot leading-[18.85px] ${current ? 'font-nunito-extrabold text-happy-label' : 'font-nunito-bold text-happy-label-2'}`}>{label}</Text>
+      <Text className="font-fredoka-semibold text-t-lead leading-7.25 text-happy-label">{count}</Text>
     </View>
   );
 }
@@ -22,8 +19,8 @@ function Legend({ label, count, kind, current }: { label: string; count: number;
 export function TRBalanceCard({ forCount, againstCount, current }: { forCount: number; againstCount: number; current: 'for' | 'against' }): React.JSX.Element {
   const motion = useTRBalanceMotion(forCount, againstCount);
   return (
-    <View className="mb-4">
-      <View className="items-center overflow-hidden rounded-3xl" style={{ backgroundColor: '#f6ecd8' }}>
+    <View className="mb-6">
+      <View className="items-center overflow-hidden rounded-[20px]" style={{ backgroundColor: '#f6ecd8' }}>
         <TRBalanceScale forCount={forCount} againstCount={againstCount} {...motion} />
       </View>
       <View className="flex-row justify-between mx-2 mt-2">

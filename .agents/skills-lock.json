@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "gamification": {
+      "source": "Firzus/agent-skills",
+      "commit": "b6ca027f4ace8070f6b6bc59351a8340eba6f3e8",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/gamification/SKILL.md",
+      "computedHash": "e375eef2c589b29e65c95a14a775e5ad555baee6090acba1410bc19512828042"
+    }
+  }
+}
